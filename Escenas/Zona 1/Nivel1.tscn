@@ -11,8 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://iavjr82lm8c8" path="res://Fondos/Arbustos.svg" id="7_l2cwi"]
 [ext_resource type="Texture2D" uid="uid://bm5eq4nc6uryf" path="res://Sprites/Contorno.svg" id="8_aht7t"]
 [ext_resource type="Texture2D" uid="uid://bcto1vr3lbslv" path="res://Sprites/Pavimento.svg" id="9_stray"]
-[ext_resource type="Texture2D" uid="uid://l0w1ibxida24" path="res://Sprites/Electriposte/Electripostecuerpo.svg" id="10_dbdp6"]
 [ext_resource type="Texture2D" uid="uid://cgc6moykk6bwp" path="res://Sprites/Casa.svg" id="11_ma2xx"]
+[ext_resource type="Texture2D" uid="uid://c7gayga38a8y7" path="res://Sprites/Electriposte/Electripostecuerpo2.svg" id="11_qxqtn"]
 [ext_resource type="PackedScene" uid="uid://clir37uclffyk" path="res://Prefabs/Baldosas.tscn" id="12_7m566"]
 [ext_resource type="Script" uid="uid://cycu46uliia14" path="res://Scripts/Instanciador.gd" id="13_b4tq0"]
 [ext_resource type="PackedScene" uid="uid://n6ko3mwpyxxy" path="res://Prefabs/mutante_basico.tscn" id="14_ef155"]
@@ -106,7 +106,7 @@ wait_time = 10.0
 one_shot = true
 
 [node name="Fondo" type="Sprite2D" parent="Ni/Fondos" unique_id=1777693100]
-modulate = Color(0, 1, 1, 1)
+modulate = Color(0, 0.44705883, 1, 1)
 z_index = -9
 position = Vector2(1475, 267)
 scale = Vector2(17.786, 7.816)
@@ -139,37 +139,37 @@ texture = ExtResource("6_oks56")
 [node name="Electripostecuerpo" type="Sprite2D" parent="Ni/Fondos" unique_id=2133575456]
 position = Vector2(-937, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo2" type="Sprite2D" parent="Ni/Fondos" unique_id=887547705]
 position = Vector2(-527, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo3" type="Sprite2D" parent="Ni/Fondos" unique_id=1948189440]
 position = Vector2(-131, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo4" type="Sprite2D" parent="Ni/Fondos" unique_id=79184304]
 position = Vector2(307, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo5" type="Sprite2D" parent="Ni/Fondos" unique_id=1234193192]
 position = Vector2(720, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo6" type="Sprite2D" parent="Ni/Fondos" unique_id=2115762030]
 position = Vector2(1139, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Electripostecuerpo7" type="Sprite2D" parent="Ni/Fondos" unique_id=2018815415]
 position = Vector2(1563, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_dbdp6")
+texture = ExtResource("11_qxqtn")
 
 [node name="Casa" type="Sprite2D" parent="Ni/Fondos" unique_id=1006507135]
 position = Vector2(-1176, 469)

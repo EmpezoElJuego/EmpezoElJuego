@@ -9,12 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://iavjr82lm8c8" path="res://Fondos/Arbustos.svg" id="7_gcaxs"]
 [ext_resource type="Texture2D" uid="uid://bm5eq4nc6uryf" path="res://Sprites/Contorno.svg" id="8_ltk11"]
 [ext_resource type="Texture2D" uid="uid://bcto1vr3lbslv" path="res://Sprites/Pavimento.svg" id="9_u3k37"]
-[ext_resource type="Texture2D" uid="uid://l0w1ibxida24" path="res://Sprites/Electriposte/Electripostecuerpo.svg" id="10_1tyjr"]
+[ext_resource type="Texture2D" uid="uid://c7gayga38a8y7" path="res://Sprites/Electriposte/Electripostecuerpo2.svg" id="10_fgw41"]
 [ext_resource type="Texture2D" uid="uid://cgc6moykk6bwp" path="res://Sprites/Casa.svg" id="11_vyhpp"]
 [ext_resource type="PackedScene" uid="uid://clir37uclffyk" path="res://Prefabs/Baldosas.tscn" id="12_ayhvp"]
 [ext_resource type="Script" uid="uid://cycu46uliia14" path="res://Scripts/Instanciador.gd" id="13_rkkjg"]
 [ext_resource type="PackedScene" uid="uid://n6ko3mwpyxxy" path="res://Prefabs/mutante_basico.tscn" id="14_dcy7r"]
 [ext_resource type="PackedScene" uid="uid://bpb51b8uh16jv" path="res://Prefabs/mutante_de_perros.tscn" id="15_qp8og"]
+[ext_resource type="PackedScene" uid="uid://cuvpjvhpigp0q" path="res://Prefabs/mutante_basico_fuerte.tscn" id="15_yc5me"]
 [ext_resource type="PackedScene" uid="uid://blkwmh6tdt8il" path="res://Prefabs/mutante_dimal.tscn" id="16_mm1s0"]
 [ext_resource type="PackedScene" uid="uid://lo7ngbi5omhs" path="res://Prefabs/mutante_dimal_fuerte.tscn" id="17_jvsq3"]
 [ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="18_602se"]
@@ -106,7 +107,7 @@ wait_time = 50.0
 one_shot = true
 
 [node name="Fondo" type="Sprite2D" parent="Ni/Fondos" unique_id=2050451615]
-modulate = Color(0, 1, 1, 1)
+modulate = Color(0, 0.44705883, 1, 1)
 z_index = -9
 position = Vector2(1475, 267)
 scale = Vector2(17.786, 7.816)
@@ -139,37 +140,37 @@ texture = ExtResource("6_l6tio")
 [node name="Electripostecuerpo" type="Sprite2D" parent="Ni/Fondos" unique_id=417498761]
 position = Vector2(-937, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo2" type="Sprite2D" parent="Ni/Fondos" unique_id=369594093]
 position = Vector2(-527, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo3" type="Sprite2D" parent="Ni/Fondos" unique_id=1101367525]
 position = Vector2(-131, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo4" type="Sprite2D" parent="Ni/Fondos" unique_id=1636320922]
 position = Vector2(307, -329)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo5" type="Sprite2D" parent="Ni/Fondos" unique_id=125628186]
 position = Vector2(720, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo6" type="Sprite2D" parent="Ni/Fondos" unique_id=1714363398]
 position = Vector2(1139, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Electripostecuerpo7" type="Sprite2D" parent="Ni/Fondos" unique_id=1244553271]
 position = Vector2(1563, -335)
 scale = Vector2(2.28846, 2.75)
-texture = ExtResource("10_1tyjr")
+texture = ExtResource("10_fgw41")
 
 [node name="Casa" type="Sprite2D" parent="Ni/Fondos" unique_id=1286730401]
 position = Vector2(-1176, 469)
@@ -445,8 +446,10 @@ scale = Vector2(1.007, 1)
 
 [node name="Instanciador" type="Node2D" parent="Ni" unique_id=1524725199 node_paths=PackedStringArray("timerlevel")]
 script = ExtResource("13_rkkjg")
-mutant = [ExtResource("14_dcy7r"), ExtResource("15_qp8og"), ExtResource("16_mm1s0"), ExtResource("17_jvsq3")]
+mutant = [ExtResource("14_dcy7r"), ExtResource("14_dcy7r"), ExtResource("14_dcy7r"), ExtResource("14_dcy7r"), ExtResource("15_yc5me"), ExtResource("15_yc5me"), ExtResource("14_dcy7r"), ExtResource("14_dcy7r"), ExtResource("16_mm1s0"), ExtResource("16_mm1s0"), ExtResource("17_jvsq3"), ExtResource("17_jvsq3"), ExtResource("15_qp8og"), ExtResource("15_qp8og"), ExtResource("15_qp8og"), ExtResource("15_qp8og")]
 timerlevel = NodePath("../Fondos")
+oleada_final = 4
+MarcadorDeTiempo = 20
 
 [node name="a1" type="Marker2D" parent="Ni/Instanciador" unique_id=1178247092]
 position = Vector2(2078, 82)
@@ -639,8 +642,7 @@ scale = Vector2(0.5, 0.5)
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=551448119]
 layer = 4
 
-[node name="MenuPausa" parent="CanvasLayer2" unique_id=1875505865 node_paths=PackedStringArray("Nivel") instance=ExtResource("37_fgw41")]
-Nivel = NodePath("")
+[node name="MenuPausa" parent="CanvasLayer2" unique_id=1875505865 instance=ExtResource("37_fgw41")]
 
 [connection signal="timeout" from="Ni/Fondos/Timer" to="Ni/Fondos" method="_on_timer_timeout"]
 [connection signal="timeout" from="Ni/Fondos/Timer2" to="Ni/Fondos" method="_on_timer_2_timeout"]
