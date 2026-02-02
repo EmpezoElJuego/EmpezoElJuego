@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://vgj2t4ov3pe"]
+
+[ext_resource type="Script" uid="uid://cilorjxk01d41" path="res://Scripts/CambioDeEscena.gd" id="1_6hnrv"]
+[ext_resource type="Texture2D" uid="uid://du281jhexlci3" path="res://Sprites/BotonNivel.svg" id="2_yihm4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uj2gg"]
+size = Vector2(13.75, 13.211)
+
+[node name="BotonNivel" type="Area2D"]
+position = Vector2(678, 172)
+scale = Vector2(12, 4.36)
+script = ExtResource("1_6hnrv")
+scene = "res://Escenas/WorldMap.tscn"
+Text = "1"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.166668, -3.11743)
+scale = Vector2(-0.0747647, 0.138916)
+texture = ExtResource("2_yihm4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.208332, 3.3945)
+shape = SubResource("RectangleShape2D_uj2gg")
+
+[node name="Texto" type="Label" parent="."]
+offset_left = -9.66667
+offset_top = -6.19266
+offset_right = 355.333
+offset_bottom = 130.807
+scale = Vector2(0.0533333, 0.128441)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 60
+text = "IR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

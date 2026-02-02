@@ -1,0 +1,409 @@
+[gd_scene load_steps=17 format=3 uid="uid://dcsvyfclvr7we"]
+
+[ext_resource type="FontFile" uid="uid://cynfat0sl6xpl" path="res://Fuetes Personalizadas/SocialPoint.ttf" id="1_knmnv"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="1_y768t"]
+[ext_resource type="PackedScene" uid="uid://da8q6at4v6u8i" path="res://Prefabs/PlantasBase/planta_base_mazorca.tscn" id="2_8c83f"]
+[ext_resource type="PackedScene" uid="uid://dlhjiynmgu2h2" path="res://Prefabs/PlantasBase/planta_base_pidu.tscn" id="3_sxhby"]
+[ext_resource type="PackedScene" uid="uid://bp5n68iphpgv" path="res://Prefabs/PlantasBase/planta_base_electroposte.tscn" id="5_dpv7n"]
+[ext_resource type="PackedScene" uid="uid://b57adh64unwnv" path="res://Prefabs/PlantasBase/planta_base_trampo.tscn" id="6_et60e"]
+[ext_resource type="PackedScene" uid="uid://bsysu2qy0etxm" path="res://Prefabs/PlantasBase/planta_base_hongoarmadillo.tscn" id="7_d22yf"]
+[ext_resource type="PackedScene" uid="uid://csoqirg1qauj3" path="res://Prefabs/PlantasBase/planta_base_bastillo.tscn" id="8_ke1p4"]
+[ext_resource type="PackedScene" uid="uid://bk31id1x4tcd5" path="res://Prefabs/PlantasBase/planta_base_pinchu.tscn" id="9_eser4"]
+[ext_resource type="PackedScene" uid="uid://bc5nvr7qgdnwd" path="res://Prefabs/PlantasBase/planta_base_arbolin.tscn" id="10_4i22d"]
+[ext_resource type="AudioStream" uid="uid://c4u35ng6mlqbk" path="res://sfx/Musica/Internet.mp3" id="11_b3xmm"]
+[ext_resource type="PackedScene" uid="uid://bw8norcm06cq5" path="res://Prefabs/PlantasBase/planta_base_firepapash.tscn" id="11_ctn8h"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="11_w3l22"]
+[ext_resource type="PackedScene" uid="uid://dk4hoqdw21r4" path="res://Prefabs/PlantasBase/planta_base_barrilin.tscn" id="12_ms68u"]
+[ext_resource type="PackedScene" uid="uid://chhs28corm38k" path="res://Prefabs/PlantasBase/planta_base_fueguidu.tscn" id="13_a27c1"]
+[ext_resource type="PackedScene" uid="uid://cin2nf5jf2fdg" path="res://Prefabs/PlantasBase/Hielo_helado_base.tscn" id="14_r55fg"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Boton" type="Sprite2D" parent="."]
+modulate = Color(0.17881, 0.17881, 0.17881, 1)
+position = Vector2(550, 342.5)
+scale = Vector2(4.116, 2.222)
+texture = ExtResource("1_y768t")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TabContainer" type="TabContainer" parent="Control"]
+layout_mode = 0
+offset_left = -102.0
+offset_right = 1283.0
+offset_bottom = 642.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 40
+current_tab = 0
+
+[node name="Exterminadores" type="TabBar" parent="Control/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="TabContainer" type="TabContainer" parent="Control/TabContainer/Exterminadores"]
+layout_mode = 0
+offset_right = 1380.0
+offset_bottom = 615.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 50
+current_tab = 7
+
+[node name="Mazorca de la plata" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_knmnv")
+metadata/_tab_index = 0
+
+[node name="PlantaBaseMazorca" parent="Control/TabContainer/Exterminadores/TabContainer/Mazorca de la plata" instance=ExtResource("2_8c83f")]
+position = Vector2(809, 559)
+scale = Vector2(0.4, 0.4)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Mazorca de la plata"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Este exterminador recarga la resortera 
+un pochoclo gigante para tirarle a los mutantes.
+
+Biografia: Esta cosa nacio en el rio de la plata justo en la frontera. 
+Tan justo que no sabian identificar su nacionalidad. Así que
+un chavon de 17 años lo adopto y lo modifico geneticamente
+para poder usarlo con la resortera.
+
+Actualmente este ser trabaja en una hamburgueseria del huevo
+13, y se considera el mejor haciendo hamburguesas del mundo.
+
+Genero: desconocido... ¿Qué esperabas? Es una planta."
+
+[node name="Pidu" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="PlantaBasePidu" parent="Control/TabContainer/Exterminadores/TabContainer/Pidu" instance=ExtResource("3_sxhby")]
+position = Vector2(823, 592)
+scale = Vector2(0.4, 0.4)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Pidu"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Este exterminador recarga explota cuando un mutante
+hace contacto en su area. Lo que hace es que sube la barra
+ESPECIAL que al llegar al maximo las plantas reciben un area de
+daño que daña a los mutantes.
+
+Biografia: Pidu nacio del petrolio y rapidamente se a convertido en la
+mascota de celular por excelencia. Después se mudo a Dalifornia y
+se volvio streamer de Glass Royale. Actualmente trabaja para el
+grupo de exterminadores debido a que confundio papel higienico con
+un acuerdo de discapacidad para no participar en el ejercito.
+
+Genero: Hombre."
+
+[node name="Electriposte" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="PlantaBaseElectroposte" parent="Control/TabContainer/Exterminadores/TabContainer/Electriposte" instance=ExtResource("5_dpv7n")]
+position = Vector2(856, 650)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Electriposte"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Este exterminador hace un ataque de electricidad que
+infringe daño cada vez que un mutante pasa sobre este. Aunque
+se tiene que recargar y hace poco daño, es la unica opcion contra
+los perros.
+
+Biografia: Esta cosa solía ser solo una IA que los chavones en 
+Easybard lo usaban para terminar el colegio, para luego 
+quitarle el cerebro a alguien por un pequeño dolor de 
+cabeza cuando se gradúen de médico.
+Después de 5 años esta IA iba a morir
+por culpa de su competencia, hasta que un cientifico copió su código 
+y se lo implanto a un poste de luz.
+Desde entonces la IA le encanta hacer electricidad y se unirá al
+ejercito cuando haya una nueva guerra mundial.
+
+Genero: Customizable. Puedes tratarlo como machete si quieres."
+
+[node name="Trampo" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="PlantaBaseTrampo" parent="Control/TabContainer/Exterminadores/TabContainer/Trampo" instance=ExtResource("6_et60e")]
+position = Vector2(776, 653)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Trampo"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Esta cosa empuja a los mutantes para atras. Es necesario
+para los mutantes que pasan de largo las plantas en vez de
+patearlas.
+
+Biografia: Esta cosa solía ser una humana, pero murió por culpa de un
+filo de un trampolin que se le incrusto en el ojo. Entonces un cientifico
+decidió revivirla fusionandola con el trampolin. Así nació Trampo.
+
+Genero: Mujer."
+
+[node name="Hongo Armadillo" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
+
+[node name="PlantaBaseHongoArmadillo" parent="Control/TabContainer/Exterminadores/TabContainer/Hongo Armadillo" instance=ExtResource("7_d22yf")]
+position = Vector2(779, 652)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Hongo Armadillo"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Este hongo se oculta de los mutantes cuando se siente amenazado. 
+Como su caparazon es duro, se tarda mucho en matarlo.
+
+Biografia: Esta cosa nació después del glitch universal que jodió
+la simulación. Se enamoró de un tipo que se viste como banana
+y piensa que las bananas son seres con sentimientos, pero
+rápidamente se dió cuenta que el tipo no le daba bola así que
+cada vez que alguien se acerca el se esconde.
+
+Genero: Desconocido... No se puede saber ya que es un hongo."
+
+[node name="Bastillo" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 5
+
+[node name="PlantaBaseMazorca" parent="Control/TabContainer/Exterminadores/TabContainer/Bastillo" instance=ExtResource("8_ke1p4")]
+position = Vector2(794, 643)
+scale = Vector2(0.5, 0.5)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Bastillo"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Esta cosa rara es la evolucion de Mazorca. Su diferencia
+es que su pochoclo tiene pinchos que empujan para atras a los
+mutantes. Y tambien lanza pinchos que empuja a los mutantes.
+
+Biografia: Esta cosa existe... De todas las cosas que existen, esta
+es una de ellas.
+
+Genero: Creo que ya sabes que no tiene genero."
+
+[node name="Pinchu" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 6
+
+[node name="PlantaBasePinchu" parent="Control/TabContainer/Exterminadores/TabContainer/Pinchu" instance=ExtResource("9_eser4")]
+position = Vector2(824, 617)
+scale = Vector2(0.4, 0.4)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Pinchu"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Esta cosa rara es la evolucion del Pidu. La diferencia con este
+es que al explotar empuja a los mutantes que esten en su area.
+
+Biografia: Esta cosa mas muerta que el mar muerto, nació. Eso es
+lo unico que se sabe de su historia. 
+
+Genero: Esta cosa tiene un organo reproductor tan extraño que ni se
+entiende si es hombre o mujer. Así que no sé."
+
+[node name="Arbolin" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 7
+
+[node name="PlantaBaseArbolin" parent="Control/TabContainer/Exterminadores/TabContainer/Arbolin" instance=ExtResource("10_4i22d")]
+position = Vector2(913, 297)
+scale = Vector2(3, 3)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Arbolin"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Esta cosa es un Arbol, que tiene un color de piel que es igual al
+de los mutantes verde claro. La planta se muere cuando un mutante
+pasa por arriba, pero los verde oscuro son alérgicos a los arboles
+y se mueren. Los mutantes de otros tipos sobreviven porque tienen
+diferente sistema inmunologico.
+
+Biografia: Un paracaidista cayo arriba de un arbol y murio incrustado.
+Lo tuvieron que fusionar con el arbol para revivirlo.
+
+Genero: Es una planta, ya lo sabes."
+
+[node name="Firepapash" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 8
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Firepapash"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Firepapash se calienta cuando los Mutantes estan cerca,
+lo que provoca que el hielo se derrita de tan caliente que esta.
+A los esquiadores no les gustan los charcos de agua.
+
+Biografía: Firepapash es un palo de madera, que una persona
+que estaba aburrido le puso una papa y una cara. Después
+convocó al espiritu del fuego para que se vuelva su amigo, 
+introduciéndose en la papa. Vaya amigo ardiente ¿No?
+
+Genero: Es un espiritu chocarrero."
+
+[node name="PlantaBaseFirepapash" parent="Control/TabContainer/Exterminadores/TabContainer/Firepapash" instance=ExtResource("11_ctn8h")]
+position = Vector2(876, 551)
+scale = Vector2(0.534846, 0.499361)
+
+[node name="Barrilin" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 9
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Barrilin"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Barrilin cuando ve a un Yeti, se tira para embarrarle
+petroleo al mismo. Los Yetis se debilitan cuando les tiras petroleo,
+impidiendo que congele a los exterminadores al removerle una capa
+de pelaje superior que tienen.
+
+Biografia: Barrilin odia la existencia, odia todo ser vivo existente,
+pero su sonrisa nunca se le quita porque pese a todo el ama vivir.
+
+Genero: Ser generoso."
+
+[node name="PlantaBaseBarrilin" parent="Control/TabContainer/Exterminadores/TabContainer/Barrilin" instance=ExtResource("12_ms68u")]
+position = Vector2(1043, 206)
+scale = Vector2(2.96095, 3.03388)
+
+[node name="Fueguidu" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 10
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Fueguidu"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: cuando hace invierno y Fueguidu tiene exterminadores a su
+alrededor, este se sacrifica para que ellos puedan estar calentitos. Cuando
+no hace frio este no se sacrificará al pedo.
+
+Biografía: Nunca se a podido saber algo de esto.
+
+Genero: Hombre."
+
+[node name="PlantaBaseFueguidu" parent="Control/TabContainer/Exterminadores/TabContainer/Fueguidu" instance=ExtResource("13_a27c1")]
+position = Vector2(957, 532)
+scale = Vector2(0.33609, 0.334727)
+
+[node name="Hielo Helado" type="TabBar" parent="Control/TabContainer/Exterminadores/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 11
+
+[node name="Label" type="Label" parent="Control/TabContainer/Exterminadores/TabContainer/Hielo Helado"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 27.0
+offset_right = 721.0
+offset_bottom = 86.0
+theme_override_fonts/font = ExtResource("1_knmnv")
+theme_override_font_sizes/font_size = 24
+text = "Función: Hielo Helado impide que las casillas a su alrededor se derritan,
+permitiendote poner plantas sin miedo a que se derrita el hielo.
+
+Biografía: Es un ser de el planeta ladarama, el cual tiene aliens bastante
+extraños, y algunos que parecen habitantes de fondo de bikini.
+
+Genero: Es una planta, ya lo sabes."
+
+[node name="HieloHeladoBase" parent="Control/TabContainer/Exterminadores/TabContainer/Hielo Helado" instance=ExtResource("14_r55fg")]
+position = Vector2(1015, 243)
+scale = Vector2(2.05849, 2.33567)
+
+[node name="Mutantes" type="TabBar" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="NPCs" type="TabBar" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="BotonDeIr" parent="Control" instance=ExtResource("11_w3l22")]
+position = Vector2(1074, 594)
+Text = "Salir"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(581, 331)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_b3xmm")
+volume_db = -1.0
+autoplay = true

@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://ceeklja3nyue4"]
+
+[ext_resource type="Texture2D" uid="uid://7iwbq132vgj1" path="res://Sprites/Acido super Acido/Acido super acido.svg" id="1_t4lqn"]
+[ext_resource type="Texture2D" uid="uid://do5q06mwsj0e" path="res://Sprites/Mutante/PowerUps/Electrino/Boca.svg" id="2_y7n6d"]
+[ext_resource type="Texture2D" uid="uid://be0njtld0juru" path="res://Sprites/Mutante/PowerUps/Electrino/Ojo.svg" id="3_vg6m3"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_fux1w"]
+
+[node name="Cuerpo" type="Node2D"]
+
+[node name="AcidoSuperAcido" type="Sprite2D" parent="."]
+modulate = Color(0.8821498, 0.00037060678, 0.8259957, 1)
+position = Vector2(15, 8.999994)
+scale = Vector2(0.3720703, 0.35937497)
+texture = ExtResource("1_t4lqn")
+
+[node name="Cara" type="Node2D" parent="."]
+
+[node name="Boca" type="Sprite2D" parent="Cara"]
+position = Vector2(19.499996, 52.00003)
+scale = Vector2(0.3446215, 0.17676768)
+texture = ExtResource("2_y7n6d")
+
+[node name="Ojo" type="Sprite2D" parent="Cara"]
+position = Vector2(0.9999943, 19)
+scale = Vector2(0.33007118, 0.31544504)
+texture = ExtResource("3_vg6m3")
+
+[node name="Ojo2" type="Sprite2D" parent="Cara"]
+position = Vector2(61.999996, 21.062502)
+scale = Vector2(0.24199292, 0.26243457)
+texture = ExtResource("3_vg6m3")
+
+[node name="Pupilas" type="Node2D" parent="Cara"]
+
+[node name="Pupila" type="Sprite2D" parent="Cara/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-5.999996, 19)
+scale = Vector2(0.07291671, 0.0651042)
+texture = ExtResource("4_fux1w")
+
+[node name="Pupila2" type="Sprite2D" parent="Cara/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(57, 21)
+scale = Vector2(0.05729169, 0.05859377)
+texture = ExtResource("4_fux1w")

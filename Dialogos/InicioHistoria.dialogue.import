@@ -1,0 +1,15 @@
+[remap]
+
+importer="dialogue_manager_compiler_13"
+type="Resource"
+uid="uid://diak12n7c3rc4"
+path="res://.godot/imported/InicioHistoria.dialogue-c63510432db74e2bdd8f2e2e48db3202.tres"
+
+[deps]
+
+source_file="res://Dialogos/InicioHistoria.dialogue"
+dest_files=["res://.godot/imported/InicioHistoria.dialogue-c63510432db74e2bdd8f2e2e48db3202.tres"]
+
+[params]
+
+defaults=true

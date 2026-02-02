@@ -1,0 +1,59 @@
+~ start
+
+Dolorido: [[Holi|Hola|Holo]], tienes que defender mi casa de unos bichos que no se que son pero parece que quieren comerme.
+JacksonLine: No creo que sean tan dificiles.
+Dolorido: Solo quiero jugar al TE el extraterrestre.
+- ¿Quien eres?
+	Dolorido: Creo que no nos conocimos bien.
+	Dolorido: Yo soy el Five Nights a... Digo el nombre esta en mi nickname.
+	=> start
+- No me gusta socializar
+	Dolorido: Bueno hace tu trabajo y punto.
+	Dolorido: Por cierto, me gusta bañarme (:
+	=> END
+- Cuentame algo de esos bichos
+	Dolorido: Para entender la historia de Five Nights at...
+	JacksonLine: ¿Que tenia que ver?. Decime algo de los bichos.
+	Dolorido: Pero...
+	JacksonLine: Solo quiero plata, maldita sea.
+	Dolorido: Perdona es que estoy enfocado en el lore de fnaf. No se casi nada de esos bichos.
+	JacksonLine: Decime lo que vos viste de ellos. 
+	Dolorido: Los bichos esos parecen que no tienen expresividad y constantemente tienen una cara feliz.
+	JacksonLine: Re perturbador.
+Dolorido: Gracias. Que los tenedores esten contigo.
+JacksonLine: Recuerda que mis servicios son 1M de pesos argentinos por 10 dias.
+Dolorido: Me parece una ganga.
+JacksonLine: *Se rie sabiendo que el tipo no sabe que esos bichos son amistosos y solo quieren sopa*
+Dolorido: *Se rie normal*
+=> END
+~ Banano
+
+JacksonLine: ...
+JacksonLine: ¿Usted es una Banana?
+Banano: Si, lo soy. 
+JacksonLine: Raro ._.
+Banano: Soy parte de la manada de las bananas. 
+JacksonLine: Pero las bananas son frutas, son comida.
+Banano: ¿Estas loco? Las bananas son seres con sentimientos, y hablan.
+Banano: No los escuches pedrito. Tu eres real y no un objeto inanimado.
+JacksonLine: Emm, a mi parecer tu estas loco.
+Banano: Tu eres de la guardia ¿VERDAD?
+JacksonLine: No, tu me contrataste para resolver tu problema con los mutantes.
+Banano: Uff, gracias a dios. Como detesto a la guardia, ya que me querian sacar a mis preciados hijos y me querian meter en un manicomio.
+Banano: Menos mal que tu no eres de ellos. Pero aun asi aunque este lejos de la sociedad hay unos seres que me siguen acosando cada vez que quiero comer una rica sopa, y tengo miedo que me quiten a mis hijos.
+Banano: Porfavor ayudame );
+Banano: *Le da 6 millones de pesos*
+JacksonLine: Con la paga que me diste te puedo hacer mas que eso.
+Banano: Gracias.
+=> END
+~ EvilGates
+Falponcio: No sabía que vos estarías aquí. Bueno, has lo que tengas que hacer pero no me hables mas.
+=> END
+~ Aviones
+
+Farmacio: Hola, bienvenido a las PlanetStation Fly.
+Farmacio: ¿A donde quiere ir?
+do get_tree().change_scene_to_file("res://Escenas/WorldMapMundi.tscn")
+=> END
+
+

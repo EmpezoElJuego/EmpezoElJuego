@@ -1,0 +1,15 @@
+~ start
+
+PC: Hola humano, en esta maquina veras las misiones que te mandaron a hacer y tambien curiosidades del juego. 
+
+- Jugar niveles
+	PC: OK, empezemos ya.
+	do get_tree().change_scene_to_file(GameManager.WorldLevel)
+- Ver Tormentedia
+	PC: Analizando base de datos...
+	do get_tree().change_scene_to_file("res://Escenas/Internet.tscn")
+- Irse de nuevo a la Feria
+	PC: Ahora te regresamos...
+	do GameManager.For = 0
+- Salir
+	=> END

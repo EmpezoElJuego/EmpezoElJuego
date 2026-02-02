@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b74d4spscx7if"]
+
+[ext_resource type="Texture2D" uid="uid://be0njtld0juru" path="res://Sprites/Mutante/PowerUps/Electrino/Ojo.svg" id="1_218al"]
+[ext_resource type="Script" uid="uid://cdtku4gl6wmht" path="res://Scripts/gas_hielo.gd" id="1_ja10y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ja10y"]
+size = Vector2(119, 142)
+
+[node name="GasHielo" type="Area2D" groups=["HieloMutante"]]
+script = ExtResource("1_ja10y")
+
+[node name="OjosMelocotones" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.772549)
+position = Vector2(48, 7)
+texture = ExtResource("1_218al")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, 1)
+shape = SubResource("RectangleShape2D_ja10y")

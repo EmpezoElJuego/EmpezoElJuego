@@ -1,0 +1,21 @@
+~ falponcio
+
+JacksonLine: ¿Tú eres el que atiende una guarderia de niños de 100 años?
+Falponcio: Ese es un vecino mio... ¿Qué te pasa? No existen los niños de 100 años.
+JacksonLine: Es una joda.
+Falponcio: Bueno, yo solamente me dedico a vender mostachos para la gente que quiere cubrir su identidad.
+JacksonLine: Yo justamente necesito un mostacho para entrar a una pizzeria de animatronicos.
+Falponcio: Tengo justo lo que necesitas... Te lo vendo a 1000 monedas.
+JacksonLine: No tengo dinero.
+Falponcio: Pos te jodes.
+
+=> END
+
+~ pizzeria1
+
+JacksonLine: Necesito entrar por algo.
+Mondorino: El local está temporalmente cerrado, a menos que seas personal autorizado no puedes entrar.
+JacksonLine: Vaya cagada.
+Mondorino: Así es la vida pibe.
+
+=> END

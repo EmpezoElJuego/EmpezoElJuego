@@ -1,0 +1,160 @@
+[gd_scene load_steps=10 format=3 uid="uid://ceytjj2nwg4uh"]
+
+[ext_resource type="Script" uid="uid://chhyn3gd2kdh8" path="res://Scripts/Perro.gd" id="1_p61do"]
+[ext_resource type="Texture2D" uid="uid://dkfdflo4a3je4" path="res://Sprites/Mutante/Perro Cuerpo.svg" id="2_vxydf"]
+[ext_resource type="Texture2D" uid="uid://dnop1lh0lkf8w" path="res://Sprites/Mutante/Perro Cabeza.svg" id="3_nquow"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_iplyo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oulra"]
+size = Vector2(187, 163)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khri3"]
+size = Vector2(186, 163)
+
+[sub_resource type="Animation" id="Animation_sawlg"]
+resource_name = "Correr"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo/PiernaIzquierda:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.68526, 1.31867, 1.68526]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo/PiernaDerecha:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.68526, 2.22649, 1.68526]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PerroCabeza:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.371758, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cunp4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo/PiernaIzquierda:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.68526]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo/PiernaDerecha:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.68526]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mqoci"]
+_data = {
+&"Correr": SubResource("Animation_sawlg"),
+&"RESET": SubResource("Animation_cunp4")
+}
+
+[node name="Perro" type="CharacterBody2D" groups=["Mutante"]]
+script = ExtResource("1_p61do")
+
+[node name="Cuerpo" type="Skeleton2D" parent="."]
+
+[node name="PiernaIzquierda" type="Bone2D" parent="Cuerpo"]
+position = Vector2(-79, 14)
+rotation = 1.68526
+scale = Vector2(1.505, 1.505)
+rest = Transform2D(-0.171892, 1.49515, -1.49515, -0.171892, -79, 14)
+
+[node name="PiernaDerecha" type="Bone2D" parent="Cuerpo"]
+position = Vector2(70, 19)
+rotation = 1.68526
+scale = Vector2(1.605, 1.605)
+rest = Transform2D(-0.183313, 1.5945, -1.5945, -0.183313, 70, 19)
+
+[node name="Torso" type="Bone2D" parent="Cuerpo"]
+position = Vector2(40, -29)
+rotation = -3.12304
+scale = Vector2(5.4, 5.4)
+rest = Transform2D(-5.39907, -0.100179, 0.100179, -5.39907, 40, -29)
+
+[node name="Cuerpo2" type="Polygon2D" parent="."]
+position = Vector2(-103, -107)
+texture = ExtResource("2_vxydf")
+skeleton = NodePath("../Cuerpo")
+polygon = PackedVector2Array(50, 40.7328, 62.5, 36.8535, 75.431, 32.7586, 92.0259, 29.3103, 109.698, 26.7241, 133.836, 24.3535, 154.526, 25.2155, 172.629, 28.4483, 185.345, 37.069, 188.889, 54.5139, 188.542, 81.9445, 188.194, 111.458, 188.194, 137.5, 189.583, 171.528, 188.889, 185.069, 174.653, 192.708, 155.903, 190.972, 149.306, 177.431, 148.264, 161.458, 153.472, 138.542, 156.597, 123.264, 154.861, 117.361, 136.806, 114.236, 108.681, 107.639, 81.5972, 103.819, 61.4583, 106.597, 45.8333, 114.583, 37.1528, 126.042, 36.8056, 140.972, 42.7083, 165.278, 46.1806, 180.903, 42.1296, 189.815, 24.0741, 192.593, 8.7963, 187.963, 1.38889, 178.704, 2.31481, 157.87, 6.01852, 134.722, 10.1852, 109.722, 13.4259, 87.963, 11.1111, 63.8889, 13.8889, 49.0741, 31.9444, 44.9074)
+uv = PackedVector2Array(50, 40.7328, 62.5, 36.8535, 75.431, 32.7586, 92.0259, 29.3103, 109.698, 26.7241, 133.836, 24.3535, 154.526, 25.2155, 172.629, 28.4483, 185.345, 37.069, 188.889, 54.5139, 188.542, 81.9445, 188.194, 111.458, 188.194, 137.5, 189.583, 171.528, 188.889, 185.069, 174.653, 192.708, 155.903, 190.972, 149.306, 177.431, 148.264, 161.458, 153.472, 138.542, 156.597, 123.264, 154.861, 117.361, 136.806, 114.236, 108.681, 107.639, 81.5972, 103.819, 61.4583, 106.597, 45.8333, 114.583, 37.1528, 126.042, 36.8056, 140.972, 42.7083, 165.278, 46.1806, 180.903, 42.1296, 189.815, 24.0741, 192.593, 8.7963, 187.963, 1.38889, 178.704, 2.31481, 157.87, 6.01852, 134.722, 10.1852, 109.722, 13.4259, 87.963, 11.1111, 63.8889, 13.8889, 49.0741, 31.9444, 44.9074)
+bones = ["PiernaIzquierda", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0), "PiernaDerecha", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Torso", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1)]
+
+[node name="PerroCabeza" type="Sprite2D" parent="."]
+position = Vector2(-105, -87)
+rotation = 0.0818776
+scale = Vector2(0.682292, 0.666667)
+texture = ExtResource("3_nquow")
+
+[node name="Pupila" type="Sprite2D" parent="PerroCabeza"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-38.1068, 12)
+scale = Vector2(0.053435, 0.0546874)
+texture = ExtResource("4_iplyo")
+
+[node name="Pupila2" type="Sprite2D" parent="PerroCabeza"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(5.86259, 7.49999)
+scale = Vector2(0.053435, 0.0546874)
+texture = ExtResource("4_iplyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_oulra")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." groups=["Mutante"]]
+position = Vector2(-83, -53)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(83, 51.5)
+shape = SubResource("RectangleShape2D_khri3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_mqoci")
+}
+autoplay = "Correr"
+
+[node name="LifeTime" type="Timer" parent="."]
+wait_time = 20.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="LifeTime" to="." method="_on_life_time_timeout"]

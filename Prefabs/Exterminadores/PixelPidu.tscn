@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://cd1jnm7rdls13"]
+
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="2_gpt43"]
+[ext_resource type="Texture2D" uid="uid://drslvo8ymsa2j" path="res://Sprites/Pidu/Explote.svg" id="3_47k7r"]
+[ext_resource type="Texture2D" uid="uid://bdbvcjgdstpbm" path="res://Sprites/Pidu/PixelPidu.png" id="4_hjrrd"]
+[ext_resource type="Texture2D" uid="uid://4yjpac7xh7f" path="res://Sprites/Pidu/PixelPidu1.png" id="5_f8j7x"]
+[ext_resource type="Texture2D" uid="uid://dio15krbt5eyp" path="res://Sprites/Pidu/PixelPidu3.png" id="6_dr8cl"]
+
+[sub_resource type="GDScript" id="GDScript_2m0ep"]
+resource_name = "Pidu"
+script/source = "extends CharacterBody2D
+
+var Perro = preload(\"res://Prefabs/Exterminadores/MetaPixel.tscn\")
+
+func _on_area_2d_area_entered(area):
+	if area.is_in_group(\"Mutante\"):
+		GameManager.CargaDeHabilidad += 1
+		$AnimationPlayer.play(\"Die\")
+		var PerroInstance = Perro.instantiate()
+		PerroInstance.position = global_position
+		var root_node = get_tree().root
+		root_node.add_child(PerroInstance)
+
+
+func _on_animation_player_animation_finished(anim_name):
+	if anim_name == \"Die\":
+		queue_free()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnng3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h6r7e"]
+size = Vector2(432, 415)
+
+[sub_resource type="Animation" id="Animation_bpxoq"]
+resource_name = "Die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame1:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.566667, 0.666667, 0.766667, 0.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.566667, 0.666667, 0.766667, 0.866667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PixelPidu:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PixelPidu2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PixelPidu3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_2gur6"]
+resource_name = "Indle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PixelPidu:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 1, 1.4666667, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [true, true, false, true, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PixelPidu2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 1, 1.4666667, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, true, false, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PixelPidu3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, false]
+}
+
+[sub_resource type="Animation" id="Animation_pcp0r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Frame1:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Frame2:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PixelPidu:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PixelPidu2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PixelPidu3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cg18w"]
+_data = {
+&"Die": SubResource("Animation_bpxoq"),
+&"Indle": SubResource("Animation_2gur6"),
+&"RESET": SubResource("Animation_pcp0r")
+}
+
+[node name="Pidu" type="CharacterBody2D" unique_id=467952044 groups=["Entidad"]]
+script = SubResource("GDScript_2m0ep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=898854496]
+shape = SubResource("RectangleShape2D_fnng3")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1271138675]
+scale = Vector2(1.2, 1.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1345296595]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_h6r7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=935895076]
+modulate = Color(0, 0.733333, 0.733333, 0.403922)
+position = Vector2(-2.86102e-06, 1.49999)
+scale = Vector2(0.908, 0.882)
+texture = ExtResource("2_gpt43")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1678235342]
+libraries/ = SubResource("AnimationLibrary_cg18w")
+autoplay = &"Indle"
+
+[node name="Frame1" type="Node2D" parent="." unique_id=2025907219]
+visible = false
+position = Vector2(-4, -159)
+
+[node name="Explote" type="Sprite2D" parent="Frame1" unique_id=1599536965]
+position = Vector2(4, -23)
+scale = Vector2(0.399414, 0.378906)
+texture = ExtResource("3_47k7r")
+
+[node name="Frame2" type="Node2D" parent="." unique_id=1990905476]
+visible = false
+position = Vector2(-4, -159)
+
+[node name="Explote" type="Sprite2D" parent="Frame2" unique_id=1762126450]
+position = Vector2(-53.125, -79)
+scale = Vector2(0.17627, 0.160156)
+texture = ExtResource("3_47k7r")
+
+[node name="Explote2" type="Sprite2D" parent="Frame2" unique_id=645196590]
+position = Vector2(68, -82)
+scale = Vector2(0.17627, 0.160156)
+texture = ExtResource("3_47k7r")
+
+[node name="Explote3" type="Sprite2D" parent="Frame2" unique_id=71065164]
+position = Vector2(67, 33)
+scale = Vector2(0.17627, 0.160156)
+texture = ExtResource("3_47k7r")
+
+[node name="Explote4" type="Sprite2D" parent="Frame2" unique_id=440716113]
+position = Vector2(-60, 34)
+scale = Vector2(0.17627, 0.160156)
+texture = ExtResource("3_47k7r")
+
+[node name="PixelPidu" type="Sprite2D" parent="." unique_id=918444330]
+texture_filter = 1
+position = Vector2(7.6293945e-06, -2)
+scale = Vector2(5.8333335, 5.709677)
+texture = ExtResource("4_hjrrd")
+
+[node name="PixelPidu2" type="Sprite2D" parent="." unique_id=948752031]
+visible = false
+texture_filter = 1
+position = Vector2(7.6293945e-06, -2)
+scale = Vector2(5.8333335, 5.709677)
+texture = ExtResource("5_f8j7x")
+
+[node name="PixelPidu3" type="Sprite2D" parent="." unique_id=132547084]
+visible = false
+texture_filter = 1
+position = Vector2(4, -146)
+scale = Vector2(5.8333335, 5.709677)
+texture = ExtResource("6_dr8cl")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bids2m6jk03is"
+path="res://.godot/imported/Juego bonus.mp3-44f6c18d4cab9168f382645d769d7811.mp3str"
+
+[deps]
+
+source_file="res://sfx/Musica/Juego bonus.mp3"
+dest_files=["res://.godot/imported/Juego bonus.mp3-44f6c18d4cab9168f382645d769d7811.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

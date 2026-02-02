@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://bp5n68iphpgv"]
+
+[ext_resource type="Texture2D" uid="uid://bmdraplmb1w31" path="res://Sprites/Electriposte/Electrisidad.svg" id="1_qvdow"]
+[ext_resource type="Texture2D" uid="uid://ctvjh1sm2e6l7" path="res://Sprites/Pidu/Boca.svg" id="2_dblnr"]
+[ext_resource type="Texture2D" uid="uid://xa8jqvlmo5bw" path="res://Sprites/Electriposte/Electripostecuerpo3.svg" id="2_snsoi"]
+[ext_resource type="Texture2D" uid="uid://bdhfimds0kmwm" path="res://Sprites/Pidu/Ojo.svg" id="3_thnm3"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_grb6l"]
+
+[node name="PlantaBaseElectroposte" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.16, 0.16)
+
+[node name="Electrisidad" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(293.75, -887.5)
+scale = Vector2(2.29928, 1.58714)
+texture = ExtResource("1_qvdow")
+
+[node name="Electripostecuerpo" type="Sprite2D" parent="."]
+z_index = 9
+position = Vector2(312.5, -662.5)
+scale = Vector2(4.77764, 3.64543)
+texture = ExtResource("2_snsoi")
+
+[node name="Ojo" type="Sprite2D" parent="Electripostecuerpo"]
+position = Vector2(-61.0133, -54.4692)
+scale = Vector2(0.108333, 0.148656)
+texture = ExtResource("3_thnm3")
+
+[node name="Ojo2" type="Sprite2D" parent="Electripostecuerpo"]
+position = Vector2(41.6, -54.4692)
+scale = Vector2(0.108333, 0.148656)
+texture = ExtResource("3_thnm3")
+
+[node name="Pupila" type="Sprite2D" parent="Electripostecuerpo"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-58.24, -54.4692)
+scale = Vector2(0.0325, 0.0442564)
+texture = ExtResource("4_grb6l")
+
+[node name="Pupila2" type="Sprite2D" parent="Electripostecuerpo"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(44.3733, -54.4692)
+scale = Vector2(0.0325, 0.0442564)
+texture = ExtResource("4_grb6l")
+
+[node name="Boca" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(268.75, -781.25)
+rotation = -0.731477
+scale = Vector2(1.09221, 1.0585)
+texture = ExtResource("2_dblnr")

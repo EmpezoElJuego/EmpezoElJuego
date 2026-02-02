@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://bqbj34bsbce1q"]
+
+[ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="1_7uhuc"]
+[ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="2_iq7dw"]
+[ext_resource type="PackedScene" uid="uid://cu8ouawq7igih" path="res://Prefabs/proyectil.tscn" id="3_hycgi"]
+[ext_resource type="Texture2D" uid="uid://dapi1img5ivhe" path="res://Sprites/Tulva.svg" id="4_f3s6r"]
+[ext_resource type="Script" uid="uid://5ce58q8qqx0g" path="res://Scripts/MuerteD.gd" id="4_s1l2y"]
+[ext_resource type="Texture2D" uid="uid://c5ote8p3mti06" path="res://Sprites/Bote.svg" id="5_3epw3"]
+[ext_resource type="Texture2D" uid="uid://b0khmuoh5nyqx" path="res://Sprites/RellenoTulva.svg" id="5_bsyi1"]
+[ext_resource type="PackedScene" uid="uid://v1ce7uj36dnd" path="res://Prefabs/Exterminadores/mazorca_de_la_plata.tscn" id="6_dqt0i"]
+[ext_resource type="Script" uid="uid://oa4b6fcbju2r" path="res://Scripts/tulva.gd" id="6_jc5jm"]
+[ext_resource type="Script" uid="uid://cwol7hi1qe8ns" path="res://Scripts/Tiempo.gd" id="7_w820j"]
+[ext_resource type="AudioStream" uid="uid://cufhbnt4rhani" path="res://sfx/Musica/Minijuegos.mp3" id="8_atfpk"]
+[ext_resource type="Texture2D" uid="uid://d35wow7puhr11" path="res://Sprites/Agua.svg" id="9_ww4b8"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="10_v0x4e"]
+[ext_resource type="Script" uid="uid://cqifwrh67lfmp" path="res://Scripts/Interfaz.gd" id="11_nkkyc"]
+[ext_resource type="Texture2D" uid="uid://ppbo2jm5ogkd" path="res://Sprites/Boton.svg" id="12_vn6fy"]
+[ext_resource type="Texture2D" uid="uid://5ctbl5imfefy" path="res://Sprites/Luna.svg" id="13_4m1jj"]
+[ext_resource type="PackedScene" uid="uid://dncbhluvhxnjy" path="res://Prefabs/ganado.tscn" id="13_c70lp"]
+[ext_resource type="PackedScene" uid="uid://dtqesyw4qkyio" path="res://Escenas/perdido.tscn" id="14_1vnj3"]
+[ext_resource type="Texture2D" uid="uid://c622fxx7rcr46" path="res://Sprites/Win.svg" id="14_jqfhu"]
+[ext_resource type="PackedScene" uid="uid://b6oashhxoseia" path="res://Prefabs/mut_moo.tscn" id="15_ncnta"]
+[ext_resource type="PackedScene" uid="uid://gavesdf5aflo" path="res://Prefabs/Sopa.tscn" id="16_je3x5"]
+[ext_resource type="Script" uid="uid://b86evymv3g5jw" path="res://Scripts/ping_pong.gd" id="17_s2ygr"]
+[ext_resource type="PackedScene" uid="uid://bfqq3v7mu8bto" path="res://Prefabs/boton_pausa.tscn" id="18_lasie"]
+[ext_resource type="Texture2D" uid="uid://ylm5abnpa7y7" path="res://Sprites/Ojo.svg" id="18_lhssp"]
+[ext_resource type="PackedScene" uid="uid://d26mptbe0boyg" path="res://Prefabs/menu_pausa.tscn" id="25_ppia8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jgyq2"]
+size = Vector2(688, 829.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yace"]
+bg_color = Color(0, 0.635276, 0.957565, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gm8iv"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_ek3cv"]
+resource_name = "Move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PingPong:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(2041, -373), Vector2(226, -373), Vector2(2041, -373)]
+}
+
+[sub_resource type="Animation" id="Animation_iqf3k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PingPong:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(226, -373)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c7md1"]
+_data = {
+&"Move": SubResource("Animation_ek3cv"),
+&"RESET": SubResource("Animation_iqf3k")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7avb"]
+size = Vector2(504, 43)
+
+[node name="Nivel1" type="Node2D" unique_id=1041297210]
+
+[node name="Ni" type="Node2D" parent="." unique_id=285588581]
+
+[node name="resortera" type="Node2D" parent="Ni" unique_id=629497442 node_paths=PackedStringArray("Proyectil")]
+z_index = -1
+position = Vector2(135, -373)
+script = ExtResource("1_7uhuc")
+Proyectil = NodePath("Proyectil")
+
+[node name="Resortera2" type="Sprite2D" parent="Ni/resortera" unique_id=1394775499]
+z_index = 1
+position = Vector2(32, 157)
+scale = Vector2(0.656171, 0.73642)
+texture = ExtResource("2_iq7dw")
+
+[node name="Proyectil" parent="Ni/resortera" unique_id=228837227 instance=ExtResource("3_hycgi")]
+rotation = -0.00089824
+
+[node name="Collision" type="Area2D" parent="Ni/resortera" unique_id=1742984897]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/resortera/Collision" unique_id=340965012]
+position = Vector2(-88, 129.25)
+shape = SubResource("RectangleShape2D_jgyq2")
+
+[node name="Point" type="Marker2D" parent="Ni/resortera" unique_id=1901272282]
+position = Vector2(-1, -2)
+
+[node name="Tulva" type="TextureProgressBar" parent="Ni/resortera" unique_id=1632727000]
+z_index = 1
+offset_left = -305.0
+offset_top = 64.0
+offset_right = 207.0
+offset_bottom = 576.0
+rotation = -1.59434
+scale = Vector2(0.382875, 0.398222)
+max_value = 200.0
+value = 200.0
+fill_mode = 3
+texture_under = ExtResource("4_f3s6r")
+texture_progress = ExtResource("5_bsyi1")
+script = ExtResource("6_jc5jm")
+
+[node name="Botero" type="Node2D" parent="Ni" unique_id=843411004]
+position = Vector2(316, -104)
+scale = Vector2(2, 2)
+script = ExtResource("4_s1l2y")
+
+[node name="Bote" type="Sprite2D" parent="Ni/Botero" unique_id=906551988]
+position = Vector2(1.25, -51)
+scale = Vector2(0.18776, 0.233333)
+texture = ExtResource("5_3epw3")
+
+[node name="Mazorca de la plata" parent="Ni/Botero" unique_id=102969110 instance=ExtResource("6_dqt0i")]
+z_index = -2
+position = Vector2(96.25, -78)
+
+[node name="Fondos" type="Node2D" parent="Ni" unique_id=1057096591]
+script = ExtResource("7_w820j")
+Special = 1
+
+[node name="Timer" type="Timer" parent="Ni/Fondos" unique_id=1719756762]
+wait_time = 120.0
+one_shot = true
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="Ni/Fondos" unique_id=1659858275]
+position = Vector2(603, 318)
+zoom = Vector2(0.4, 0.4)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Ni/Fondos/Camera2D" unique_id=77872427]
+stream = ExtResource("8_atfpk")
+autoplay = true
+
+[node name="Timer2" type="Timer" parent="Ni/Fondos" unique_id=352549240]
+wait_time = 60.0
+one_shot = true
+
+[node name="Agua" type="Sprite2D" parent="Ni/Fondos" unique_id=977801128]
+modulate = Color(1, 1, 1, 0.254902)
+z_index = 3
+position = Vector2(1105, 944)
+scale = Vector2(10.5645, 3.99414)
+texture = ExtResource("9_ww4b8")
+
+[node name="Fondo" type="Sprite2D" parent="Ni/Fondos" unique_id=727550066]
+modulate = Color(0, 0.4, 0.858824, 1)
+z_index = -9
+position = Vector2(1475, 267)
+scale = Vector2(17.786, 7.816)
+texture = ExtResource("10_v0x4e")
+
+[node name="Background1" type="Node2D" parent="Ni/Fondos" unique_id=26148863]
+
+[node name="Wordfondo" type="Node2D" parent="Ni/Fondos" unique_id=606021061]
+
+[node name="Arbusto" type="Node2D" parent="Ni/Fondos" unique_id=1020436666]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Ni" unique_id=1475053444]
+script = ExtResource("11_nkkyc")
+progresoMAX2 = 60
+
+[node name="Timer" type="Timer" parent="Ni/CanvasLayer" unique_id=589926859]
+wait_time = 25.0
+one_shot = true
+
+[node name="Control" type="Control" parent="Ni/CanvasLayer" unique_id=288743292]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Slide" type="Sprite2D" parent="Ni/CanvasLayer/Control" unique_id=553577442]
+position = Vector2(1185.5, 95)
+scale = Vector2(1.36979, 0.708333)
+texture = ExtResource("12_vn6fy")
+
+[node name="Special" type="Label" parent="Ni/CanvasLayer/Control" unique_id=499258948]
+layout_mode = 0
+offset_left = 1089.0
+offset_top = 21.0
+offset_right = 1278.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 70
+text = "///////"
+
+[node name="TiempoSpecial" type="Label" parent="Ni/CanvasLayer/Control" unique_id=889017766]
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 82.0
+offset_right = 1201.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(1, 0.219608, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CTQ" type="ProgressBar" parent="Ni/CanvasLayer/Control" unique_id=1713502824]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 143.0
+offset_right = 1558.0
+offset_bottom = 252.0
+rotation = 3.14229
+scale = Vector2(0.60012, 0.360042)
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_styles/background = SubResource("StyleBoxFlat_4yace")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gm8iv")
+max_value = 120.0
+
+[node name="Luna" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=1136974210]
+position = Vector2(21.6866, 58.3014)
+rotation = 3.14043
+scale = Vector2(0.250601, 0.352606)
+skew = 0.000744104
+texture = ExtResource("13_4m1jj")
+
+[node name="Win" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=1743505999]
+visible = false
+position = Vector2(18.3529, 55.5278)
+rotation = 3.13046
+scale = Vector2(0.262995, 0.544514)
+texture = ExtResource("14_jqfhu")
+
+[node name="BotonDePausa" parent="Ni/CanvasLayer/Control" unique_id=1480790444 node_paths=PackedStringArray("PausaMenu", "Nivel") instance=ExtResource("18_lasie")]
+z_index = 1
+position = Vector2(1305, 160)
+PausaMenu = NodePath("../../../../CanvasLayer2/MenuPausa")
+Nivel = NodePath(".")
+
+[node name="Ganado" parent="Ni/CanvasLayer" unique_id=296153121 instance=ExtResource("13_c70lp")]
+visible = false
+
+[node name="Perdido" parent="Ni/CanvasLayer" unique_id=179823768 instance=ExtResource("14_1vnj3")]
+visible = false
+
+[node name="MutMoo" parent="Ni" unique_id=263752118 instance=ExtResource("15_ncnta")]
+position = Vector2(1423, 1029)
+scale = Vector2(2, 2)
+
+[node name="MutMoo2" parent="Ni" unique_id=1049159108 instance=ExtResource("15_ncnta")]
+position = Vector2(-281, 1025)
+rotation = 3.1415927
+scale = Vector2(2, -2)
+
+[node name="MutMoo3" parent="Ni" unique_id=1290364462 instance=ExtResource("15_ncnta")]
+position = Vector2(1471, 1152)
+scale = Vector2(2, 2)
+
+[node name="MutMoo4" parent="Ni" unique_id=1052592358 instance=ExtResource("15_ncnta")]
+position = Vector2(-340, 1153)
+rotation = 3.1415927
+scale = Vector2(2, -2)
+
+[node name="Sopa" parent="Ni" unique_id=1529446236 instance=ExtResource("16_je3x5")]
+position = Vector2(525, 800)
+
+[node name="Ataque" type="Node2D" parent="Ni" unique_id=1821768871]
+process_mode = 4
+visible = false
+position = Vector2(-469, 679)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ni/Ataque" unique_id=1831480754]
+libraries/ = SubResource("AnimationLibrary_c7md1")
+autoplay = &"Move"
+
+[node name="PingPong" type="Area2D" parent="Ni/Ataque" unique_id=1407395446]
+position = Vector2(226, -373)
+script = ExtResource("17_s2ygr")
+
+[node name="ColorRect" type="ColorRect" parent="Ni/Ataque/PingPong" unique_id=1587239594]
+offset_left = -262.0
+offset_top = -17.0
+offset_right = -222.0
+offset_bottom = 23.0
+scale = Vector2(12.52, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Ataque/PingPong" unique_id=2017141761]
+position = Vector2(-14, 2.5)
+shape = SubResource("RectangleShape2D_y7avb")
+
+[node name="Boton" type="Sprite2D" parent="Ni" unique_id=1468639997]
+modulate = Color(0.529067, 0.529067, 0.529067, 1)
+z_index = -1
+position = Vector2(634, 1112)
+scale = Vector2(7.016, 1)
+texture = ExtResource("10_v0x4e")
+
+[node name="Ojo" type="Sprite2D" parent="Ni" unique_id=1819228783]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(-763, 1328)
+rotation = -1.5912126
+scale = Vector2(2.08136, -2.88754)
+texture = ExtResource("18_lhssp")
+
+[node name="Ojo2" type="Sprite2D" parent="Ni" unique_id=1801178326]
+modulate = Color(0, 0, 0, 1)
+z_index = -1
+position = Vector2(1917, 1318)
+rotation = -1.5912126
+scale = Vector2(2.08136, 3.32096)
+texture = ExtResource("18_lhssp")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1202972047]
+layer = 4
+
+[node name="MenuPausa" parent="CanvasLayer2" unique_id=1875505865 node_paths=PackedStringArray("Nivel") instance=ExtResource("25_ppia8")]
+Nivel = NodePath("../../Ni")
+
+[connection signal="mouse_entered" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_entered"]
+[connection signal="mouse_exited" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_exited"]
+[connection signal="timeout" from="Ni/Fondos/Timer" to="Ni/Fondos" method="_on_timer_timeout"]
+[connection signal="timeout" from="Ni/Fondos/Timer2" to="Ni/Fondos" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Ni/CanvasLayer/Timer" to="Ni/CanvasLayer" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Ni/Ataque/PingPong" to="Ni/Ataque/PingPong" method="_on_body_entered"]

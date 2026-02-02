@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dyb3js3rudx81"
+path="res://.godot/imported/Guarda zonas.mp3-0a4e19ddc77844ad27bb0e476bcca128.mp3str"
+
+[deps]
+
+source_file="res://sfx/Musica/Guarda zonas.mp3"
+dest_files=["res://.godot/imported/Guarda zonas.mp3-0a4e19ddc77844ad27bb0e476bcca128.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

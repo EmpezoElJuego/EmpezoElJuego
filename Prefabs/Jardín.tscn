@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://cy26fib6vq6ky"]
+
+[ext_resource type="Texture2D" uid="uid://b35fjnwqskor3" path="res://Sprites/Jardín.png" id="1_eabv3"]
+[ext_resource type="PackedScene" uid="uid://v1ce7uj36dnd" path="res://Prefabs/Exterminadores/mazorca_de_la_plata.tscn" id="2_8tlgq"]
+
+[node name="Jardín" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 3512.0
+offset_bottom = 1178.0
+color = Color(0.4745098, 0.27450982, 0, 1)
+
+[node name="Jardín" type="Sprite2D" parent="."]
+position = Vector2(644, 392)
+scale = Vector2(2.5283017, 3.611111)
+texture = ExtResource("1_eabv3")
+
+[node name="Mazorca de la plata" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(285, 232)
+
+[node name="Mazorca de la plata8" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(398, 343)
+
+[node name="Mazorca de la plata9" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(261, 470)
+
+[node name="Mazorca de la plata10" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(466, 550)
+
+[node name="Mazorca de la plata2" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(491, 192)
+
+[node name="Mazorca de la plata3" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(960, 206)
+scale = Vector2(-0.9999988, 1)
+
+[node name="Mazorca de la plata4" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(788, 186)
+scale = Vector2(-0.9999988, 1)
+
+[node name="Mazorca de la plata5" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(1031, 417)
+scale = Vector2(-0.9999988, 1)
+
+[node name="Mazorca de la plata6" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(871, 311)
+scale = Vector2(-0.9999988, 1)
+
+[node name="Mazorca de la plata7" parent="." instance=ExtResource("2_8tlgq")]
+position = Vector2(796, 450)
+scale = Vector2(-0.9999988, 1)

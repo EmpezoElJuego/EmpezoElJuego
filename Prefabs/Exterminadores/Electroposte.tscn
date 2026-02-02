@@ -1,0 +1,550 @@
+[gd_scene load_steps=16 format=3 uid="uid://c7f6dlrm3udw4"]
+
+[ext_resource type="Script" uid="uid://b2l5cfb5xrqqh" path="res://Scripts/Electroposte.gd" id="1_7280y"]
+[ext_resource type="Texture2D" uid="uid://bdhfimds0kmwm" path="res://Sprites/Pidu/Ojo.svg" id="1_ckpqh"]
+[ext_resource type="Texture2D" uid="uid://ctvjh1sm2e6l7" path="res://Sprites/Pidu/Boca.svg" id="2_wd8h3"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="3_j0rnm"]
+[ext_resource type="Texture2D" uid="uid://bta83qjc0x1x4" path="res://Sprites/Pestañas.svg" id="5_2yanx"]
+[ext_resource type="Texture2D" uid="uid://bmdraplmb1w31" path="res://Sprites/Electriposte/Electrisidad.svg" id="5_qds8c"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="6_ake0x"]
+[ext_resource type="Texture2D" uid="uid://xa8jqvlmo5bw" path="res://Sprites/Electriposte/Electripostecuerpo3.svg" id="6_fnulb"]
+[ext_resource type="Texture2D" uid="uid://cop5hxw0hilek" path="res://Sprites/Hongo Armadillo/Hielo.svg" id="9_guibd"]
+
+[sub_resource type="Animation" id="Animation_4p1f3"]
+resource_name = "Atack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cara/Ojos Abiertos:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cara:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 19), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Electripostecuerpo/Electrisidad:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Electripostecuerpo/Electrisidad:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Bone2D/Bone2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(18.2982, -0.374853), Vector2(10.6739, -0.218664), Vector2(18.2982, -0.374853)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Bone2D/Bone2D:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.2395), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Cara/Ojos Abiertos:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.28, 1), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Cara/Ojos Abiertos/Pupilas:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-0.78125, -5), Vector2(0, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Electripostecuerpo/Electrisidad:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(93, 53), Vector2(98, 75), Vector2(93, 53)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Skeleton2D/Bone2D/Bone2D:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Cara/Ojos Abiertos:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wlikt"]
+resource_name = "Indle"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Bone2D/Bone2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 4.2, 5, 5.16667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.0891534, -0.0891534, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cara/Ojos Cerrados:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.93333, 3.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cara/Ojos Abiertos:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 1.2, 2.93333, 3.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Electripostecuerpo/Electrisidad:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333, 2.46667, 2.83333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cara/Ojos Abiertos/Pupilas:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0333333, 1.26667, 1.6, 1.96667, 2.16667, 4.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(4, 0), Vector2(4, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cara/Ojos Abiertos:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(-0.0333333, 4.03333, 4.2, 5, 5.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -0.25983, -0.25983, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Cara/Ojos Abiertos:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 4.03333, 4.2, 5, 5.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(10, -6), Vector2(10, -6), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Electripostecuerpo/Electrisidad:flip_h")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(2.46667, 2.6, 2.73333, 2.83333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true]
+}
+
+[sub_resource type="Animation" id="Animation_1qwme"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cara/Ojos Cerrados:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cara/Ojos Abiertos:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Electripostecuerpo/Electrisidad:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cara/Ojos Abiertos/Pupilas:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Bone2D/Bone2D:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cara/Ojos Abiertos:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Bone2D/Bone2D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(18.2982, -0.374853)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Bone2D/Bone2D:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cara/Ojos Abiertos:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Electripostecuerpo/Electrisidad:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(93, 53)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Electripostecuerpo/Electrisidad:flip_h")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cara/Ojos Abiertos:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rf7en"]
+_data = {
+&"Atack": SubResource("Animation_4p1f3"),
+&"Indle": SubResource("Animation_wlikt"),
+&"RESET": SubResource("Animation_1qwme")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fixvm"]
+size = Vector2(544, 527)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87lnv"]
+size = Vector2(586, 572)
+
+[node name="Electroposte" type="CharacterBody2D" groups=["Electrocutar", "Entidad"]]
+script = ExtResource("1_7280y")
+
+[node name="Cara" type="Node2D" parent="."]
+
+[node name="Boca" type="Sprite2D" parent="Cara"]
+z_index = 3
+position = Vector2(-8, -30)
+rotation = -0.718088
+scale = Vector2(0.204233, 0.200803)
+texture = ExtResource("2_wd8h3")
+
+[node name="Ojos Abiertos" type="Node2D" parent="Cara"]
+z_index = 3
+
+[node name="Ojo" type="Sprite2D" parent="Cara/Ojos Abiertos"]
+z_index = 3
+position = Vector2(-63, -53)
+scale = Vector2(0.122396, 0.122396)
+texture = ExtResource("1_ckpqh")
+
+[node name="Ojo2" type="Sprite2D" parent="Cara/Ojos Abiertos"]
+z_index = 3
+position = Vector2(43, -52)
+scale = Vector2(0.122396, 0.122396)
+texture = ExtResource("1_ckpqh")
+
+[node name="Pupilas" type="Node2D" parent="Cara/Ojos Abiertos"]
+
+[node name="Pupila" type="Sprite2D" parent="Cara/Ojos Abiertos/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+z_index = 3
+position = Vector2(-62.5, -52.75)
+scale = Vector2(0.0364583, 0.0338541)
+texture = ExtResource("3_j0rnm")
+
+[node name="Pupila2" type="Sprite2D" parent="Cara/Ojos Abiertos/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+z_index = 3
+position = Vector2(44, -52)
+scale = Vector2(0.0364583, 0.0338541)
+texture = ExtResource("3_j0rnm")
+
+[node name="Ojos Cerrados" type="Node2D" parent="Cara"]
+visible = false
+z_index = 4
+position = Vector2(-101, -140)
+
+[node name="Pestañas" type="Sprite2D" parent="Cara/Ojos Cerrados"]
+position = Vector2(38, 87)
+scale = Vector2(0.18, 0.3)
+texture = ExtResource("5_2yanx")
+
+[node name="Pestañas2" type="Sprite2D" parent="Cara/Ojos Cerrados"]
+position = Vector2(143, 87)
+scale = Vector2(0.180002, 0.3)
+texture = ExtResource("5_2yanx")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+position = Vector2(-9, 26)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(0, 54)
+rotation = -1.56455
+scale = Vector2(3.27896, 1)
+rest = Transform2D(0.0204855, -3.27889, 0.999981, 0.00624756, 0, 54)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Bone2D"]
+position = Vector2(18.2982, -0.374853)
+rest = Transform2D(1, 0, 0, 1, 18.2982, -0.374853)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Bone2D/Bone2D"]
+position = Vector2(10.0659, 0.793811)
+rest = Transform2D(1, 0, 0, 1, 10.0659, 0.793811)
+
+[node name="Bone2D" type="Bone2D" parent="Skeleton2D/Bone2D/Bone2D/Bone2D"]
+position = Vector2(11.1791, -55.2301)
+rest = Transform2D(1, 0, 0, 1, 11.1791, -55.2301)
+
+[node name="Bone2D2" type="Bone2D" parent="Skeleton2D/Bone2D/Bone2D/Bone2D"]
+position = Vector2(12.599, 49.7429)
+rest = Transform2D(1, 0, 0, 1, 12.599, 49.7429)
+
+[node name="Electripostecuerpo" type="Polygon2D" parent="."]
+z_index = 2
+position = Vector2(-104, -106)
+texture = ExtResource("6_fnulb")
+skeleton = NodePath("../Skeleton2D")
+polygon = PackedVector2Array(59.6887, 56.0656, 59.5032, 44.9376, 59.5032, 33.624, 40.771, 33.8095, 20.7404, 33.624, 20.7404, 51.6144, 21.1114, 66.2664, 46.8914, 78.5073, 69.8895, 88.1516, 69.8532, 121.393, 69.6437, 157.68, 70.081, 191.792, 118.538, 196.024, 118.538, 157.713, 118.529, 119.09, 118.529, 91.1208, 138.301, 81.7344, 163.728, 69.3915, 163.799, 50.9614, 163.985, 31.3018, 145.067, 31.6727, 127.633, 31.8582, 127.818, 43.5427, 127.818, 53.1871, 112.239, 64.1297, 98.3288, 73.5886, 80.7094, 65.2425)
+uv = PackedVector2Array(59.6887, 56.0656, 59.5032, 44.9376, 59.5032, 33.624, 40.771, 33.8095, 20.7404, 33.624, 20.7404, 51.6144, 21.1114, 66.2664, 46.8914, 78.5073, 69.8895, 88.1516, 69.8532, 121.393, 69.6437, 157.68, 70.081, 191.792, 118.538, 196.024, 118.538, 157.713, 118.529, 119.09, 118.529, 91.1208, 138.301, 81.7344, 163.728, 69.3915, 163.799, 50.9614, 163.985, 31.3018, 145.067, 31.6727, 127.633, 31.8582, 127.818, 43.5427, 127.818, 53.1871, 112.239, 64.1297, 98.3288, 73.5886, 80.7094, 65.2425)
+bones = ["Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1, 1, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D/Bone2D", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 0, 0, 0, 0, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D/Bone2D/Bone2D", PackedFloat32Array(1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0.5, 1, 0, 0, 0, 0, 1, 1, 1, 1), "Bone2D/Bone2D/Bone2D/Bone2D", PackedFloat32Array(1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Bone2D/Bone2D/Bone2D/Bone2D2", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0)]
+
+[node name="Electrisidad" type="Sprite2D" parent="Electripostecuerpo"]
+visible = false
+z_index = 1
+z_as_relative = false
+position = Vector2(93, 53)
+scale = Vector2(0.634615, 0.778846)
+texture = ExtResource("5_qds8c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0.733333, 0.733333, 0.403922)
+position = Vector2(-3.43322e-06, 1.79999)
+scale = Vector2(1.0896, 1.0584)
+texture = ExtResource("6_ake0x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rf7en")
+}
+autoplay = "Indle"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_fixvm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_87lnv")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="ColliderTime" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="Hielo" type="Sprite2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(8.00001, 7)
+scale = Vector2(0.714844, 0.390625)
+texture = ExtResource("9_guibd")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="ColliderTime" to="." method="_on_collider_time_timeout"]

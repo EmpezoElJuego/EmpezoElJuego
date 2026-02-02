@@ -1,0 +1,129 @@
+[gd_scene load_steps=9 format=3 uid="uid://dsk33040te8ke"]
+
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="1_i1x5v"]
+[ext_resource type="Texture2D" uid="uid://cc1xbv0cyt1wv" path="res://Sprites/Cinematica1.4.svg" id="2_qj1rc"]
+[ext_resource type="Texture2D" uid="uid://dlryxe1fyjbu8" path="res://Sprites/Bandita.svg" id="3_nymx4"]
+[ext_resource type="AudioStream" uid="uid://dyb3js3rudx81" path="res://sfx/Musica/Guarda zonas.mp3" id="4_a1kif"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="5_1uchm"]
+
+[sub_resource type="Animation" id="Animation_eile2"]
+resource_name = "Fondo"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cinematica1:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1234, 300), Vector2(265, 300)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BotonDeIr:process_mode")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0666667, 4.96667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BotonDeIr:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.0333333, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_wtfkd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cinematica1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1258, 205)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BotonDeIr:process_mode")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("BotonDeIr:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v21ui"]
+_data = {
+&"Fondo": SubResource("Animation_eile2"),
+&"RESET": SubResource("Animation_wtfkd")
+}
+
+[node name="Partida1" type="Node2D"]
+
+[node name="Boton" type="Sprite2D" parent="."]
+modulate = Color(0.333165, 0.599893, 1, 1)
+position = Vector2(1581, 277.5)
+scale = Vector2(2.1, 1.994)
+texture = ExtResource("1_i1x5v")
+
+[node name="Cinematica1" type="Sprite2D" parent="."]
+position = Vector2(1258, 205)
+scale = Vector2(1.22875, 1.17919)
+texture = ExtResource("2_qj1rc")
+
+[node name="Bandita" type="Sprite2D" parent="Cinematica1"]
+position = Vector2(1147.91, 213.706)
+scale = Vector2(1.35268, 0.520087)
+texture = ExtResource("3_nymx4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_v21ui")
+}
+autoplay = "Fondo"
+
+[node name="GuardaZonas" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-510, 467)
+stream = ExtResource("4_a1kif")
+volume_db = -1.0
+autoplay = true
+
+[node name="BotonDeIr" parent="." instance=ExtResource("5_1uchm")]
+position = Vector2(1008, 570)
+scene = "res://Escenas/Zona 1/Nivel4.tscn"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1022, 321)

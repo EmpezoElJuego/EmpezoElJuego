@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3 uid="uid://dk4hoqdw21r4"]
+
+[ext_resource type="Texture2D" uid="uid://c1knbxfwho1on" path="res://Sprites/deshielo.svg" id="1_hndp4"]
+[ext_resource type="Texture2D" uid="uid://ce8pfnkym0jjl" path="res://Sprites/Barrilin/barril.svg" id="2_khnja"]
+[ext_resource type="Texture2D" uid="uid://ccxnowyh3rijs" path="res://Sprites/Hongo Armadillo/Eje.svg" id="3_rdcmy"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_26sua"]
+[ext_resource type="Texture2D" uid="uid://ctvjh1sm2e6l7" path="res://Sprites/Pidu/Boca.svg" id="5_2d5wb"]
+[ext_resource type="Texture2D" uid="uid://bta83qjc0x1x4" path="res://Sprites/Pestañas.svg" id="6_o45dd"]
+
+[node name="PlantaBaseBarrilin" type="Node2D"]
+
+[node name="Todo" type="Node2D" parent="."]
+position = Vector2(5.96046e-08, -3.8147e-06)
+scale = Vector2(1.78814, 1.90888)
+
+[node name="Barril" type="Node2D" parent="Todo"]
+position = Vector2(-1.67772, -29.3366)
+scale = Vector2(0.7, 0.7)
+
+[node name="Petroleo" type="Sprite2D" parent="Todo/Barril"]
+modulate = Color(0, 0, 0, 0)
+position = Vector2(-1.64194, -21.3118)
+rotation = -1.58527
+scale = Vector2(0.142793, 0.162382)
+texture = ExtResource("1_hndp4")
+
+[node name="Barril2" type="Sprite2D" parent="Todo/Barril"]
+position = Vector2(2, 49.3333)
+scale = Vector2(0.177083, 0.179688)
+texture = ExtResource("2_khnja")
+
+[node name="Cara" type="Node2D" parent="Todo/Barril"]
+position = Vector2(0.666667, 58.6667)
+
+[node name="Ojos" type="Node2D" parent="Todo/Barril/Cara"]
+position = Vector2(0.666666, -24.6667)
+
+[node name="Ojo" type="Sprite2D" parent="Todo/Barril/Cara/Ojos"]
+position = Vector2(-16.6667, -8.66667)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("3_rdcmy")
+
+[node name="Ojo2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos"]
+position = Vector2(19.3333, -8.66667)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("3_rdcmy")
+
+[node name="Pupilas" type="Node2D" parent="Todo/Barril/Cara/Ojos"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.19209e-07, 5.126e-06)
+
+[node name="Pupila" type="Sprite2D" parent="Todo/Barril/Cara/Ojos/Pupilas"]
+position = Vector2(-15.3333, -8.66667)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("4_26sua")
+
+[node name="Pupila2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos/Pupilas"]
+position = Vector2(20.6667, -8.66667)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("4_26sua")
+
+[node name="Boca" type="Sprite2D" parent="Todo/Barril/Cara"]
+position = Vector2(-7.33334, -7.33336)
+scale = Vector2(0.151042, 0.138889)
+texture = ExtResource("5_2d5wb")
+
+[node name="Ojos cerrados" type="Node2D" parent="Todo/Barril/Cara"]
+visible = false
+position = Vector2(0.666666, -26)
+
+[node name="Ojo" type="Sprite2D" parent="Todo/Barril/Cara/Ojos cerrados"]
+position = Vector2(-16.6667, -8.66667)
+scale = Vector2(0.1, 0.097)
+texture = ExtResource("6_o45dd")
+
+[node name="Ojo2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos cerrados"]
+position = Vector2(19.3333, -8.66667)
+scale = Vector2(0.1, 0.097)
+texture = ExtResource("6_o45dd")

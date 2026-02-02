@@ -1,0 +1,229 @@
+[gd_scene load_steps=24 format=3 uid="uid://bwy84b7f7sqw2"]
+
+[ext_resource type="Script" uid="uid://52gpyoylne84" path="res://Scripts/HerramientaSeleccion.gd" id="1_yonvu"]
+[ext_resource type="Texture2D" uid="uid://ppbo2jm5ogkd" path="res://Sprites/Boton.svg" id="2_sidsn"]
+[ext_resource type="PackedScene" uid="uid://bt1fanq41xcaa" path="res://Prefabs/planta_seleccion.tscn" id="3_jom4w"]
+[ext_resource type="PackedScene" uid="uid://dlhjiynmgu2h2" path="res://Prefabs/PlantasBase/planta_base_pidu.tscn" id="4_1i1o2"]
+[ext_resource type="PackedScene" uid="uid://bp5n68iphpgv" path="res://Prefabs/PlantasBase/planta_base_electroposte.tscn" id="5_nt721"]
+[ext_resource type="PackedScene" uid="uid://b57adh64unwnv" path="res://Prefabs/PlantasBase/planta_base_trampo.tscn" id="6_tte17"]
+[ext_resource type="AudioStream" uid="uid://bolqo0kcpb6cy" path="res://sfx/Musica/Minijuegos Intro.mp3" id="6_yykum"]
+[ext_resource type="PackedScene" uid="uid://bsysu2qy0etxm" path="res://Prefabs/PlantasBase/planta_base_hongoarmadillo.tscn" id="7_jihw7"]
+[ext_resource type="PackedScene" uid="uid://csoqirg1qauj3" path="res://Prefabs/PlantasBase/planta_base_bastillo.tscn" id="8_n2qwe"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="8_ybme0"]
+[ext_resource type="Texture2D" uid="uid://dxm7jokfpofpg" path="res://Sprites/Carta.svg" id="9_wegsu"]
+[ext_resource type="AudioStream" uid="uid://crs28n3hqdtq1" path="res://sfx/Musica/SelectsExterminadores.mp3" id="10_fqto6"]
+[ext_resource type="PackedScene" uid="uid://dk4hoqdw21r4" path="res://Prefabs/PlantasBase/planta_base_barrilin.tscn" id="11_7nnq5"]
+[ext_resource type="PackedScene" uid="uid://bw8norcm06cq5" path="res://Prefabs/PlantasBase/planta_base_firepapash.tscn" id="12_4ane8"]
+[ext_resource type="PackedScene" uid="uid://bk31id1x4tcd5" path="res://Prefabs/PlantasBase/planta_base_pinchu.tscn" id="12_tcjxe"]
+[ext_resource type="PackedScene" uid="uid://cin2nf5jf2fdg" path="res://Prefabs/PlantasBase/Hielo_helado_base.tscn" id="13_4ane8"]
+[ext_resource type="PackedScene" uid="uid://bc5nvr7qgdnwd" path="res://Prefabs/PlantasBase/planta_base_arbolin.tscn" id="13_xgpfy"]
+[ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="14_4bl5h"]
+[ext_resource type="PackedScene" uid="uid://chhs28corm38k" path="res://Prefabs/PlantasBase/planta_base_fueguidu.tscn" id="14_5momw"]
+[ext_resource type="Texture2D" uid="uid://cocbs4ssiyd2y" path="res://Sprites/Iattr/Maquina.svg" id="15_djuaf"]
+[ext_resource type="Texture2D" uid="uid://ddsp6aah1nk62" path="res://Sprites/Jugador/NPC4.svg" id="16_da24b"]
+[ext_resource type="Texture2D" uid="uid://b6lj0wk4fr4h3" path="res://Sprites/colpa.png" id="17_7nnq5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dd3s7"]
+size = Vector2(191, 83)
+
+[node name="SelectExterminadores" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yonvu")
+
+[node name="Boton" type="Sprite2D" parent="."]
+modulate = Color(0.12549, 1, 0.768627, 1)
+self_modulate = Color(0.342131, 0.41087, 1, 1)
+position = Vector2(687, 318)
+scale = Vector2(4.56771, 2.27604)
+texture = ExtResource("2_sidsn")
+
+[node name="a1" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(423, 166)
+scale = Vector2(0.192, 0.099)
+texture = ExtResource("8_ybme0")
+
+[node name="a2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(543, 167)
+scale = Vector2(0.192, 0.099)
+texture = ExtResource("8_ybme0")
+
+[node name="a3" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(666, 167)
+scale = Vector2(0.192, 0.099)
+texture = ExtResource("8_ybme0")
+
+[node name="a4" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(797, 167)
+scale = Vector2(0.192, 0.099)
+texture = ExtResource("8_ybme0")
+
+[node name="ButtonMan" type="Area2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(980, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonMan"]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_dd3s7")
+
+[node name="Sprite2D" type="Sprite2D" parent="ButtonMan"]
+scale = Vector2(1, 0.44)
+texture = ExtResource("9_wegsu")
+
+[node name="Label" type="Label" parent="ButtonMan"]
+offset_left = -70.0
+offset_top = -21.0
+offset_right = 66.0
+offset_bottom = 21.0
+pivot_offset = Vector2(35, 12)
+theme_override_font_sizes/font_size = 30
+text = "EMPEZAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_fqto6")
+volume_db = 3.0
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_yykum")
+volume_db = 3.0
+
+[node name="Control" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 315.0
+offset_top = 174.0
+offset_right = 355.0
+offset_bottom = 214.0
+
+[node name="PlantaSeleccion" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(48, 103)
+LoadCart = "res://Prefabs/Cartas/Mazorca Carta.tscn"
+
+[node name="PlantaSeleccion2" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(131, 103)
+Planta_instance = ExtResource("4_1i1o2")
+LoadCart = "res://Prefabs/Cartas/Pidu Carta.tscn"
+
+[node name="PlantaSeleccion3" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(208, 103)
+Planta_instance = ExtResource("5_nt721")
+LoadCart = "res://Prefabs/Cartas/Electroposte Carta.tscn"
+
+[node name="PlantaSeleccion4" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(284, 103)
+Planta_instance = ExtResource("6_tte17")
+LoadCart = "res://Prefabs/Cartas/Trampo Carta.tscn"
+
+[node name="PlantaSeleccion5" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(467, 103)
+Planta_instance = ExtResource("7_jihw7")
+LoadCart = "res://Prefabs/Cartas/HongoArmadillo Carta.tscn"
+
+[node name="PlantaSeleccion9" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(49, 239)
+Planta_instance = ExtResource("11_7nnq5")
+LoadCart = "res://Prefabs/Cartas/Barrilin Carta.tscn"
+
+[node name="PlantaSeleccion10" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(129, 240)
+Planta_instance = ExtResource("12_4ane8")
+LoadCart = "res://Prefabs/Cartas/Firepapash Carta.tscn"
+
+[node name="PlantaSeleccion12" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(284, 240)
+Planta_instance = ExtResource("13_4ane8")
+LoadCart = "res://Prefabs/Cartas/Hielo Helado Carta.tscn"
+
+[node name="PlantaSeleccion11" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(209, 240)
+Planta_instance = ExtResource("14_5momw")
+LoadCart = "res://Prefabs/Cartas/Fueguidu Carta.tscn"
+
+[node name="PlantaSeleccion6" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(542, 104)
+Planta_instance = ExtResource("8_n2qwe")
+LoadCart = "res://Prefabs/Cartas/Bastillo Carta.tscn"
+
+[node name="PlantaSeleccion7" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(617, 104)
+Planta_instance = ExtResource("12_tcjxe")
+LoadCart = "res://Prefabs/Cartas/Pichu Carta.tscn"
+
+[node name="PlantaSeleccion8" parent="Control" instance=ExtResource("3_jom4w")]
+z_index = 1
+position = Vector2(691, 104)
+Planta_instance = ExtResource("13_xgpfy")
+LoadCart = "res://Prefabs/Cartas/Arbolin Carta.tscn"
+
+[node name="Label" type="Label" parent="."]
+z_index = 3
+layout_mode = 0
+offset_left = 389.0
+offset_top = 137.0
+offset_right = 982.0
+offset_bottom = 192.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.351563, 0.351563, 0.351563, 1)
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 40
+text = "Selecciona tus exterminadores"
+
+[node name="Resortera" type="Sprite2D" parent="."]
+modulate = Color(0, 0.333333, 0, 1)
+position = Vector2(412, 338)
+rotation = 0.255033
+scale = Vector2(0.280227, 0.266474)
+texture = ExtResource("14_4bl5h")
+
+[node name="Maquina" type="Sprite2D" parent="."]
+modulate = Color(0, 0.490196, 0, 1)
+position = Vector2(562.203, 388.373)
+rotation = -0.343869
+scale = Vector2(0.230451, 0.265023)
+texture = ExtResource("15_djuaf")
+
+[node name="Npc4" type="Sprite2D" parent="."]
+modulate = Color(0, 0.266667, 0, 1)
+position = Vector2(800.5, 408.625)
+scale = Vector2(0.144836, 0.138246)
+texture = ExtResource("16_da24b")
+
+[node name="Colpa" type="Sprite2D" parent="."]
+modulate = Color(0, 0.384314, 0, 1)
+position = Vector2(692, 250)
+scale = Vector2(0.138021, 0.123611)
+texture = ExtResource("17_7nnq5")
+
+[connection signal="input_event" from="ButtonMan" to="." method="_on_button_man_input_event"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion" to="Control/PlantaSeleccion" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion2" to="Control/PlantaSeleccion2" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion3" to="Control/PlantaSeleccion3" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion4" to="Control/PlantaSeleccion4" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion5" to="Control/PlantaSeleccion5" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion9" to="Control/PlantaSeleccion9" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion10" to="Control/PlantaSeleccion10" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion12" to="Control/PlantaSeleccion12" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion11" to="Control/PlantaSeleccion11" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion6" to="Control/PlantaSeleccion6" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion7" to="Control/PlantaSeleccion7" method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Control/PlantaSeleccion8" to="Control/PlantaSeleccion8" method="_on_mouse_entered"]

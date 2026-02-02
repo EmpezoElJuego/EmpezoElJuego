@@ -1,0 +1,62 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlhjiynmgu2h2"]
+
+[ext_resource type="Texture2D" uid="uid://dly1sfaba2bnl" path="res://Sprites/Pidu/Nugget Blanco.svg" id="1_l2wpt"]
+[ext_resource type="Texture2D" uid="uid://bdhfimds0kmwm" path="res://Sprites/Pidu/Ojo.svg" id="3_8lu1s"]
+[ext_resource type="Texture2D" uid="uid://c5ing4vkm23tt" path="res://Sprites/Pidu/BocaGato.svg" id="4_2hofo"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_bcwhv"]
+[ext_resource type="Texture2D" uid="uid://djrs3hqv4anx0" path="res://Sprites/Pidu/Sombrero.svg" id="5_u5tm1"]
+
+[node name="PlantaBasePidu" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.12, 0.12)
+
+[node name="Todo" type="Node2D" parent="."]
+position = Vector2(268.75, -718.75)
+scale = Vector2(6.01223, 5.8502)
+
+[node name="Base" type="Polygon2D" parent="Todo"]
+position = Vector2(-104, -187)
+scale = Vector2(0.274792, 0.284124)
+texture = ExtResource("1_l2wpt")
+polygon = PackedVector2Array(206.644, 278.946, 247.448, 256.056, 297.208, 235.157, 314.127, 226.2, 317.112, 205.301, 364.882, 191.368, 382.796, 204.305, 437.532, 220.229, 459.427, 211.272, 497.245, 242.123, 567.904, 255.061, 592.785, 272.975, 630.602, 286.908, 659.464, 337.663, 662.449, 392.4, 649.511, 434.198, 635.579, 472.016, 615.674, 487.939, 625.926, 515.17, 627.161, 538.652, 646.318, 560.28, 650.643, 599.211, 646.318, 619.603, 659.58, 637.922, 661.823, 667.083, 679.021, 713.441, 677.071, 754.599, 651.736, 791.676, 627.636, 820.101, 602.3, 838.022, 557.19, 850.381, 512.698, 859.032, 499.103, 855.942, 447.829, 890.318, 427.679, 920.548, 390.585, 934.119, 361.633, 958.547, 343.538, 987.498, 236.78, 996.546, 184.305, 993.831, 163.496, 958.547, 158.972, 939.547, 138.609, 924.112, 127.054, 862.936, 131.812, 807.877, 105.971, 750.396, 105.043, 677.969, 112.985, 655.87, 113.889, 605.205, 134.698, 559.063, 134.513, 461.696, 123.565, 419.897, 142.474, 357.199, 169.345, 303.458)
+uv = PackedVector2Array(206.644, 278.946, 247.448, 256.056, 297.208, 235.157, 314.127, 226.2, 317.112, 205.301, 364.882, 191.368, 382.796, 204.305, 437.532, 220.229, 459.427, 211.272, 497.245, 242.123, 567.904, 255.061, 592.785, 272.975, 630.602, 286.908, 659.464, 337.663, 662.449, 392.4, 649.511, 434.198, 635.579, 472.016, 615.674, 487.939, 625.926, 515.17, 627.161, 538.652, 646.318, 560.28, 650.643, 599.211, 646.318, 619.603, 659.58, 637.922, 661.823, 667.083, 679.021, 713.441, 677.071, 754.599, 651.736, 791.676, 627.636, 820.101, 602.3, 838.022, 557.19, 850.381, 512.698, 859.032, 499.103, 855.942, 447.829, 890.318, 427.679, 920.548, 390.585, 934.119, 361.633, 958.547, 343.538, 987.498, 236.78, 996.546, 184.305, 993.831, 163.496, 958.547, 158.972, 939.547, 138.609, 924.112, 127.054, 862.936, 131.812, 807.877, 105.971, 750.396, 105.043, 677.969, 112.985, 655.87, 113.889, 605.205, 134.698, 559.063, 134.513, 461.696, 123.565, 419.897, 142.474, 357.199, 169.345, 303.458)
+bones = ["Parte1", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0, 0, 0, 0), "Parte1/Parte2", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1, 1, 1)]
+
+[node name="Cara" type="Node2D" parent="Todo"]
+position = Vector2(0, -40)
+
+[node name="Ojo1" type="Node2D" parent="Todo/Cara"]
+
+[node name="Ojo" type="Sprite2D" parent="Todo/Cara/Ojo1"]
+position = Vector2(-16, -33)
+scale = Vector2(0.218716, -0.23117)
+texture = ExtResource("3_8lu1s")
+
+[node name="Pupilas" type="Sprite2D" parent="Todo/Cara/Ojo1"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-10, -33)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_bcwhv")
+
+[node name="Ojo2" type="Node2D" parent="Todo/Cara"]
+
+[node name="Ojo2" type="Sprite2D" parent="Todo/Cara/Ojo2"]
+position = Vector2(33, -34)
+scale = Vector2(0.218716, -0.23117)
+texture = ExtResource("3_8lu1s")
+
+[node name="Pupilas2" type="Sprite2D" parent="Todo/Cara/Ojo2"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(41, -34)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_bcwhv")
+
+[node name="BocaGato" type="Sprite2D" parent="Todo/Cara"]
+position = Vector2(9, 7)
+scale = Vector2(0.198603, 0.224167)
+texture = ExtResource("4_2hofo")
+
+[node name="Sombrero" type="Sprite2D" parent="Todo"]
+position = Vector2(5.99997, -147)
+scale = Vector2(0.287109, 0.341797)
+texture = ExtResource("5_u5tm1")

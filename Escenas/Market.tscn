@@ -1,0 +1,257 @@
+[gd_scene load_steps=20 format=3 uid="uid://dl8tjbjakgfic"]
+
+[ext_resource type="Script" uid="uid://dnp160tsvd4xn" path="res://Scripts/Dialog.gd" id="1_8gkcb"]
+[ext_resource type="AudioStream" uid="uid://dfbumnwbbk7fd" path="res://sfx/Musica/Market.mp3" id="1_kkouf"]
+[ext_resource type="Texture2D" uid="uid://ppbo2jm5ogkd" path="res://Sprites/Boton.svg" id="2_6pw6g"]
+[ext_resource type="Resource" uid="uid://ba4kju6rwxgbs" path="res://Dialogos/Tienda.dialogue" id="2_mdqd7"]
+[ext_resource type="Texture2D" uid="uid://d35wow7puhr11" path="res://Sprites/Agua.svg" id="3_xiaux"]
+[ext_resource type="Texture2D" uid="uid://c6gu3spjxg3rl" path="res://Sprites/Jugador/NPC2.svg" id="4_yiatk"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="5_vqt8e"]
+[ext_resource type="PackedScene" uid="uid://fmiutihkf332" path="res://Prefabs/monedas.tscn" id="6_bibpp"]
+[ext_resource type="Texture2D" uid="uid://dok3hmes776g0" path="res://Sprites/Mutante/PowerUps/Electrino/Cuerpo.svg" id="9_pt3iu"]
+[ext_resource type="Texture2D" uid="uid://b6l02gs5l45jn" path="res://Sprites/Mutante/Creador de niveles icono.png" id="9_sbngu"]
+[ext_resource type="Texture2D" uid="uid://b14lys8ptpty8" path="res://Sprites/Creador de Avatar.png" id="10_2166h"]
+[ext_resource type="Texture2D" uid="uid://so8yulnv268y" path="res://Sprites/Mutante/PowerUps/Electrino/Brazo.svg" id="10_uas1y"]
+[ext_resource type="Texture2D" uid="uid://duosmttyqvh5c" path="res://Sprites/Modo dios icono.svg" id="11_3cmap"]
+[ext_resource type="Texture2D" uid="uid://be0njtld0juru" path="res://Sprites/Mutante/PowerUps/Electrino/Ojo.svg" id="11_ix2bu"]
+[ext_resource type="Texture2D" uid="uid://do5q06mwsj0e" path="res://Sprites/Mutante/PowerUps/Electrino/Boca.svg" id="12_gmmg3"]
+[ext_resource type="Texture2D" uid="uid://vcbt22yjpp2" path="res://Sprites/Modo pesadilla icono.svg" id="12_pt3iu"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="13_dlbiy"]
+
+[sub_resource type="GDScript" id="GDScript_8gkcb"]
+resource_name = "DialogoActivo"
+script/source = "extends Sprite2D
+@export var conky : Script
+func _ready() -> void:
+	conky.action()
+"
+
+[sub_resource type="GDScript" id="GDScript_pt3iu"]
+resource_name = "PowerUp"
+script/source = "extends Button
+
+@export var valor : int = 100
+var push : bool = false
+func _on_pressed() -> void:
+	if GameManager.Money != 0:
+		GameManager.Money -= valor
+		push = true
+
+
+func _on_use_pressed() -> void:
+	if push == true:
+		GameManager.ElectrinoPowerUp = true
+		$Sprite2D.modulate = Color()
+"
+
+[node name="Market" type="Node2D"]
+script = ExtResource("1_8gkcb")
+dialogueResource = ExtResource("2_mdqd7")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_kkouf")
+autoplay = true
+
+[node name="Boton2" type="Sprite2D" parent="."]
+position = Vector2(607.5, 505.5)
+scale = Vector2(9.35937, 4.26562)
+texture = ExtResource("2_6pw6g")
+script = SubResource("GDScript_8gkcb")
+conky = ExtResource("1_8gkcb")
+
+[node name="Agua" type="Sprite2D" parent="."]
+position = Vector2(657, 31.5)
+scale = Vector2(4.07422, 0.978516)
+texture = ExtResource("3_xiaux")
+
+[node name="Abajo" type="Sprite2D" parent="."]
+position = Vector2(351, 490)
+scale = Vector2(0.566751, 0.589938)
+texture = ExtResource("4_yiatk")
+
+[node name="Boton" type="Sprite2D" parent="."]
+modulate = Color(0.461749, 0.310872, 0, 1)
+position = Vector2(577, 581)
+scale = Vector2(5.9375, 0.8125)
+texture = ExtResource("2_6pw6g")
+
+[node name="BotonDeIr" parent="." instance=ExtResource("5_vqt8e")]
+position = Vector2(1201, 563)
+Text = "Salir"
+
+[node name="Monedas" parent="." instance=ExtResource("6_bibpp")]
+offset_left = 9.0
+offset_top = -7.0
+offset_right = 9.0
+offset_bottom = -7.0
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TabContainer" type="TabContainer" parent="Control"]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 290.0
+offset_right = 1150.0
+offset_bottom = 486.0
+current_tab = 0
+
+[node name="PowerUps" type="TabBar" parent="Control/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Buy" type="Button" parent="Control/TabContainer/PowerUps"]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 24.0
+offset_right = 131.0
+offset_bottom = 120.0
+script = SubResource("GDScript_pt3iu")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy"]
+position = Vector2(54.25001, 49.000023)
+scale = Vector2(0.20800777, 0.18750003)
+texture = ExtResource("9_pt3iu")
+
+[node name="Brazo" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+position = Vector2(-111.7749, 106.666504)
+scale = Vector2(0.44131464, 0.44270843)
+texture = ExtResource("10_uas1y")
+
+[node name="Brazo2" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+position = Vector2(99.7561, 106.666504)
+rotation = -1.2182468
+scale = Vector2(0.48298562, 0.40558186)
+skew = 0.07263386
+texture = ExtResource("10_uas1y")
+
+[node name="Ojo" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+position = Vector2(3.6054688, -48.000244)
+scale = Vector2(0.36355698, 0.4478227)
+texture = ExtResource("11_ix2bu")
+
+[node name="Ojo2" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+position = Vector2(46.873047, -42.666992)
+scale = Vector2(0.31864747, 0.38432556)
+texture = ExtResource("11_ix2bu")
+
+[node name="Boca" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+position = Vector2(8.413086, 9.333008)
+scale = Vector2(0.22505306, 0.1952863)
+texture = ExtResource("12_gmmg3")
+
+[node name="Pupila" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-4.50708, -42.666992)
+scale = Vector2(0.06572791, 0.076389246)
+texture = ExtResource("13_dlbiy")
+
+[node name="Pupila2" type="Sprite2D" parent="Control/TabContainer/PowerUps/Buy/Sprite2D"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(42.065674, -37.333496)
+scale = Vector2(0.06572791, 0.076389246)
+texture = ExtResource("13_dlbiy")
+
+[node name="Use" type="Button" parent="Control/TabContainer/PowerUps"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 124.0
+offset_right = 148.0
+offset_bottom = 158.0
+
+[node name="Label" type="Label" parent="Control/TabContainer/PowerUps/Use"]
+layout_mode = 0
+offset_left = 39.0
+offset_right = 95.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 25
+text = "Usar"
+
+[node name="Accesorios" type="TabBar" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Modos de juegos" type="TabBar" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/TabContainer/Modos de juegos"]
+position = Vector2(83.99999, 63.000008)
+scale = Vector2(0.19140622, 0.19531253)
+texture = ExtResource("9_sbngu")
+
+[node name="Label" type="Label" parent="Control/TabContainer/Modos de juegos"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 116.0
+offset_right = 159.0
+offset_bottom = 139.0
+text = "Creador de niveles"
+
+[node name="Label2" type="Label" parent="Control/TabContainer/Modos de juegos"]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 116.25
+offset_right = 313.0
+offset_bottom = 139.25
+text = "Creador de avatar"
+
+[node name="CreadorDeAvatar" type="Sprite2D" parent="Control/TabContainer/Modos de juegos"]
+position = Vector2(242, 63.24999)
+scale = Vector2(0.19238283, 0.19628902)
+texture = ExtResource("10_2166h")
+
+[node name="ModoDiosIcono" type="Sprite2D" parent="Control/TabContainer/Modos de juegos"]
+position = Vector2(394, 63.75)
+scale = Vector2(0.19531249, 0.19433595)
+texture = ExtResource("11_3cmap")
+
+[node name="Label3" type="Label" parent="Control/TabContainer/Modos de juegos"]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 115.75
+offset_right = 434.0
+offset_bottom = 138.75
+text = "Modo dios"
+
+[node name="ModoPesadilla" type="Sprite2D" parent="Control/TabContainer/Modos de juegos"]
+position = Vector2(544, 63.75)
+scale = Vector2(0.19531249, 0.19433595)
+texture = ExtResource("12_pt3iu")
+
+[node name="Label4" type="Label" parent="Control/TabContainer/Modos de juegos"]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 116.0
+offset_right = 615.0
+offset_bottom = 139.0
+text = "Modo pesadilla"
+
+[node name="ColorRect" type="ColorRect" parent="Control/TabContainer/Modos de juegos"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 140.0
+offset_right = 606.0
+offset_bottom = 160.0
+color = Color(0.991679, 0.29109517, 0, 1)
+
+[node name="Label" type="Label" parent="Control/TabContainer/Modos de juegos/ColorRect"]
+layout_mode = 0
+offset_left = 241.0
+offset_top = -1.0
+offset_right = 356.0
+offset_bottom = 22.0
+text = "Proximamente"
+
+[node name="Cosas para Harmony" type="TabBar" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[connection signal="pressed" from="Control/TabContainer/PowerUps/Buy" to="Control/TabContainer/PowerUps/Buy" method="_on_pressed"]
+[connection signal="pressed" from="Control/TabContainer/PowerUps/Use" to="Control/TabContainer/PowerUps/Buy" method="_on_use_pressed"]

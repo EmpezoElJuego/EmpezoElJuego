@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c64k5kvsltc14"]
+
+[ext_resource type="Texture2D" uid="uid://b2l1ujo5625ea" path="res://Sprites/Alguino Salvaje/Alguino Salvaje.svg" id="1_1piah"]
+[ext_resource type="Texture2D" uid="uid://ylm5abnpa7y7" path="res://Sprites/Ojo.svg" id="2_r383w"]
+
+[node name="Alguino Salvaje Base" type="Node2D"]
+
+[node name="AlguinoSalvaje" type="Sprite2D" parent="."]
+position = Vector2(15, -12)
+scale = Vector2(0.49804688, 0.51171875)
+texture = ExtResource("1_1piah")
+
+[node name="Ojo" type="Sprite2D" parent="."]
+position = Vector2(-5, 46)
+scale = Vector2(0.2529297, 0.2900391)
+texture = ExtResource("2_r383w")

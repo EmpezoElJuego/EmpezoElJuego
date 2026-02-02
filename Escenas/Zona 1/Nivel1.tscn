@@ -1,0 +1,639 @@
+[gd_scene format=3 uid="uid://5wtg1x81bhe6"]
+
+[ext_resource type="PackedScene" uid="uid://d26mptbe0boyg" path="res://Prefabs/menu_pausa.tscn" id="1_qxqtn"]
+[ext_resource type="Script" uid="uid://cwol7hi1qe8ns" path="res://Scripts/Tiempo.gd" id="1_tp377"]
+[ext_resource type="PackedScene" uid="uid://bfqq3v7mu8bto" path="res://Prefabs/boton_pausa.tscn" id="2_h5g0c"]
+[ext_resource type="Texture2D" uid="uid://eo1jx5op7ym1" path="res://Fondos/Background1.png" id="2_hmilc"]
+[ext_resource type="Texture2D" uid="uid://dm4quayynjuu2" path="res://Fondos/PastoDeFondo.svg" id="3_veof8"]
+[ext_resource type="Texture2D" uid="uid://blbsdje0naiyi" path="res://Fondos/FondoPasto.svg" id="4_3gep5"]
+[ext_resource type="AudioStream" uid="uid://c63lvu2krdp2b" path="res://sfx/Musica/The House.mp3" id="5_ljjcr"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="6_oks56"]
+[ext_resource type="Texture2D" uid="uid://iavjr82lm8c8" path="res://Fondos/Arbustos.svg" id="7_l2cwi"]
+[ext_resource type="Texture2D" uid="uid://bm5eq4nc6uryf" path="res://Sprites/Contorno.svg" id="8_aht7t"]
+[ext_resource type="Texture2D" uid="uid://bcto1vr3lbslv" path="res://Sprites/Pavimento.svg" id="9_stray"]
+[ext_resource type="Texture2D" uid="uid://l0w1ibxida24" path="res://Sprites/Electriposte/Electripostecuerpo.svg" id="10_dbdp6"]
+[ext_resource type="Texture2D" uid="uid://cgc6moykk6bwp" path="res://Sprites/Casa.svg" id="11_ma2xx"]
+[ext_resource type="PackedScene" uid="uid://clir37uclffyk" path="res://Prefabs/Baldosas.tscn" id="12_7m566"]
+[ext_resource type="Script" uid="uid://cycu46uliia14" path="res://Scripts/Instanciador.gd" id="13_b4tq0"]
+[ext_resource type="PackedScene" uid="uid://n6ko3mwpyxxy" path="res://Prefabs/mutante_basico.tscn" id="14_ef155"]
+[ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="15_b8cae"]
+[ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="16_f7hdk"]
+[ext_resource type="PackedScene" uid="uid://cu8ouawq7igih" path="res://Prefabs/proyectil.tscn" id="17_4u4bi"]
+[ext_resource type="Script" uid="uid://cqifwrh67lfmp" path="res://Scripts/Interfaz.gd" id="18_x158p"]
+[ext_resource type="Texture2D" uid="uid://ppbo2jm5ogkd" path="res://Sprites/Boton.svg" id="19_3x0il"]
+[ext_resource type="PackedScene" uid="uid://cytx1k1vfes0f" path="res://Prefabs/Cartas/Mazorca Carta.tscn" id="20_jcn5g"]
+[ext_resource type="PackedScene" uid="uid://dncbhluvhxnjy" path="res://Prefabs/ganado.tscn" id="21_nao7k"]
+[ext_resource type="PackedScene" uid="uid://dtqesyw4qkyio" path="res://Escenas/perdido.tscn" id="22_vreyt"]
+[ext_resource type="Texture2D" uid="uid://5ctbl5imfefy" path="res://Sprites/Luna.svg" id="23_skgny"]
+[ext_resource type="Texture2D" uid="uid://c622fxx7rcr46" path="res://Sprites/Win.svg" id="24_k4l6i"]
+[ext_resource type="Script" uid="uid://pmxy31r2ryyr" path="res://Scripts/Muerte.gd" id="25_12yct"]
+[ext_resource type="Texture2D" uid="uid://dapi1img5ivhe" path="res://Sprites/Tulva.svg" id="25_nripc"]
+[ext_resource type="Texture2D" uid="uid://b0khmuoh5nyqx" path="res://Sprites/RellenoTulva.svg" id="26_ae3fx"]
+[ext_resource type="Script" uid="uid://oa4b6fcbju2r" path="res://Scripts/tulva.gd" id="27_ca2cx"]
+[ext_resource type="PackedScene" uid="uid://3wr28aqti2pw" path="res://Prefabs/PowerUps/Electrino.tscn" id="29_5hsh1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lx6mi"]
+size = Vector2(3135, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4upu"]
+size = Vector2(688, 829.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oxbf3"]
+bg_color = Color(0, 0.635276, 0.957565, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qs6mo"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg3a6"]
+size = Vector2(287, 1114)
+
+[sub_resource type="GDScript" id="GDScript_5hsh1"]
+resource_name = "ElectrinoActive"
+script/source = "extends Node2D
+
+func _ready() -> void:
+	if GameManager.ElectrinoPowerUp == false:
+		$Electrino.process_mode = Node.PROCESS_MODE_DISABLED
+		$Electrino.visible = false
+	if GameManager.ElectrinoPowerUp == true:
+		$Electrino.process_mode = Node.PROCESS_MODE_INHERIT
+		$Electrino.visible = true
+"
+
+[node name="Nivel1" type="Node2D" unique_id=1625891824]
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=128551724]
+layer = 4
+
+[node name="MenuPausa" parent="CanvasLayer2" unique_id=1875505865 node_paths=PackedStringArray("Nivel") instance=ExtResource("1_qxqtn")]
+Nivel = NodePath("../../Ni")
+
+[node name="Ni" type="Node2D" parent="." unique_id=1951548738]
+
+[node name="Fondos" type="Node2D" parent="Ni" unique_id=1800136150]
+script = ExtResource("1_tp377")
+
+[node name="Background1" type="Sprite2D" parent="Ni/Fondos" unique_id=2104743826]
+modulate = Color(0.105882, 0.996078, 0, 1)
+position = Vector2(876, 543)
+texture = ExtResource("2_hmilc")
+
+[node name="Pasto" type="Sprite2D" parent="Ni/Fondos/Background1" unique_id=705677]
+position = Vector2(0, -1)
+texture = ExtResource("3_veof8")
+
+[node name="Wordfondo" type="Sprite2D" parent="Ni/Fondos" unique_id=290533188]
+z_index = -1
+position = Vector2(889, 512.25)
+scale = Vector2(2.10885, 1.57269)
+texture = ExtResource("4_3gep5")
+
+[node name="Timer" type="Timer" parent="Ni/Fondos" unique_id=1961255632]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="Ni/Fondos" unique_id=709057390]
+position = Vector2(603, 318)
+zoom = Vector2(0.4, 0.4)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Ni/Fondos/Camera2D" unique_id=447745391]
+stream = ExtResource("5_ljjcr")
+autoplay = true
+
+[node name="Timer2" type="Timer" parent="Ni/Fondos" unique_id=488277341]
+wait_time = 10.0
+one_shot = true
+
+[node name="Fondo" type="Sprite2D" parent="Ni/Fondos" unique_id=1777693100]
+modulate = Color(0, 1, 1, 1)
+z_index = -9
+position = Vector2(1475, 267)
+scale = Vector2(17.786, 7.816)
+texture = ExtResource("6_oks56")
+
+[node name="Arbusto" type="Sprite2D" parent="Ni/Fondos" unique_id=1575783148]
+z_index = 14
+position = Vector2(2629, 335)
+scale = Vector2(5.496, 5.756)
+texture = ExtResource("7_l2cwi")
+
+[node name="Contorno" type="Sprite2D" parent="Ni/Fondos" unique_id=1090259268]
+position = Vector2(986, 544.5)
+scale = Vector2(4.14453, 2.2793)
+texture = ExtResource("8_aht7t")
+
+[node name="Pavimento" type="Sprite2D" parent="Ni/Fondos" unique_id=1808288773]
+z_index = -1
+z_as_relative = false
+position = Vector2(-716, 551)
+scale = Vector2(2.8, 2.196)
+texture = ExtResource("9_stray")
+
+[node name="Boton" type="Sprite2D" parent="Ni/Fondos" unique_id=68601786]
+modulate = Color(0.85098, 0.47451, 0, 1)
+position = Vector2(284, -506)
+scale = Vector2(5.564, 0.048)
+texture = ExtResource("6_oks56")
+
+[node name="Electripostecuerpo" type="Sprite2D" parent="Ni/Fondos" unique_id=2133575456]
+position = Vector2(-937, -329)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo2" type="Sprite2D" parent="Ni/Fondos" unique_id=887547705]
+position = Vector2(-527, -329)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo3" type="Sprite2D" parent="Ni/Fondos" unique_id=1948189440]
+position = Vector2(-131, -329)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo4" type="Sprite2D" parent="Ni/Fondos" unique_id=79184304]
+position = Vector2(307, -329)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo5" type="Sprite2D" parent="Ni/Fondos" unique_id=1234193192]
+position = Vector2(720, -335)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo6" type="Sprite2D" parent="Ni/Fondos" unique_id=2115762030]
+position = Vector2(1139, -335)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Electripostecuerpo7" type="Sprite2D" parent="Ni/Fondos" unique_id=2018815415]
+position = Vector2(1563, -335)
+scale = Vector2(2.28846, 2.75)
+texture = ExtResource("10_dbdp6")
+
+[node name="Casa" type="Sprite2D" parent="Ni/Fondos" unique_id=1006507135]
+position = Vector2(-1176, 469)
+scale = Vector2(2.46484, 1.84961)
+texture = ExtResource("11_ma2xx")
+
+[node name="Casillas" type="Node2D" parent="Ni" unique_id=1871110313]
+position = Vector2(883, 543)
+
+[node name="Baldosas" parent="Ni/Casillas" unique_id=406516824 instance=ExtResource("12_7m566")]
+position = Vector2(-792, -447)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas2" parent="Ni/Casillas" unique_id=1324520166 instance=ExtResource("12_7m566")]
+position = Vector2(-611, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas3" parent="Ni/Casillas" unique_id=872730761 instance=ExtResource("12_7m566")]
+position = Vector2(-431, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas4" parent="Ni/Casillas" unique_id=109137031 instance=ExtResource("12_7m566")]
+position = Vector2(-792, -266)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas5" parent="Ni/Casillas" unique_id=1997267113 instance=ExtResource("12_7m566")]
+position = Vector2(-611, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas6" parent="Ni/Casillas" unique_id=1735046270 instance=ExtResource("12_7m566")]
+position = Vector2(-431, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas7" parent="Ni/Casillas" unique_id=1328351389 instance=ExtResource("12_7m566")]
+position = Vector2(-791, -83)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas8" parent="Ni/Casillas" unique_id=216870655 instance=ExtResource("12_7m566")]
+position = Vector2(-610, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas9" parent="Ni/Casillas" unique_id=2018832573 instance=ExtResource("12_7m566")]
+position = Vector2(-430, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas10" parent="Ni/Casillas" unique_id=1230528562 instance=ExtResource("12_7m566")]
+position = Vector2(-792, 97)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas11" parent="Ni/Casillas" unique_id=1035433248 instance=ExtResource("12_7m566")]
+position = Vector2(-611, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas12" parent="Ni/Casillas" unique_id=1255436673 instance=ExtResource("12_7m566")]
+position = Vector2(-431, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas13" parent="Ni/Casillas" unique_id=931977446 instance=ExtResource("12_7m566")]
+position = Vector2(-792, 278)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas14" parent="Ni/Casillas" unique_id=2061739395 instance=ExtResource("12_7m566")]
+position = Vector2(-611, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas15" parent="Ni/Casillas" unique_id=1695955195 instance=ExtResource("12_7m566")]
+position = Vector2(-431, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas16" parent="Ni/Casillas" unique_id=1333679698 instance=ExtResource("12_7m566")]
+position = Vector2(-791, 461)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas17" parent="Ni/Casillas" unique_id=1683846346 instance=ExtResource("12_7m566")]
+position = Vector2(-610, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas18" parent="Ni/Casillas" unique_id=1505204336 instance=ExtResource("12_7m566")]
+position = Vector2(-430, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas19" parent="Ni/Casillas" unique_id=942014249 instance=ExtResource("12_7m566")]
+position = Vector2(-250, -447)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas20" parent="Ni/Casillas" unique_id=1442109096 instance=ExtResource("12_7m566")]
+position = Vector2(-69, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas21" parent="Ni/Casillas" unique_id=1366551223 instance=ExtResource("12_7m566")]
+position = Vector2(111, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas22" parent="Ni/Casillas" unique_id=1531366521 instance=ExtResource("12_7m566")]
+position = Vector2(-250, -266)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas23" parent="Ni/Casillas" unique_id=451778341 instance=ExtResource("12_7m566")]
+position = Vector2(-69, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas24" parent="Ni/Casillas" unique_id=915653284 instance=ExtResource("12_7m566")]
+position = Vector2(111, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas25" parent="Ni/Casillas" unique_id=1033644449 instance=ExtResource("12_7m566")]
+position = Vector2(-249, -83)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas26" parent="Ni/Casillas" unique_id=1378033191 instance=ExtResource("12_7m566")]
+position = Vector2(-68, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas27" parent="Ni/Casillas" unique_id=1650193106 instance=ExtResource("12_7m566")]
+position = Vector2(112, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas28" parent="Ni/Casillas" unique_id=551601780 instance=ExtResource("12_7m566")]
+position = Vector2(-250, 97)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas29" parent="Ni/Casillas" unique_id=1980133953 instance=ExtResource("12_7m566")]
+position = Vector2(-69, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas30" parent="Ni/Casillas" unique_id=301570158 instance=ExtResource("12_7m566")]
+position = Vector2(111, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas31" parent="Ni/Casillas" unique_id=1067782162 instance=ExtResource("12_7m566")]
+position = Vector2(-250, 278)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas32" parent="Ni/Casillas" unique_id=1168378709 instance=ExtResource("12_7m566")]
+position = Vector2(-69, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas33" parent="Ni/Casillas" unique_id=692179161 instance=ExtResource("12_7m566")]
+position = Vector2(111, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas34" parent="Ni/Casillas" unique_id=745852819 instance=ExtResource("12_7m566")]
+position = Vector2(-249, 461)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas35" parent="Ni/Casillas" unique_id=1050140397 instance=ExtResource("12_7m566")]
+position = Vector2(-68, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas37" parent="Ni/Casillas" unique_id=257032864 instance=ExtResource("12_7m566")]
+position = Vector2(292, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas38" parent="Ni/Casillas" unique_id=138350254 instance=ExtResource("12_7m566")]
+position = Vector2(473, -445)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas39" parent="Ni/Casillas" unique_id=749079081 instance=ExtResource("12_7m566")]
+position = Vector2(653, -445)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas40" parent="Ni/Casillas" unique_id=34305949 instance=ExtResource("12_7m566")]
+position = Vector2(292, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas41" parent="Ni/Casillas" unique_id=1267559696 instance=ExtResource("12_7m566")]
+position = Vector2(473, -264)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas42" parent="Ni/Casillas" unique_id=1408412118 instance=ExtResource("12_7m566")]
+position = Vector2(653, -264)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas43" parent="Ni/Casillas" unique_id=922375394 instance=ExtResource("12_7m566")]
+position = Vector2(293, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas44" parent="Ni/Casillas" unique_id=2133629774 instance=ExtResource("12_7m566")]
+position = Vector2(474, -81)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas45" parent="Ni/Casillas" unique_id=1732209646 instance=ExtResource("12_7m566")]
+position = Vector2(654, -81)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas46" parent="Ni/Casillas" unique_id=188117928 instance=ExtResource("12_7m566")]
+position = Vector2(292, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas47" parent="Ni/Casillas" unique_id=1354872308 instance=ExtResource("12_7m566")]
+position = Vector2(473, 99)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas48" parent="Ni/Casillas" unique_id=1573633128 instance=ExtResource("12_7m566")]
+position = Vector2(653, 99)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas49" parent="Ni/Casillas" unique_id=774019999 instance=ExtResource("12_7m566")]
+position = Vector2(292, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas50" parent="Ni/Casillas" unique_id=1446158276 instance=ExtResource("12_7m566")]
+position = Vector2(473, 280)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas51" parent="Ni/Casillas" unique_id=1366130281 instance=ExtResource("12_7m566")]
+position = Vector2(653, 280)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas52" parent="Ni/Casillas" unique_id=424892817 instance=ExtResource("12_7m566")]
+position = Vector2(293, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas53" parent="Ni/Casillas" unique_id=1176754664 instance=ExtResource("12_7m566")]
+position = Vector2(474, 463)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas54" parent="Ni/Casillas" unique_id=1126666961 instance=ExtResource("12_7m566")]
+position = Vector2(654, 463)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas55" parent="Ni/Casillas" unique_id=1056481924 instance=ExtResource("12_7m566")]
+position = Vector2(834, -446)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas56" parent="Ni/Casillas" unique_id=242821357 instance=ExtResource("12_7m566")]
+position = Vector2(1015, -445)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas57" parent="Ni/Casillas" unique_id=865028037 instance=ExtResource("12_7m566")]
+position = Vector2(834, -265)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas58" parent="Ni/Casillas" unique_id=273293735 instance=ExtResource("12_7m566")]
+position = Vector2(1015, -264)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas59" parent="Ni/Casillas" unique_id=2126945726 instance=ExtResource("12_7m566")]
+position = Vector2(835, -82)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas60" parent="Ni/Casillas" unique_id=509497151 instance=ExtResource("12_7m566")]
+position = Vector2(1016, -81)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas61" parent="Ni/Casillas" unique_id=1260480490 instance=ExtResource("12_7m566")]
+position = Vector2(834, 98)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas62" parent="Ni/Casillas" unique_id=281310292 instance=ExtResource("12_7m566")]
+position = Vector2(1015, 99)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas63" parent="Ni/Casillas" unique_id=1069431653 instance=ExtResource("12_7m566")]
+position = Vector2(834, 279)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas64" parent="Ni/Casillas" unique_id=341899200 instance=ExtResource("12_7m566")]
+position = Vector2(1015, 280)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas65" parent="Ni/Casillas" unique_id=628098460 instance=ExtResource("12_7m566")]
+position = Vector2(835, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas66" parent="Ni/Casillas" unique_id=1993808990 instance=ExtResource("12_7m566")]
+position = Vector2(1016, 463)
+scale = Vector2(1.007, 1)
+
+[node name="Baldosas36" parent="Ni/Casillas" unique_id=1894582554 instance=ExtResource("12_7m566")]
+position = Vector2(112, 462)
+scale = Vector2(1.007, 1)
+
+[node name="Instanciador" type="Node2D" parent="Ni" unique_id=421607664 node_paths=PackedStringArray("timerlevel")]
+script = ExtResource("13_b4tq0")
+mutant = [ExtResource("14_ef155"), ExtResource("14_ef155"), ExtResource("14_ef155"), ExtResource("14_ef155")]
+timerlevel = NodePath("../Fondos")
+oleada_final = 1
+MarcadorDeTiempo = 0
+
+[node name="a1" type="Marker2D" parent="Ni/Instanciador" unique_id=1229559945]
+position = Vector2(2078, 82)
+
+[node name="a2" type="Marker2D" parent="Ni/Instanciador" unique_id=1491609122]
+position = Vector2(2080, 271)
+
+[node name="a3" type="Marker2D" parent="Ni/Instanciador" unique_id=585516369]
+position = Vector2(2087, 448)
+
+[node name="a4" type="Marker2D" parent="Ni/Instanciador" unique_id=355899696]
+position = Vector2(2087, 632)
+
+[node name="a5" type="Marker2D" parent="Ni/Instanciador" unique_id=190949973]
+position = Vector2(2087, 827)
+
+[node name="a6" type="Marker2D" parent="Ni/Instanciador" unique_id=1599439217]
+position = Vector2(2089, 998)
+
+[node name="Timer" type="Timer" parent="Ni/Instanciador" unique_id=2062999982]
+wait_time = 20.0
+autostart = true
+
+[node name="Colliders" type="Node2D" parent="Ni" unique_id=1634923283]
+
+[node name="1" type="Area2D" parent="Ni/Colliders" unique_id=1536741318 groups=["1"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/1" unique_id=700638271]
+position = Vector2(411, -18)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="2" type="Area2D" parent="Ni/Colliders" unique_id=408587123 groups=["2"]]
+position = Vector2(0, 1133)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/2" unique_id=102203929]
+position = Vector2(416.5, -18)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="resortera" type="Node2D" parent="Ni" unique_id=1657208282 node_paths=PackedStringArray("Proyectil")]
+z_index = 1
+position = Vector2(-404, 262)
+script = ExtResource("15_b8cae")
+Proyectil = NodePath("Proyectil")
+
+[node name="Resortera2" type="Sprite2D" parent="Ni/resortera" unique_id=1001301959]
+z_index = 1
+position = Vector2(32, 157)
+scale = Vector2(0.656171, 0.73642)
+texture = ExtResource("16_f7hdk")
+
+[node name="Proyectil" parent="Ni/resortera" unique_id=2016097842 instance=ExtResource("17_4u4bi")]
+rotation = -0.00089824
+
+[node name="Collision" type="Area2D" parent="Ni/resortera" unique_id=1699480986]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/resortera/Collision" unique_id=1362515074]
+position = Vector2(-88, 129.25)
+shape = SubResource("RectangleShape2D_e4upu")
+
+[node name="Point" type="Marker2D" parent="Ni/resortera" unique_id=1661179706]
+position = Vector2(-1, -2)
+
+[node name="Tulva" type="TextureProgressBar" parent="Ni/resortera" unique_id=523938986]
+offset_left = -88.0
+offset_top = -299.0
+offset_right = 424.0
+offset_bottom = 213.0
+scale = Vector2(0.382875, 0.398222)
+max_value = 200.0
+value = 200.0
+fill_mode = 3
+texture_under = ExtResource("25_nripc")
+texture_progress = ExtResource("26_ae3fx")
+script = ExtResource("27_ca2cx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Ni" unique_id=796569908]
+script = ExtResource("18_x158p")
+progresoMAX2 = 10
+
+[node name="Timer" type="Timer" parent="Ni/CanvasLayer" unique_id=1502367384]
+wait_time = 25.0
+one_shot = true
+
+[node name="Ganado" parent="Ni/CanvasLayer" unique_id=1112612408 instance=ExtResource("21_nao7k")]
+visible = false
+Level = 1
+
+[node name="Perdido" parent="Ni/CanvasLayer" unique_id=2048037458 instance=ExtResource("22_vreyt")]
+visible = false
+
+[node name="Control" type="Control" parent="Ni/CanvasLayer" unique_id=1879237531]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Carta Mazorca" parent="Ni/CanvasLayer/Control" unique_id=194063063 instance=ExtResource("20_jcn5g")]
+position = Vector2(440, 73)
+
+[node name="Slide" type="Sprite2D" parent="Ni/CanvasLayer/Control" unique_id=1818838674]
+position = Vector2(1185.5, 95)
+scale = Vector2(1.36979, 0.708333)
+texture = ExtResource("19_3x0il")
+
+[node name="Special" type="Label" parent="Ni/CanvasLayer/Control" unique_id=1044007139]
+layout_mode = 0
+offset_left = 1089.0
+offset_top = 21.0
+offset_right = 1278.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 70
+text = "///////"
+
+[node name="TiempoSpecial" type="Label" parent="Ni/CanvasLayer/Control" unique_id=2055178418]
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 82.0
+offset_right = 1201.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(1, 0.219608, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CTQ" type="ProgressBar" parent="Ni/CanvasLayer/Control" unique_id=1016318314]
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 143.0
+offset_right = 1558.0
+offset_bottom = 252.0
+rotation = 3.14229
+scale = Vector2(0.60012, 0.360042)
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_styles/background = SubResource("StyleBoxFlat_oxbf3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qs6mo")
+max_value = 60.0
+
+[node name="Luna" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=1661720334]
+position = Vector2(21.6866, 58.3014)
+rotation = 3.14043
+scale = Vector2(0.250601, 0.352606)
+skew = 0.000744104
+texture = ExtResource("23_skgny")
+
+[node name="Win" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=593258422]
+visible = false
+position = Vector2(18.3529, 55.5278)
+rotation = 3.13046
+scale = Vector2(0.262995, 0.544514)
+texture = ExtResource("24_k4l6i")
+
+[node name="BotonDePausa" parent="Ni/CanvasLayer" unique_id=1480790444 node_paths=PackedStringArray("PausaMenu", "Nivel") instance=ExtResource("2_h5g0c")]
+z_index = 1
+position = Vector2(1305, 160)
+PausaMenu = NodePath("../../../CanvasLayer2/MenuPausa")
+Nivel = NodePath("../..")
+
+[node name="Muerte" type="Area2D" parent="Ni" unique_id=1677337593]
+position = Vector2(-865, 318)
+script = ExtResource("25_12yct")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Muerte" unique_id=568991752]
+position = Vector2(-153.5, 224)
+shape = SubResource("RectangleShape2D_vg3a6")
+
+[node name="ActiveElectrino" type="Node2D" parent="Ni" unique_id=357255880]
+script = SubResource("GDScript_5hsh1")
+
+[node name="Electrino" parent="Ni/ActiveElectrino" unique_id=883198172 instance=ExtResource("29_5hsh1")]
+visible = false
+position = Vector2(-100, 489)
+scale = Vector2(0.5, 0.5)
+
+[connection signal="timeout" from="Ni/Fondos/Timer" to="Ni/Fondos" method="_on_timer_timeout"]
+[connection signal="timeout" from="Ni/Fondos/Timer2" to="Ni/Fondos" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Ni/Instanciador/Timer" to="Ni/Instanciador" method="_on_timer_timeout"]
+[connection signal="mouse_entered" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_entered"]
+[connection signal="mouse_exited" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_exited"]
+[connection signal="timeout" from="Ni/CanvasLayer/Timer" to="Ni/CanvasLayer" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Ni/Muerte" to="Ni/Muerte" method="_on_area_entered"]

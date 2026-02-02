@@ -1,0 +1,15 @@
+[remap]
+
+importer="dialogue_manager_compiler_13"
+type="Resource"
+uid="uid://xmsgytpmjpwy"
+path="res://.godot/imported/PC.dialogue-4608aff0d94864d92cfa6e50ddf21efe.tres"
+
+[deps]
+
+source_file="res://Dialogos/PC.dialogue"
+dest_files=["res://.godot/imported/PC.dialogue-4608aff0d94864d92cfa6e50ddf21efe.tres"]
+
+[params]
+
+defaults=true

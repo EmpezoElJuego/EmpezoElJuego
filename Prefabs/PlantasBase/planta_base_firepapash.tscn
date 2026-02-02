@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://bw8norcm06cq5"]
+
+[ext_resource type="Texture2D" uid="uid://cm268s77l2h5x" path="res://Sprites/Fire.svg" id="1_kdu2f"]
+[ext_resource type="Texture2D" uid="uid://bcl5dyswxoxsx" path="res://Sprites/Firepapash/Cuerpo.svg" id="2_ugmww"]
+[ext_resource type="Texture2D" uid="uid://bqh24esp4klrp" path="res://Sprites/Firepapash/Boca negra.svg" id="3_4cd5f"]
+[ext_resource type="Texture2D" uid="uid://cm1op851pgnpw" path="res://Sprites/Firepapash/Ojo negro.svg" id="4_lbuyp"]
+
+[node name="PlantaBaseFirepapash" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.16, 0.16)
+
+[node name="Fire" type="Sprite2D" parent="."]
+position = Vector2(268.75, -1006.25)
+scale = Vector2(0.670898, 0.756348)
+texture = ExtResource("1_kdu2f")
+
+[node name="Mazorca" type="Sprite2D" parent="."]
+position = Vector2(262.5, -649)
+scale = Vector2(1, 0.873341)
+texture = ExtResource("2_ugmww")
+
+[node name="Cara" type="Node2D" parent="Mazorca"]
+position = Vector2(-193.75, -406.25)
+scale = Vector2(1, 0.855)
+
+[node name="BocaNegra" type="Sprite2D" parent="Mazorca/Cara"]
+position = Vector2(215.517, 387.212)
+scale = Vector2(1.73985, 2.33044)
+texture = ExtResource("3_4cd5f")
+
+[node name="OjoNegro" type="Sprite2D" parent="Mazorca/Cara"]
+position = Vector2(165.005, 219.42)
+scale = Vector2(1.20667, 1.46997)
+texture = ExtResource("4_lbuyp")
+
+[node name="OjoNegro2" type="Sprite2D" parent="Mazorca/Cara"]
+position = Vector2(276.131, 219.42)
+scale = Vector2(-1.35259, -1.45563)
+texture = ExtResource("4_lbuyp")

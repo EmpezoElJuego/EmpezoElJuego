@@ -1,0 +1,499 @@
+[gd_scene load_steps=17 format=3 uid="uid://cuiv3nundjtr7"]
+
+[ext_resource type="Texture2D" uid="uid://ddoe0h33uwbwo" path="res://Sprites/Mutante/PixelART/Mutant Pixel.png" id="3_uuylx"]
+[ext_resource type="Texture2D" uid="uid://bobvf80vidqey" path="res://Sprites/Mutante/PixelART/Mutant Pixel 1.png" id="4_np3js"]
+[ext_resource type="Texture2D" uid="uid://bp62erk5blhi1" path="res://Sprites/Mutante/PixelART/Mutant Pixel 2.png" id="5_tqq2y"]
+[ext_resource type="Texture2D" uid="uid://cxt1smb6rqqie" path="res://Sprites/Mutante/PixelART/Mutant Pixel 3.png" id="6_np3js"]
+[ext_resource type="AudioStream" uid="uid://6df52l60dbm" path="res://sfx/Pegar.mp3" id="7_28pfj"]
+[ext_resource type="Texture2D" uid="uid://de0hvkiybguun" path="res://Sprites/Mutante/PixelART/Sprite Error.png" id="7_tqq2y"]
+
+[sub_resource type="GDScript" id="GDScript_np3js"]
+resource_name = "Pixels"
+script/source = "extends CharacterBody2D
+
+
+@export var SPEED : float = 200.0
+@export var SPEEDmax : float = 210.0
+@export var impulse : float = 500.0
+var move : int = 0
+@export var debugmode : bool = false
+@export var life : float = 2
+@export var time : int = 400
+@export var ganancia : int = 5
+@export var EsColor = false
+func _physics_process(delta):
+	print(GameManager.CacheMoney)
+	if debugmode == true:
+		if Input.is_action_pressed(\"ui_accept\"):
+			queue_free()
+		if Input.is_action_just_pressed(\"ui_left\"):
+			move = 4
+	$AudioStreamPlayer2D.pitch_scale = randf_range(1.75,1.15)
+	if GameManager.CambioDeTiempo == true:
+		SPEED = SPEEDmax
+		$SpriteError.visible = true
+	if life <= 0:
+		move = 4
+	if move == 0:
+		position.x -= SPEED * delta
+		$AudioStreamPlayer2D.stop()
+		$AnimationPlayer.play(\"Walk\")
+	if move == 1:
+		position.y -= SPEED * delta
+		position.x -= SPEED * delta
+	if move == 2:
+		position.y += SPEED * delta
+		position.x -= SPEED * delta
+	if move == 5:
+		position.y -= SPEED * delta
+		position.x += SPEED * delta
+	if move == 6:
+		position.y -= SPEED * delta
+		position.x -= SPEED * delta
+	if move == 3:
+		$Timer.stop()
+		$AnimationPlayer.play(\"pegar\")
+	if move == 4:
+		$Timer.stop()
+		$AnimationPlayer.play(\"Muerte\")
+		$CollisionShape2D.disabled = true
+		$DetectorDeProyectiles/CollisionShape2D.disabled = true
+		$DetectorDeColliders/CollisionShape2D.disabled = true
+	if move == 7:
+		$Timer.stop()
+		position.x += impulse * delta
+		time -= 10
+		if time == 0:
+			$Timer.start()
+			move = 1
+			time = 400
+		
+		
+
+func _on_timer_timeout():
+	move = randi_range(1,2)
+
+func _on_detector_de_colliders_area_entered(area):
+	if area.is_in_group(\"Electrino\"):
+		$AnimationPlayer.play(\"Daño\")
+		life -= 1
+	if area.is_in_group(\"1\"):
+		move = 2
+	if area.is_in_group(\"2\"):
+		move = 1
+	if area.is_in_group(\"3\"):
+		move = 6
+	if area.is_in_group(\"4\"):
+		move = 5
+	if area.is_in_group(\"Trampo\"):
+		move = 7
+	
+	if area.is_in_group(\"Planta\"):
+		move = 3
+		$AudioStreamPlayer2D.play()
+	if area.is_in_group(\"Arbolin\") && EsColor == true:
+		move = 4
+	
+	
+
+
+
+func _on_detector_de_colliders_area_exited(area):
+	if area.is_in_group(\"Planta\"):
+		move = 0
+		$Timer.start()
+	
+
+
+func _on_detector_de_proyectiles_body_entered(body):
+	if body.is_in_group(\"Electrocutar\"):
+		$AnimationPlayer.play(\"Daño\")
+		life -= 0.5
+	if body.is_in_group(\"Proyectil\"):
+		$AnimationPlayer.play(\"Daño\")
+		get_tree().get_first_node_in_group(\"Proyectil\").Destroyed = true
+		life -= 1
+		print(\"MASTERMASXTATATATATATA\")
+	if body.is_in_group(\"Habilidad\"):
+		$AnimationPlayer.play(\"Daño\")
+		life -= 1
+	if body.is_in_group(\"Espinas\"):
+		move = 7
+	if body.is_in_group(\"Mutante\"):
+		GameManager.Perdido = true
+
+
+func _on_animation_player_animation_finished(anim_name):
+	if anim_name == \"Daño\":
+		$AnimationPlayer.play(\"Walk\")
+		GameManager.CacheMoney += ganancia
+		
+	if anim_name == \"Muerte\":
+		queue_free()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwa18"]
+radius = 38.5
+height = 341.0
+
+[sub_resource type="Animation" id="Animation_epmyu"]
+resource_name = "Daño"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MutantPixel3:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MutantPixel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MutantPixel1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MutantPixel2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_xa65q"]
+resource_name = "Muerte"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MutantPixel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MutantPixel1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MutantPixel2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MutantPixel3:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MutantPixel3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vnh4h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MutantPixel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MutantPixel1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MutantPixel2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MutantPixel3:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MutantPixel3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3v40c"]
+resource_name = "Walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MutantPixel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MutantPixel1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MutantPixel2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_jpx34"]
+resource_name = "pegar"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MutantPixel:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MutantPixel1:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MutantPixel2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MutantPixel3:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1ps7h"]
+_data = {
+&"Daño": SubResource("Animation_epmyu"),
+&"Muerte": SubResource("Animation_xa65q"),
+&"RESET": SubResource("Animation_vnh4h"),
+&"Walk": SubResource("Animation_3v40c"),
+&"pegar": SubResource("Animation_jpx34")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j837h"]
+size = Vector2(123, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7f56"]
+size = Vector2(96, 315)
+
+[node name="MutanteBasicoPixels" type="CharacterBody2D" groups=["Entidad", "Mutantana", "Mutante"]]
+script = SubResource("GDScript_np3js")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -146)
+shape = SubResource("CapsuleShape2D_kwa18")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_1ps7h")
+}
+autoplay = "Walk"
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="DetectorDeColliders" type="Area2D" parent="." groups=["Mutante"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDeColliders"]
+position = Vector2(-18.5, 6)
+shape = SubResource("RectangleShape2D_j837h")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_28pfj")
+volume_db = -1.067
+pitch_scale = 1.01
+
+[node name="DetectorDeProyectiles" type="Area2D" parent="." groups=["Mutantana"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDeProyectiles"]
+position = Vector2(0, -147.5)
+shape = SubResource("RectangleShape2D_y7f56")
+
+[node name="MutantPixel" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-2, -148.00002)
+scale = Vector2(5.2374997, 4.6062503)
+texture = ExtResource("3_uuylx")
+
+[node name="MutantPixel1" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(-6.9999943, -148.75)
+scale = Vector2(5.666667, 4.6687503)
+texture = ExtResource("4_np3js")
+
+[node name="MutantPixel2" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(-8, -149)
+scale = Vector2(5.6000013, 4.6499996)
+texture = ExtResource("5_tqq2y")
+
+[node name="MutantPixel3" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(-8, -149)
+scale = Vector2(5.6000013, 4.6499996)
+texture = ExtResource("6_np3js")
+
+[node name="SpriteError" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(0, -369)
+scale = Vector2(4.03125, 4.0625)
+texture = ExtResource("7_tqq2y")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="DetectorDeColliders" to="." method="_on_detector_de_colliders_area_entered"]
+[connection signal="area_exited" from="DetectorDeColliders" to="." method="_on_detector_de_colliders_area_exited"]
+[connection signal="body_entered" from="DetectorDeProyectiles" to="." method="_on_detector_de_proyectiles_body_entered"]

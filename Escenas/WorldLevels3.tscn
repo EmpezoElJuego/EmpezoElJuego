@@ -1,0 +1,199 @@
+[gd_scene load_steps=12 format=3 uid="uid://gd5sqmm7250w"]
+
+[ext_resource type="Script" uid="uid://dpx5iumo21nti" path="res://Scripts/CameraMove.gd" id="1_so5tu"]
+[ext_resource type="AudioStream" uid="uid://iippo2permns" path="res://sfx/Musica/Select Level.mp3" id="2_y7jn2"]
+[ext_resource type="PackedScene" uid="uid://vgj2t4ov3pe" path="res://Prefabs/Boton Nivel.tscn" id="3_kpvhd"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="4_0ipow"]
+[ext_resource type="Texture2D" uid="uid://c6pvj53ng3gdv" path="res://Fondos/Magnesio.png" id="5_twqyn"]
+[ext_resource type="Texture2D" uid="uid://cav6ivcri5am7" path="res://Fondos/MagnesioFinal.png" id="6_tttex"]
+[ext_resource type="Texture2D" uid="uid://dlaljcyjdi1sr" path="res://Sprites/Mapa/Soporte.svg" id="7_0ngup"]
+[ext_resource type="Texture2D" uid="uid://cpxjkbfigf424" path="res://Sprites/Casa2.svg" id="8_so5tu"]
+
+[sub_resource type="Animation" id="Animation_jhl61"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MagnesioFinal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_i3wqy"]
+resource_name = "fondo"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MagnesioFinal:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_chl54"]
+_data = {
+&"RESET": SubResource("Animation_jhl61"),
+&"fondo": SubResource("Animation_i3wqy")
+}
+
+[node name="WorldLevels" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["Follow"]]
+position = Vector2(-2190, 237)
+zoom = Vector2(0.7, 0.7)
+script = ExtResource("1_so5tu")
+min_zoom = 0.1
+max_zoom = 0.5
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_y7jn2")
+autoplay = true
+
+[node name="Todo" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(-2283, -46)
+
+[node name="BotonDeNivel" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(-695, 289)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel1.tscn"
+
+[node name="BotonDeNivel2" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(-156, -16)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel2.tscn"
+Text = "2"
+
+[node name="BotonDeNivel3" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(486, 146)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel3.tscn"
+Text = "3"
+
+[node name="BotonDeNivel5" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(1670, 129.25)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel4.tscn"
+Text = "4"
+
+[node name="BotonDeNivel6" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(2193, -15.7498)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel5.tscn"
+Text = "5"
+
+[node name="BotonDeNivel7" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(2749, 101.25)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Nivel6.tscn"
+Text = "6"
+
+[node name="BotonDeNivel4" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(1102, 274)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Minijuego1.tscn"
+Text = "mini1"
+
+[node name="BotonDeNivel8" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(3263, 200.25)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Minijuego2.tscn"
+Text = "mini2"
+
+[node name="BotonDeNivel9" parent="Todo" instance=ExtResource("3_kpvhd")]
+position = Vector2(3795, 301)
+scale = Vector2(20, 7.267)
+scene = "res://Escenas/Zona 3/Battle.tscn"
+Text = "battle"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="BotonDeIr" parent="CanvasLayer2" instance=ExtResource("4_0ipow")]
+position = Vector2(1208, 634)
+Text = "Salir"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="Cosa" type="Node2D" parent="CanvasLayer"]
+z_index = -54
+position = Vector2(51, -34)
+scale = Vector2(0.741963, 0.979734)
+
+[node name="Magnesio" type="Sprite2D" parent="CanvasLayer/Cosa"]
+z_index = -1
+position = Vector2(89.5, 174)
+scale = Vector2(1.85365, 1.7463)
+texture = ExtResource("5_twqyn")
+
+[node name="MagnesioFinal" type="Sprite2D" parent="CanvasLayer/Cosa"]
+position = Vector2(90.5, 175)
+scale = Vector2(1.84844, 1.74074)
+texture = ExtResource("6_tttex")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Cosa"]
+libraries = {
+&"": SubResource("AnimationLibrary_chl54")
+}
+autoplay = "fondo"
+
+[node name="Soporte" type="Sprite2D" parent="."]
+position = Vector2(-2969, 529)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte2" type="Sprite2D" parent="."]
+position = Vector2(-2432, 213)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte3" type="Sprite2D" parent="."]
+position = Vector2(-1798, 377)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte5" type="Sprite2D" parent="."]
+position = Vector2(-614, 360.25)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte6" type="Sprite2D" parent="."]
+position = Vector2(-91.0002, 215.25)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte7" type="Sprite2D" parent="."]
+position = Vector2(465, 332.25)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte4" type="Sprite2D" parent="."]
+position = Vector2(-1180, 515)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte8" type="Sprite2D" parent="."]
+position = Vector2(981, 441.25)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Soporte9" type="Sprite2D" parent="."]
+position = Vector2(1506, 534)
+scale = Vector2(0.828715, 0.874889)
+texture = ExtResource("7_0ngup")
+
+[node name="Casa" type="Sprite2D" parent="."]
+position = Vector2(-4040, -446)
+scale = Vector2(3.7793, 3.22852)
+texture = ExtResource("8_so5tu")

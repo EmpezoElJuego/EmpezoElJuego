@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://e0mkqtqcpfjb"]
+
+[ext_resource type="Texture2D" uid="uid://bdbvcjgdstpbm" path="res://Sprites/Pidu/PixelPidu.png" id="1_qaeui"]
+
+[node name="pixelpidu_base" type="Node2D" unique_id=1728554432]
+
+[node name="PixelPidu" type="Sprite2D" parent="." unique_id=1026321385]
+texture_filter = 1
+position = Vector2(7.6293945e-06, -2)
+scale = Vector2(5.8333335, 5.709677)
+texture = ExtResource("1_qaeui")

@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://dj0ykcnpbf1ni"]
+
+[ext_resource type="Script" uid="uid://cy4gqihc3nk0g" path="res://Scripts/Carta.gd" id="1_ai6tp"]
+[ext_resource type="Texture2D" uid="uid://dxm7jokfpofpg" path="res://Sprites/Carta.svg" id="2_xhwcl"]
+[ext_resource type="PackedScene" uid="uid://dk4hoqdw21r4" path="res://Prefabs/PlantasBase/planta_base_barrilin.tscn" id="3_5efmh"]
+
+[sub_resource type="Animation" id="Animation_j5uag"]
+resource_name = "Click"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Carta:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srib0"]
+_data = {
+&"Click": SubResource("Animation_j5uag")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a0kr"]
+size = Vector2(171.055, 260)
+
+[node name="Barrilin Carta" type="Area2D"]
+scale = Vector2(1, 0.320001)
+script = ExtResource("1_ai6tp")
+CodigoDePlanta = "Barrilin"
+
+[node name="Carta" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(2, 6.24998)
+scale = Vector2(0.86, 1.363)
+texture = ExtResource("2_xhwcl")
+
+[node name="PlantaBaseBarrilin" parent="." instance=ExtResource("3_5efmh")]
+z_index = 1
+position = Vector2(3, -15.625)
+scale = Vector2(0.720001, 2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_srib0")
+}
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="Node2D"]
+wait_time = 25.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Node2D"]
+z_index = 11
+offset_left = -12.0
+offset_top = 6.24998
+offset_right = 74.0
+offset_bottom = 214.25
+scale = Vector2(0.28, 0.625004)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 170
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.958754, 1)
+shape = SubResource("RectangleShape2D_6a0kr")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="Node2D/Timer" to="." method="_on_timer_timeout"]

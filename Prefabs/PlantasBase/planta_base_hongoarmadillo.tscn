@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://bsysu2qy0etxm"]
+
+[ext_resource type="Texture2D" uid="uid://dc2wrv5wiee16" path="res://Sprites/Hongo Armadillo/Cuerpo.svg" id="1_3vvh3"]
+[ext_resource type="Texture2D" uid="uid://ccxnowyh3rijs" path="res://Sprites/Hongo Armadillo/Eje.svg" id="2_jc4cv"]
+[ext_resource type="Texture2D" uid="uid://dp8is0be14j0i" path="res://Sprites/Hongo Armadillo/Boca.svg" id="3_pcb28"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="3_twpr4"]
+[ext_resource type="Texture2D" uid="uid://t1kykoue8cfn" path="res://Sprites/Hongo Armadillo/Cabeza.svg" id="5_hpws8"]
+
+[node name="PlantaBaseHongoArmadillo" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.16, 0.16)
+
+[node name="Hongo" type="Node2D" parent="."]
+position = Vector2(281.25, -925)
+scale = Vector2(7, 6.748)
+
+[node name="Cuerpo" type="Sprite2D" parent="Hongo"]
+position = Vector2(1, 17)
+scale = Vector2(0.230469, 0.362305)
+texture = ExtResource("1_3vvh3")
+
+[node name="Cara" type="Node2D" parent="Hongo"]
+position = Vector2(0.666667, 58.6667)
+
+[node name="Ojos" type="Node2D" parent="Hongo/Cara"]
+
+[node name="Ojo" type="Sprite2D" parent="Hongo/Cara/Ojos"]
+position = Vector2(-9.08333, -8.83334)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("2_jc4cv")
+
+[node name="Ojo2" type="Sprite2D" parent="Hongo/Cara/Ojos"]
+position = Vector2(8.91667, -8.83333)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("2_jc4cv")
+
+[node name="Boca" type="Sprite2D" parent="Hongo/Cara"]
+position = Vector2(-0.0833334, 3.16667)
+scale = Vector2(0.0673828, 0.0878906)
+texture = ExtResource("3_pcb28")
+
+[node name="Pupilas" type="Node2D" parent="Hongo/Cara"]
+modulate = Color(0, 0, 0, 1)
+
+[node name="Pupila" type="Sprite2D" parent="Hongo/Cara/Pupilas"]
+position = Vector2(-7.08334, -8.83333)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("3_twpr4")
+
+[node name="Pupila2" type="Sprite2D" parent="Hongo/Cara/Pupilas"]
+position = Vector2(10.9167, -8.83333)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("3_twpr4")
+
+[node name="Cabeza" type="Sprite2D" parent="Hongo"]
+position = Vector2(1, 24)
+scale = Vector2(0.259766, 0.285156)
+texture = ExtResource("5_hpws8")

@@ -1,0 +1,127 @@
+[gd_scene load_steps=8 format=3 uid="uid://dsv1amrn6umxe"]
+
+[ext_resource type="Texture2D" uid="uid://b416fupxgiq1x" path="res://Sprites/Hielo Helado/Hielo.svg" id="1_i3ooj"]
+[ext_resource type="Texture2D" uid="uid://dmrbv3ajb00vo" path="res://Sprites/Hielo Helado/Cuerpo.svg" id="2_yfcb8"]
+[ext_resource type="Texture2D" uid="uid://bwvb4w7soe1lw" path="res://Sprites/Hielo Helado/Ojo.svg" id="3_ujtql"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb1c7"]
+size = Vector2(478, 496)
+
+[sub_resource type="Animation" id="Animation_i3ooj"]
+resource_name = "Hielo Helado"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.375, 0.390625), Vector2(0.462891, 0.326172), Vector2(0.375, 0.390625)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.500004, 16.5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ojos:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 29), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yfcb8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.375, 0.390625)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ojos:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ujtql"]
+_data = {
+&"Hielo Helado": SubResource("Animation_i3ooj"),
+&"RESET": SubResource("Animation_yfcb8")
+}
+
+[node name="Hielo Helado" type="Node2D" groups=["Entidad"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_i3ooj")
+
+[node name="Cuerpo" type="Sprite2D" parent="."]
+scale = Vector2(0.375, 0.390625)
+texture = ExtResource("2_yfcb8")
+
+[node name="Area2D" type="Area2D" parent="." groups=["Hielito"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(6, 4)
+shape = SubResource("RectangleShape2D_hb1c7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ujtql")
+}
+autoplay = "Hielo Helado"
+
+[node name="Ojos" type="Node2D" parent="."]
+
+[node name="Ojo" type="Sprite2D" parent="Ojos"]
+position = Vector2(-28, -52)
+scale = Vector2(0.0986328, 0.142578)
+texture = ExtResource("3_ujtql")
+
+[node name="Ojo2" type="Sprite2D" parent="Ojos"]
+position = Vector2(21, -52)
+rotation = 3.14159
+scale = Vector2(0.099, -0.143)
+texture = ExtResource("3_ujtql")

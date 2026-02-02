@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://csoqirg1qauj3"]
+
+[ext_resource type="Texture2D" uid="uid://de7p8luq6qjpe" path="res://Sprites/Pastillo/Pua.svg" id="1_2lt1f"]
+[ext_resource type="Texture2D" uid="uid://dpna3o6r107p6" path="res://Sprites/Mazorca/Ojos.svg" id="2_0iiy5"]
+[ext_resource type="Texture2D" uid="uid://crodofnr20ks" path="res://Sprites/Pastillo/Pastillo.svg" id="2_gafbv"]
+[ext_resource type="Texture2D" uid="uid://d4biqs12p1uqo" path="res://Sprites/Mazorca/Boca1.svg" id="3_n0fdb"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_b2ko8"]
+
+[node name="PlantaBaseMazorca" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.16, 0.16)
+
+[node name="Pua" type="Sprite2D" parent="."]
+position = Vector2(268.75, -1106.25)
+scale = Vector2(0.298828, 0.390137)
+texture = ExtResource("1_2lt1f")
+
+[node name="Mazorca" type="Sprite2D" parent="."]
+position = Vector2(262.5, -706.25)
+texture = ExtResource("2_gafbv")
+
+[node name="Ojos" type="Sprite2D" parent="Mazorca"]
+position = Vector2(6.25, -231.25)
+scale = Vector2(0.739324, 0.740838)
+texture = ExtResource("2_0iiy5")
+
+[node name="Boca1" type="Sprite2D" parent="Mazorca"]
+position = Vector2(0, -118.75)
+scale = Vector2(0.81323, 0.769231)
+texture = ExtResource("3_n0fdb")
+
+[node name="Pupila" type="Sprite2D" parent="Mazorca"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-21.75, -235.25)
+scale = Vector2(0.0989582, 0.0885414)
+texture = ExtResource("4_b2ko8")
+
+[node name="Pupila2" type="Sprite2D" parent="Mazorca"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(62.5, -218.75)
+scale = Vector2(0.104166, 0.0989581)
+texture = ExtResource("4_b2ko8")

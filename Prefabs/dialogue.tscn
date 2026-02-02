@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmvieg4gx2vr0"]
+
+[ext_resource type="Script" uid="uid://d34x3ykkh3b5w" path="res://Scripts/Dialogue.gd" id="1_wceb0"]
+[ext_resource type="Resource" uid="uid://qqe5wesj7cej" path="res://Dialogos/Inicio.dialogue" id="2_bxgtg"]
+[ext_resource type="PackedScene" uid="uid://bemj8c1sbq5j8" path="res://Prefabs/Person Interact.tscn" id="3_1gqki"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ip5u"]
+size = Vector3(0.315857, 1.39246, 0.971222)
+
+[node name="Dialogue" type="Area3D"]
+script = ExtResource("1_wceb0")
+dialogue_resource = ExtResource("2_bxgtg")
+dialogue_start = "Aviones"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.196228, 0)
+shape = SubResource("BoxShape3D_4ip5u")
+
+[node name="Person" parent="." instance=ExtResource("3_1gqki")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.957594, 0)
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

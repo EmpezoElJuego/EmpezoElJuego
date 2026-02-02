@@ -1,0 +1,451 @@
+[gd_scene load_steps=14 format=3 uid="uid://hldk0tntqers"]
+
+[ext_resource type="Texture2D" uid="uid://c1knbxfwho1on" path="res://Sprites/deshielo.svg" id="2_fovtr"]
+[ext_resource type="Texture2D" uid="uid://ce8pfnkym0jjl" path="res://Sprites/Barrilin/barril.svg" id="2_pfx2s"]
+[ext_resource type="Texture2D" uid="uid://ccxnowyh3rijs" path="res://Sprites/Hongo Armadillo/Eje.svg" id="3_1dsp4"]
+[ext_resource type="Texture2D" uid="uid://ctvjh1sm2e6l7" path="res://Sprites/Pidu/Boca.svg" id="5_dtuha"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="5_pogcj"]
+[ext_resource type="Texture2D" uid="uid://bta83qjc0x1x4" path="res://Sprites/Pestañas.svg" id="6_dtuha"]
+
+[sub_resource type="GDScript" id="GDScript_dtuha"]
+script/source = "extends CharacterBody2D
+
+
+func _on_detection_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"HieloMutante\"):
+		$AnimationPlayer.play(\"Baño de petroleo\")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == \"Baño de petroleo\":
+		queue_free()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xoq7t"]
+radius = 22.0
+height = 192.0
+
+[sub_resource type="Animation" id="Animation_fy1eg"]
+resource_name = "Baño de petroleo"
+length = 1.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Todo/Barril:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.58527]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Todo/Barril:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.266667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-3, -45), Vector2(43, -42), Vector2(74, 43)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Todo/Barril/Petroleo:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6, 1.53333, 1.63333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Todo/Barril/Petroleo:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Todo/Barril:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.73333, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Todo/Barril/Cara/Ojos:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Todo/Barril/Cara/Ojos cerrados:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Todo/Barril/Barril2:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.302831),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.177083, 0.179688), Vector2(0.177083, 0.15842), Vector2(0.177083, 0.179688)]
+}
+
+[sub_resource type="Animation" id="Animation_5jkn4"]
+resource_name = "Indle"
+length = 5.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Todo/Barril/Barril2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333), Vector2(2, 54.3333), Vector2(2, 49.3333)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Todo/Barril/Barril2:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688), Vector2(0.177083, 0.160156), Vector2(0.177083, 0.179688)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Todo/Barril/Cara:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667), Vector2(0.666667, 66.6667), Vector2(0.666667, 58.6667)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Todo/Barril/Cara/Ojos:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Todo/Barril/Cara/Ojos cerrados:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 4.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Todo/Barril/Cara/Ojos/Pupilas:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-1.19209e-07, 5.126e-06), Vector2(-1.19209e-07, 5.126e-06), Vector2(-1.33333, 5.126e-06)]
+}
+
+[sub_resource type="Animation" id="Animation_5kpb0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Todo/Barril/Cara/Ojos:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.666666, -24.6667)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Todo/Barril/Cara/Ojos:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Todo/Barril/Barril2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2, 49.3333)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Todo/Barril/Barril2:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.177083, 0.179688)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Todo/Barril/Cara:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.666667, 58.6667)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Todo/Barril/Cara/Ojos cerrados:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Todo/Barril/Cara/Ojos/Pupilas:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1.19209e-07, 5.126e-06)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Todo/Barril:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Todo/Barril:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-3, -45)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Todo/Barril/Petroleo:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Todo/Barril/Petroleo:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Todo/Barril:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n1tyx"]
+_data = {
+&"Baño de petroleo": SubResource("Animation_fy1eg"),
+&"Indle": SubResource("Animation_5jkn4"),
+&"RESET": SubResource("Animation_5kpb0")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fdmy"]
+size = Vector2(235, 109)
+
+[node name="Barril" type="CharacterBody2D" groups=["Entidad"]]
+script = SubResource("GDScript_dtuha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_xoq7t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_n1tyx")
+}
+autoplay = "Indle"
+
+[node name="Detection" type="Area2D" parent="." groups=["Petroleo"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+position = Vector2(88.5, 37.5)
+shape = SubResource("RectangleShape2D_3fdmy")
+
+[node name="Todo" type="Node2D" parent="."]
+position = Vector2(-8, -84)
+scale = Vector2(1.78814, 1.90888)
+
+[node name="Barril" type="Node2D" parent="Todo"]
+position = Vector2(-3, -45)
+scale = Vector2(1.5, 1.5)
+
+[node name="Petroleo" type="Sprite2D" parent="Todo/Barril"]
+visible = false
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.64194, -21.3118)
+rotation = -1.58527
+scale = Vector2(0.142793, 0.162382)
+texture = ExtResource("2_fovtr")
+
+[node name="Barril2" type="Sprite2D" parent="Todo/Barril"]
+position = Vector2(2, 49.3333)
+scale = Vector2(0.177083, 0.179688)
+texture = ExtResource("2_pfx2s")
+
+[node name="Cara" type="Node2D" parent="Todo/Barril"]
+position = Vector2(0.666667, 58.6667)
+
+[node name="Ojos" type="Node2D" parent="Todo/Barril/Cara"]
+position = Vector2(0.666666, -24.6667)
+
+[node name="Ojo" type="Sprite2D" parent="Todo/Barril/Cara/Ojos"]
+position = Vector2(-16.6667, -8.66667)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("3_1dsp4")
+
+[node name="Ojo2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos"]
+position = Vector2(19.3333, -8.66667)
+scale = Vector2(0.0292969, 0.0283203)
+texture = ExtResource("3_1dsp4")
+
+[node name="Pupilas" type="Node2D" parent="Todo/Barril/Cara/Ojos"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1.19209e-07, 5.126e-06)
+
+[node name="Pupila" type="Sprite2D" parent="Todo/Barril/Cara/Ojos/Pupilas"]
+position = Vector2(-15.3333, -8.66667)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("5_pogcj")
+
+[node name="Pupila2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos/Pupilas"]
+position = Vector2(20.6667, -8.66667)
+scale = Vector2(0.0182292, 0.0182292)
+texture = ExtResource("5_pogcj")
+
+[node name="Boca" type="Sprite2D" parent="Todo/Barril/Cara"]
+position = Vector2(-7.33334, -7.33336)
+scale = Vector2(0.151042, 0.138889)
+texture = ExtResource("5_dtuha")
+
+[node name="Ojos cerrados" type="Node2D" parent="Todo/Barril/Cara"]
+visible = false
+position = Vector2(0.666666, -26)
+
+[node name="Ojo" type="Sprite2D" parent="Todo/Barril/Cara/Ojos cerrados"]
+position = Vector2(-16.6667, -8.66667)
+scale = Vector2(0.1, 0.097)
+texture = ExtResource("6_dtuha")
+
+[node name="Ojo2" type="Sprite2D" parent="Todo/Barril/Cara/Ojos cerrados"]
+position = Vector2(19.3333, -8.66667)
+scale = Vector2(0.1, 0.097)
+texture = ExtResource("6_dtuha")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]

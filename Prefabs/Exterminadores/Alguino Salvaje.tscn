@@ -1,0 +1,236 @@
+[gd_scene load_steps=11 format=3 uid="uid://qwqfumgievuh"]
+
+[ext_resource type="Texture2D" uid="uid://b2l1ujo5625ea" path="res://Sprites/Alguino Salvaje/Alguino Salvaje.svg" id="1_vg4is"]
+[ext_resource type="Texture2D" uid="uid://ylm5abnpa7y7" path="res://Sprites/Ojo.svg" id="2_1u7dc"]
+
+[sub_resource type="GDScript" id="GDScript_vg4is"]
+resource_name = "Salvaje"
+script/source = "extends Node2D
+
+@export var cambio : int = 1
+func _ready() -> void:
+	cambio = randi_range(1,2)
+func _process(delta: float) -> void:
+	print(\"aldos\", cambio)
+	if cambio == 1:
+		$collider.add_to_group(\"1\")
+		$collider.remove_from_group(\"2\")
+		$AlguinoSalvaje.modulate = Color(0.955, 0.0, 0.107, 1.0)
+	if cambio == 2:
+		$collider.add_to_group(\"2\")
+		$collider.remove_from_group(\"1\")
+		$AlguinoSalvaje.modulate = Color(0.0, 0.76, 0.781, 1.0)
+
+func _on_collider_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"Mutante\"):
+		$AnimationPlayer.play(\"Attack\")
+
+
+func _on_colisideinosano_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"Alguino\"):
+		cambio = randi_range(1,2)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb1c7"]
+size = Vector2(953, 186)
+
+[sub_resource type="Animation" id="Animation_vg4is"]
+resource_name = "Alguino"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ojo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 3.84, 4, 4.882204, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-5, 46), Vector2(21, 45), Vector2(-5, 46), Vector2(-21, 45), Vector2(-5, 46), Vector2(-5, 46), Vector2(14, 17), Vector2(14, 17), Vector2(-5, 46)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AlguinoSalvaje:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.49804688, 0.51171875), Vector2(0.49804688, 0.44433597), Vector2(0.49804688, 0.44433597), Vector2(0.49804688, 0.51171875)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AlguinoSalvaje:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, -12), Vector2(15, 9.500004), Vector2(15, 9.500004), Vector2(15, -12)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ojo:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 4.133333, 4.882204, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.2529297, 0.2900391), Vector2(0.2529297, 0.2900391), Vector2(0.2529297, 0.17822267), Vector2(0.2529297, 0.17822267), Vector2(0.2529297, 0.2900391)]
+}
+
+[sub_resource type="Animation" id="Animation_su6ql"]
+resource_name = "Attack"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AlguinoSalvaje:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.49804688, 0.51171875), Vector2(0.49804688, 0.8183594), Vector2(0.49804688, 0.8183594), Vector2(0.49804688, 0.51171875)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AlguinoSalvaje:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, -12), Vector2(15.000001, -79), Vector2(15.000001, -79), Vector2(15, -12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Ojo:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-5, 46), Vector2(30, -24), Vector2(30, -24), Vector2(-5, 46)]
+}
+
+[sub_resource type="Animation" id="Animation_yfcb8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ojo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-5, 46)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AlguinoSalvaje:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.49804688, 0.51171875)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AlguinoSalvaje:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(15, -12)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Ojo:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.2529297, 0.2900391)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ujtql"]
+_data = {
+&"Alguino": SubResource("Animation_vg4is"),
+&"Attack": SubResource("Animation_su6ql"),
+&"RESET": SubResource("Animation_yfcb8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg4is"]
+size = Vector2(199, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1u7dc"]
+size = Vector2(197, 188)
+
+[node name="Alguina Salvaje" type="Node2D" groups=["Entidad"]]
+script = SubResource("GDScript_vg4is")
+
+[node name="AlguinoSalvaje" type="Sprite2D" parent="."]
+position = Vector2(15, -12)
+scale = Vector2(0.49804688, 0.51171875)
+texture = ExtResource("1_vg4is")
+
+[node name="collider" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collider"]
+position = Vector2(391.5, 10)
+shape = SubResource("RectangleShape2D_hb1c7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ujtql")
+}
+autoplay = "Alguino"
+
+[node name="Ojo" type="Sprite2D" parent="."]
+position = Vector2(-5, 46)
+scale = Vector2(0.2529297, 0.2900391)
+texture = ExtResource("2_1u7dc")
+
+[node name="Colisideinor" type="Area2D" parent="." groups=["Alguino"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisideinor"]
+position = Vector2(10.5, 198.5)
+shape = SubResource("RectangleShape2D_vg4is")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Colisideinor"]
+position = Vector2(11, -177)
+shape = SubResource("RectangleShape2D_vg4is")
+
+[node name="Colisideinosano" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colisideinosano"]
+position = Vector2(9.5, 10)
+shape = SubResource("RectangleShape2D_1u7dc")
+
+[connection signal="area_entered" from="collider" to="." method="_on_collider_area_entered"]
+[connection signal="area_entered" from="Colisideinosano" to="." method="_on_colisideinosano_area_entered"]

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="2in"
+   height="2in"
+   viewBox="0 0 192 192"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   sodipodi:docname="Boca Abierta.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="in"
+     showgrid="false"
+     inkscape:zoom="1.9813721"
+     inkscape:cx="47.946571"
+     inkscape:cy="31.291447"
+     inkscape:window-width="1366"
+     inkscape:window-height="716"
+     inkscape:window-x="0"
+     inkscape:window-y="20"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2" />
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <ellipse
+       style="fill:#5d0000;fill-opacity:1;stroke:#000000;stroke-width:9.6;stroke-linecap:round;stroke-opacity:1;stroke-miterlimit:4;stroke-dasharray:none"
+       id="path846"
+       ry="72.075378"
+       rx="83.760979"
+       cy="97.917831"
+       cx="98.130142" />
+    <path
+       style="fill:#ff0000;stroke:#000000;stroke-width:10.56;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;fill-opacity:0.96971899;stroke-miterlimit:4;stroke-dasharray:none"
+       d="m 67.205122,159.88248 c 0,0 4.418185,1.49371 6.672137,2.08427 3.722345,0.9753 7.482731,1.8521 11.291035,2.40336 3.647066,0.52792 7.337702,0.7743 11.021804,0.85905 2.445809,0.0563 7.335662,-0.23324 7.335662,-0.23324 0,0 9.45279,-27.92657 8.72849,-42.30801 -0.21796,-4.3277 -0.67635,-9.49914 -3.89247,-12.40312 -4.84936,-4.37871 -12.836306,-5.40867 -19.201892,-3.93601 -3.978265,0.92036 -7.439256,4.08058 -9.700838,7.48042 -8.798127,13.22624 -12.253928,46.05328 -12.253928,46.05328 z"
+       id="path3982"
+       sodipodi:nodetypes="cssscssssc" />
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+[gd_scene load_steps=7 format=3 uid="uid://nvy253xn1e83"]
+
+[ext_resource type="Script" uid="uid://c2e5a8d07dbiy" path="res://Scripts/habilidad.gd" id="1_6yjm7"]
+[ext_resource type="Texture2D" uid="uid://ib4fpnlr5wks" path="res://Sprites/Pochoclo.svg" id="1_501le"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8162l"]
+radius = 83.4865
+
+[sub_resource type="Animation" id="Animation_lqon1"]
+resource_name = "Movimiento"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Special:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="Animation" id="Animation_hs7ga"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Special:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.28319]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h41v1"]
+_data = {
+&"Movimiento": SubResource("Animation_lqon1"),
+&"RESET": SubResource("Animation_hs7ga")
+}
+
+[node name="Habilidad" type="Node2D"]
+script = ExtResource("1_6yjm7")
+
+[node name="Special" type="Node2D" parent="."]
+rotation = 6.28319
+
+[node name="PopCorn" type="CharacterBody2D" parent="Special" groups=["Habilidad"]]
+
+[node name="Popcorn" type="Sprite2D" parent="Special/PopCorn"]
+texture = ExtResource("1_501le")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Special/PopCorn"]
+position = Vector2(12, -5.35947e-05)
+rotation = 0.00141352
+shape = SubResource("CircleShape2D_8162l")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_h41v1")
+}
+autoplay = "Movimiento"

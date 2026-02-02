@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3 uid="uid://b57adh64unwnv"]
+
+[ext_resource type="Texture2D" uid="uid://c76mdovtig51c" path="res://Sprites/Hongo Armadillo/Trampo2.svg" id="1_byjbq"]
+[ext_resource type="Texture2D" uid="uid://ccxnowyh3rijs" path="res://Sprites/Hongo Armadillo/Eje.svg" id="2_px3n2"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_b76ds"]
+[ext_resource type="Texture2D" uid="uid://bta83qjc0x1x4" path="res://Sprites/Pestañas.svg" id="4_yob3u"]
+
+[node name="PlantaBaseTrampo" type="Node2D"]
+position = Vector2(-42, 113)
+scale = Vector2(0.16, 0.16)
+
+[node name="Trampo2" type="Node2D" parent="."]
+position = Vector2(281.25, -750)
+scale = Vector2(4.77526, 4.50194)
+
+[node name="Trampo" type="Sprite2D" parent="Trampo2"]
+position = Vector2(-3, -6.99998)
+scale = Vector2(0.392578, 0.398438)
+texture = ExtResource("1_byjbq")
+
+[node name="Cara" type="Node2D" parent="Trampo2"]
+
+[node name="Eje" type="Sprite2D" parent="Trampo2/Cara"]
+position = Vector2(-20, -32)
+scale = Vector2(0.0654297, 0.0634766)
+texture = ExtResource("2_px3n2")
+
+[node name="Eje2" type="Sprite2D" parent="Trampo2/Cara"]
+position = Vector2(20, -32)
+scale = Vector2(0.0654297, 0.0634766)
+texture = ExtResource("2_px3n2")
+
+[node name="Pupila" type="Sprite2D" parent="Trampo2/Cara"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-18, -31)
+scale = Vector2(0.0364584, 0.0390625)
+texture = ExtResource("4_b76ds")
+
+[node name="Pupila2" type="Sprite2D" parent="Trampo2/Cara"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(24, -31)
+scale = Vector2(0.0364584, 0.0390625)
+texture = ExtResource("4_b76ds")
+
+[node name="Pestañas" type="Sprite2D" parent="Trampo2/Cara"]
+position = Vector2(0.999999, 5)
+rotation = 3.09699
+scale = Vector2(0.383175, 0.419333)
+texture = ExtResource("4_yob3u")

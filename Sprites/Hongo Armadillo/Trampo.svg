@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3.2 (091e20ef0f, 2023-11-25, custom)"
+   sodipodi:docname="Trampo.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="0.33629004"
+     inkscape:cx="504.0292"
+     inkscape:cy="456.45122"
+     inkscape:window-width="1366"
+     inkscape:window-height="700"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#525252;stop-opacity:1;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#959595;stop-opacity:0;"
+         offset="1"
+         id="stop2" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="radialGradient2"
+       cx="241.58617"
+       cy="250.99934"
+       fx="241.58617"
+       fy="250.99934"
+       r="128.01454"
+       gradientTransform="matrix(1,0,0,1.8376715,21.713677,-208.85504)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <ellipse
+       style="opacity:1;fill:#959595;fill-opacity:1;stroke:#000000;stroke-width:3.601;stroke-linecap:round;stroke-opacity:1"
+       id="path1"
+       cx="264.04611"
+       cy="252.25235"
+       rx="126.21404"
+       ry="233.44818" />
+    <ellipse
+       style="fill:url(#radialGradient2);stroke:#000000;stroke-width:3.601;stroke-linecap:round;stroke-opacity:1"
+       id="path1-5"
+       cx="263.29984"
+       cy="252.39931"
+       rx="126.21404"
+       ry="233.44818" />
+    <path
+       style="opacity:1;fill:#959595;fill-opacity:1;stroke:#000000;stroke-width:3.601;stroke-linecap:round;stroke-opacity:1"
+       d="m 223.05649,472.68165 -2.31271,37.54085 -70.9009,-4.12815 1.48681,-20.87612 40.04598,3.52199 4.28567,-39.14713 c 0,0 9.3618,10.67473 14.85444,15.11804 3.85084,3.11516 12.54071,7.97052 12.54071,7.97052 z"
+       id="path2"
+       sodipodi:nodetypes="ccccccsc" />
+    <path
+       style="fill:#959595;fill-opacity:1;stroke:#000000;stroke-width:3.49223;stroke-linecap:round;stroke-opacity:1"
+       d="m 304.0019,473.28908 2.17,37.62934 66.52573,-4.13788 -1.39506,-20.92533 -37.57482,3.53029 -4.02121,-39.2394 c 0,0 -8.7841,10.69989 -13.9378,15.15367 -3.61321,3.12251 -11.76684,7.98931 -11.76684,7.98931 z"
+       id="path2-2"
+       sodipodi:nodetypes="ccccccsc" />
+  </g>
+</svg>

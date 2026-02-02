@@ -1,0 +1,16 @@
+~ start
+
+JacksonLine: Hola.
+JacksonLine: Programé este universo junto con Guisado Enchufado y Vanesa Mayonesa para todos los jugadores del mundo.
+JacksonLine: Al principio todo andaba bien, hasta que se quedo sin ram suficiente para que funcionen bien las personas.
+JacksonLine: Desde entonces, las IAs de los NPCs no son muy inteligentes y se les puede engañar facilmente.
+JacksonLine: Para colmo mi jefe quiere que cambie muchas cosas del juego, para que los mutantes pasen de ser mascotas a ser los enemigos del juego.
+JacksonLine: Solo me dió un mes para hacerlo. Es muy poco tiempo y es imposible hacer todos esos cambios sin que el juego termine roto.
+JacksonLine: Y sí, es poco tiempo. Pero tuve una estrategia millonaria.
+JacksonLine: Los mutantes los programé para que se sientan atraídos por la sopa. Y como los NPCs son muy tontos, puedo poner sopa en sus casas para atraer a los mutantes, y así volverse involuntariamente en los enemigos principales del juego sin reprogramar nada.
+JacksonLine: Mi jefe no se dara cuenta y pensara que soy Flash.
+JacksonLine: Pero bueno, algo que si programé fueron unos nuevos bichos que vas a usar para defenderte de los mutantes.
+JacksonLine: Usalos bien. 
+
+do get_tree().change_scene_to_file("res://Escenas/WorldMap.tscn")
+=> END

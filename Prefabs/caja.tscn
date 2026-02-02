@@ -1,0 +1,86 @@
+[gd_scene load_steps=9 format=3 uid="uid://d0dnfc5371ysc"]
+
+[ext_resource type="Texture2D" uid="uid://dav0nwgslkcy0" path="res://Sprites/caja.svg" id="1_6xwq3"]
+[ext_resource type="PackedScene" uid="uid://b57adh64unwnv" path="res://Prefabs/PlantasBase/planta_base_trampo.tscn" id="2_6176u"]
+[ext_resource type="Texture2D" uid="uid://m6wg53850mfb" path="res://Sprites/Mutante/MutanteCuerpo.svg" id="3_je30f"]
+[ext_resource type="Texture2D" uid="uid://cypaqlme0k7oq" path="res://Sprites/Mutante/Ojos.svg" id="4_ommmh"]
+[ext_resource type="Texture2D" uid="uid://bdhfimds0kmwm" path="res://Sprites/Pidu/Ojo.svg" id="5_d8k7x"]
+[ext_resource type="Texture2D" uid="uid://4i3rx6baniq8" path="res://Sprites/Mutante/Boca 1.svg" id="6_63i5f"]
+
+[sub_resource type="GDScript" id="GDScript_afq50"]
+resource_name = "Caja"
+script/source = "extends Area2D
+@export var loading : String
+var Break
+func _ready() -> void:
+	var boxing : int = randi_range(0,2)
+	if boxing == 0 || boxing == 1:
+		Break = preload(\"res://Prefabs/Exterminadores/Trampo.tscn\")
+		$PlantaBaseTrampo.visible = true
+	if boxing == 2:
+		$Mutante.visible = true
+		Break = preload(\"res://Prefabs/mutante_basico.tscn\")
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group(\"Proyectil\"):
+		var proyectil = get_tree().get_first_node_in_group(\"Proyectil\")
+		proyectil.Destroyed = true
+		queue_free()
+		var BreakInstance = Break.instantiate()
+		BreakInstance.position = position
+		var root_node = get_tree().root
+		root_node.add_child(BreakInstance)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nt2er"]
+size = Vector2(195, 195)
+
+[node name="Caja" type="Area2D" groups=["Box"]]
+script = SubResource("GDScript_afq50")
+loading = "res://Prefabs/Exterminadores/Trampo.tscn"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0.5, -2)
+scale = Vector2(0.400391, 0.382812)
+texture = ExtResource("1_6xwq3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_nt2er")
+
+[node name="PlantaBaseTrampo" parent="." instance=ExtResource("2_6176u")]
+visible = false
+position = Vector2(-47, 115)
+
+[node name="Mutante" type="Node2D" parent="."]
+visible = false
+
+[node name="MutanteCuerpo" type="Sprite2D" parent="Mutante"]
+position = Vector2(2.00003, -7.62939e-06)
+scale = Vector2(0.167188, 0.147887)
+texture = ExtResource("3_je30f")
+
+[node name="Ojos" type="Sprite2D" parent="Mutante"]
+position = Vector2(3, -49)
+scale = Vector2(0.28125, 0.294271)
+texture = ExtResource("4_ommmh")
+
+[node name="Ojo" type="Sprite2D" parent="Mutante"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-14, -49)
+scale = Vector2(0.0286459, 0.0286458)
+texture = ExtResource("5_d8k7x")
+
+[node name="Ojo2" type="Sprite2D" parent="Mutante"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(13, -48)
+scale = Vector2(0.0286459, 0.0286458)
+texture = ExtResource("5_d8k7x")
+
+[node name="Boca1" type="Sprite2D" parent="Mutante"]
+position = Vector2(1, -23)
+scale = Vector2(0.5, 0.456522)
+texture = ExtResource("6_63i5f")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

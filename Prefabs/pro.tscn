@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bajw72ppr3ono"]
+
+[ext_resource type="Script" uid="uid://buea1ld7cjfer" path="res://Scripts/Proyectil.gd" id="1_3qmwu"]
+[ext_resource type="Texture2D" uid="uid://ib4fpnlr5wks" path="res://Sprites/Pochoclo.svg" id="2_6txqr"]
+[ext_resource type="Texture2D" uid="uid://drro72dnbu4mc" path="res://Sprites/PochocloEspinal.svg" id="3_l46ie"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ah0s2"]
+radius = 87.9659
+
+[node name="pro" type="CharacterBody2D"]
+script = ExtResource("1_3qmwu")
+texture = [ExtResource("2_6txqr"), ExtResource("3_l46ie")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3, 0)
+texture = ExtResource("2_6txqr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 0)
+shape = SubResource("CircleShape2D_ah0s2")

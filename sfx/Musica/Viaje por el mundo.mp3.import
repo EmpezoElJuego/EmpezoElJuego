@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bgwkldqajvp7n"
+path="res://.godot/imported/Viaje por el mundo.mp3-57661d6a14d9e0e8257fdad31381a783.mp3str"
+
+[deps]
+
+source_file="res://sfx/Musica/Viaje por el mundo.mp3"
+dest_files=["res://.godot/imported/Viaje por el mundo.mp3-57661d6a14d9e0e8257fdad31381a783.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

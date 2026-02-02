@@ -1,0 +1,422 @@
+[gd_scene load_steps=15 format=3 uid="uid://bydm36entb7uh"]
+
+[ext_resource type="Texture2D" uid="uid://7iwbq132vgj1" path="res://Sprites/Acido super Acido/Acido super acido.svg" id="1_7rcxe"]
+[ext_resource type="Texture2D" uid="uid://do5q06mwsj0e" path="res://Sprites/Mutante/PowerUps/Electrino/Boca.svg" id="2_ukmhn"]
+[ext_resource type="Texture2D" uid="uid://be0njtld0juru" path="res://Sprites/Mutante/PowerUps/Electrino/Ojo.svg" id="3_n0dpo"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_52xvs"]
+[ext_resource type="Texture2D" uid="uid://cgy0t70x45kwv" path="res://Sprites/Nube.svg" id="5_ukmhn"]
+
+[sub_resource type="GDScript" id="GDScript_7rcxe"]
+resource_name = "Acido"
+script/source = "extends CharacterBody2D
+
+var si = false
+@export var vida : int = 100
+@export var fase1 : int = 200
+@export var fase1_5 : int = 150
+@export var fase2 : int = 100
+@export var fase2_5 : int = 50
+func _process(delta):
+	if vida == fase1:
+		$Cuerpo/AcidoSuperAcido.modulate = Color(0.0, 1.0, 0.329, 1.0)
+		$Area2D/Nube.visible = true
+		$Area2D/CollisionShape2D.disabled = false
+		$AnimationPlayer.play(\"Acido\")
+	if vida == fase1_5:
+		$Cuerpo/AcidoSuperAcido.modulate = Color(0.0, 1.0, 0.329, 1.0)
+		$Area2D/Nube.visible = false
+		$Area2D/CollisionShape2D.disabled = true
+		$AnimationPlayer.play(\"Jump\")
+		$Detection/CollisionShape2D.disabled = true
+	if vida == fase2:
+		$AnimationPlayer.play(\"Acido\")
+		$Cuerpo/AcidoSuperAcido.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		$Area2D/Nube.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		$Area2D/CollisionShape2D.disabled = false
+		$Area2D/Nube.visible = true
+	if vida == fase2_5:
+		$Cuerpo/AcidoSuperAcido.modulate = Color(1.0, 1.0, 1.0, 1.0)
+		$Area2D/Nube.visible = false
+		$AnimationPlayer.play(\"Jump\")
+		$Area2D/CollisionShape2D.disabled = true
+		$Detection/CollisionShape2D.disabled = true
+	if GameManager.Deshielo == true:
+		$Hielo.visible = false
+		$AnimationPlayer.process_mode = Node.PROCESS_MODE_INHERIT
+		$Detection.add_to_group(\"Planta\")
+		add_to_group(\"Mazorca\")
+	if si == true:
+		vida -= 1 
+	else:
+		vida
+	if vida == 0:
+		queue_free()
+
+func _on_detection_area_entered(area: Area2D) -> void:
+	if area.is_in_group(\"Mutante\"):
+		si = true
+		print(\"SI\")
+
+
+func _on_detection_area_exited(area: Area2D) -> void:
+	si = false
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == \"Jump\":
+		$AnimationPlayer.play(\"Indle\")
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb1c7"]
+size = Vector2(201, 186)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n0dpo"]
+size = Vector2(271, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ukmhn"]
+size = Vector2(228, 185)
+
+[sub_resource type="Animation" id="Animation_52xvs"]
+resource_name = "Acido"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo/AcidoSuperAcido:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 8.999994), Vector2(15, 31.999992), Vector2(15, 8.999994)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo/AcidoSuperAcido:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.26953122), Vector2(0.3720703, 0.35937497)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cuerpo/Cara:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 20), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nhk0j"]
+resource_name = "Indle"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo/Cara/Pupilas:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-15, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo/AcidoSuperAcido:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 2, 2.5, 4, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 8.999994), Vector2(15, 8.999994), Vector2(15, 26.999994), Vector2(15, 8.999994), Vector2(15, 8.999994), Vector2(15, 26.999994), Vector2(15, 8.999994)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cuerpo/AcidoSuperAcido:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 2, 2.5, 4, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.2890625), Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.2890625), Vector2(0.3720703, 0.35937497)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cuerpo/Cara:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 2, 2.5, 4, 4.510888, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0), Vector2(-1, 15), Vector2(0, 0), Vector2(0, 0), Vector2(-1, 15), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ukmhn"]
+resource_name = "Jump"
+length = 3.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-20, -11), Vector2(-23, -117), Vector2(-20, -11)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Detection/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cuerpo/AcidoSuperAcido:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 2.5, 2.9, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.30078122), Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.35937497), Vector2(0.3720703, 0.30078122), Vector2(0.3720703, 0.35937497)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cuerpo/AcidoSuperAcido:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 2.5, 2.9, 3.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(15, 8.999994), Vector2(15, 23.999989), Vector2(15, 8.999994), Vector2(15, 8.999994), Vector2(15, 23.999989), Vector2(15, 8.999994)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cuerpo/Cara:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.81, 2.5, 2.9, 3.31),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2, 15), Vector2(0, 0), Vector2(0, 0), Vector2(2, 15), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_n0dpo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-20, -11)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Detection/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cuerpo/AcidoSuperAcido:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(15, 8.999994)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cuerpo/AcidoSuperAcido:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3720703, 0.35937497)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Cuerpo/Cara:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Cuerpo/Cara/Pupilas:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Cuerpo/Cara/Ojo:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.9999943, 19)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Cuerpo/Cara/Ojo:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.33007118, 0.31544504)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_52xvs"]
+_data = {
+&"Acido": SubResource("Animation_52xvs"),
+&"Indle": SubResource("Animation_nhk0j"),
+&"Jump": SubResource("Animation_ukmhn"),
+&"RESET": SubResource("Animation_n0dpo")
+}
+
+[node name="AcidoSuperAcido" type="CharacterBody2D"]
+script = SubResource("GDScript_7rcxe")
+vida = 300
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_hb1c7")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." groups=["Electrino"]]
+position = Vector2(-16, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(20.5, 8.5)
+shape = SubResource("RectangleShape2D_n0dpo")
+disabled = true
+
+[node name="Nube" type="Sprite2D" parent="Area2D"]
+visible = false
+modulate = Color(0.8738212, 0.0010278804, 0.93512803, 1)
+position = Vector2(20, 16)
+scale = Vector2(0.11015624, 0.19675928)
+texture = ExtResource("5_ukmhn")
+
+[node name="Cuerpo" type="Node2D" parent="."]
+position = Vector2(-20, -11)
+
+[node name="AcidoSuperAcido" type="Sprite2D" parent="Cuerpo"]
+modulate = Color(0.8821498, 0.00037060678, 0.8259957, 1)
+position = Vector2(15, 8.999994)
+scale = Vector2(0.3720703, 0.35937497)
+texture = ExtResource("1_7rcxe")
+
+[node name="Cara" type="Node2D" parent="Cuerpo"]
+
+[node name="Boca" type="Sprite2D" parent="Cuerpo/Cara"]
+position = Vector2(19.499996, 52.00003)
+scale = Vector2(0.3446215, 0.17676768)
+texture = ExtResource("2_ukmhn")
+
+[node name="Ojo" type="Sprite2D" parent="Cuerpo/Cara"]
+position = Vector2(0.9999943, 19)
+scale = Vector2(0.33007118, 0.31544504)
+texture = ExtResource("3_n0dpo")
+
+[node name="Ojo2" type="Sprite2D" parent="Cuerpo/Cara"]
+position = Vector2(61.999996, 21.062502)
+scale = Vector2(0.24199292, 0.26243457)
+texture = ExtResource("3_n0dpo")
+
+[node name="Pupilas" type="Node2D" parent="Cuerpo/Cara"]
+
+[node name="Pupila" type="Sprite2D" parent="Cuerpo/Cara/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-5.999996, 19)
+scale = Vector2(0.07291671, 0.0651042)
+texture = ExtResource("4_52xvs")
+
+[node name="Pupila2" type="Sprite2D" parent="Cuerpo/Cara/Pupilas"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(57, 21)
+scale = Vector2(0.05729169, 0.05859377)
+texture = ExtResource("4_52xvs")
+
+[node name="Detection" type="Area2D" parent="." groups=["Planta"]]
+position = Vector2(-16, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+position = Vector2(18, 9.5)
+shape = SubResource("RectangleShape2D_ukmhn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_52xvs")
+}
+autoplay = "Indle"
+
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="Detection" to="." method="_on_detection_area_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

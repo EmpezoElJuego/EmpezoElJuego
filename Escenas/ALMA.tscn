@@ -1,0 +1,247 @@
+[gd_scene load_steps=9 format=3 uid="uid://cvdf6vj4y3cmm"]
+
+[ext_resource type="Texture2D" uid="uid://ssdhlvrkes2b" path="res://Sprites/Gamer.png" id="1_0rxgy"]
+[ext_resource type="Texture2D" uid="uid://dlryxe1fyjbu8" path="res://Sprites/Bandita.svg" id="1_4v1xb"]
+[ext_resource type="Texture2D" uid="uid://bips0bhcr3rra" path="res://Sprites/Gamer (copia).png" id="2_8xq4s"]
+[ext_resource type="AudioStream" uid="uid://cqp6f6sywdoqu" path="res://sfx/Musica/Feria.mp3" id="3_bndwn"]
+[ext_resource type="Texture2D" uid="uid://dfej322t8qh1m" path="res://Sprites/file.png" id="5_ca2rp"]
+
+[sub_resource type="Animation" id="Animation_6ukrc"]
+resource_name = "JAJAJAJAJAJAJA"
+length = 72.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gamer2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 29.6333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:stream_paused")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.7, 29.4667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gamer2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.466667, 36.5333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gamer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.1, 36.2333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("File:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.0333333, 49.9333, 55.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 58.0667, 62),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(62.0667),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_j4nt2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Gamer2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioStreamPlayer:stream_paused")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Gamer2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gamer:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("File:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Label2:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yukwl"]
+_data = {
+&"JAJAJAJAJAJAJA": SubResource("Animation_6ukrc"),
+&"RESET": SubResource("Animation_j4nt2")
+}
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Bandita" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(571.5, 277.5)
+scale = Vector2(3.41992, 2.08008)
+texture = ExtResource("1_4v1xb")
+
+[node name="Gamer" type="Sprite2D" parent="."]
+position = Vector2(682, 329)
+scale = Vector2(0.734375, 0.634259)
+texture = ExtResource("1_0rxgy")
+
+[node name="Gamer2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(682, 329)
+scale = Vector2(0.734375, 0.634259)
+texture = ExtResource("2_8xq4s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yukwl")
+}
+autoplay = "JAJAJAJAJAJAJA"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bndwn")
+pitch_scale = 0.19
+autoplay = true
+
+[node name="File" type="Sprite2D" parent="."]
+position = Vector2(623, 330.5)
+scale = Vector2(2.39688, 1.25469)
+texture = ExtResource("5_ca2rp")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 88.0
+offset_top = 278.0
+offset_right = 1069.0
+offset_bottom = 337.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tu no deberias ver este mensaje normalmente. Si lo viste es porque encontraste un fallo... 
+¿O será que hackeaste el juego? bueno si no es asi no hay drama. Tomate un mate (yo no tomo mate)."
+
+[node name="Label2" type="Label" parent="."]
+visible = false
+offset_left = 88.0
+offset_top = 278.0
+offset_right = 1069.0
+offset_bottom = 337.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "¿Sabias que? Hay una cosa que siempre le dio miedo a Jackson Line
+desde que era chico. Era un juego de evitar toparte con tu vecino.
+Su nombre era Sneak Neighbor... A el siempre le da sueño las cosas
+que lo aterraban de chico.
+"

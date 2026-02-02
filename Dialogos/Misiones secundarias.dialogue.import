@@ -1,0 +1,15 @@
+[remap]
+
+importer="dialogue_manager_compiler_13"
+type="Resource"
+uid="uid://c3y042mttiedb"
+path="res://.godot/imported/Misiones secundarias.dialogue-8128fa6779cc247bf9e7a2039433afd3.tres"
+
+[deps]
+
+source_file="res://Dialogos/Misiones secundarias.dialogue"
+dest_files=["res://.godot/imported/Misiones secundarias.dialogue-8128fa6779cc247bf9e7a2039433afd3.tres"]
+
+[params]
+
+defaults=true

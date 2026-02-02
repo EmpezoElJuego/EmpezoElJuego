@@ -1,0 +1,15 @@
+[remap]
+
+importer="dialogue_manager_compiler_13"
+type="Resource"
+uid="uid://ikisohy45v47"
+path="res://.godot/imported/NPCs sin importancia.dialogue-ce0bf68a50d26a5502af65d54572b555.tres"
+
+[deps]
+
+source_file="res://Dialogos/NPCs sin importancia.dialogue"
+dest_files=["res://.godot/imported/NPCs sin importancia.dialogue-ce0bf68a50d26a5502af65d54572b555.tres"]
+
+[params]
+
+defaults=true

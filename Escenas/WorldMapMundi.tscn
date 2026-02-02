@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://cgdqj3hkbhkiv"]
+
+[ext_resource type="Script" uid="uid://dpx5iumo21nti" path="res://Scripts/CameraMove.gd" id="1_54gps"]
+[ext_resource type="AudioStream" uid="uid://iippo2permns" path="res://sfx/Musica/Select Level.mp3" id="2_tji4y"]
+[ext_resource type="Texture2D" uid="uid://dfaoo3nakp6ha" path="res://Sprites/Hoja.svg" id="4_knxsr"]
+[ext_resource type="Texture2D" uid="uid://hyvowqyy43r8" path="res://Sprites/MapaMundi.png" id="6_j2nx4"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="6_mfuv5"]
+[ext_resource type="PackedScene" uid="uid://vgj2t4ov3pe" path="res://Prefabs/Boton Nivel.tscn" id="6_vy8ea"]
+[ext_resource type="Texture2D" uid="uid://hbct2cyx1qra" path="res://Sprites/Antartida.png" id="6_ycx66"]
+
+[node name="WorldLevels" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="." groups=["Follow"]]
+zoom = Vector2(0.7, 0.7)
+script = ExtResource("1_54gps")
+min_zoom = 0.1
+max_zoom = 5.0
+Move = 2.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_tji4y")
+autoplay = true
+
+[node name="Todo" type="Node2D" parent="."]
+z_index = 1
+position = Vector2(-2283, -46)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="BotonDeIr" parent="CanvasLayer2" instance=ExtResource("6_mfuv5")]
+position = Vector2(1208, 634)
+Text = "Salir"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="Cosa" type="Node2D" parent="CanvasLayer"]
+z_index = -54
+position = Vector2(51, -34)
+scale = Vector2(0.741963, 0.979734)
+
+[node name="Magnesio" type="Sprite2D" parent="CanvasLayer/Cosa"]
+z_index = -1
+position = Vector2(89.5, 543.701)
+scale = Vector2(1.85365, 1.06167)
+texture = ExtResource("4_knxsr")
+
+[node name="MapaMundi" type="Sprite2D" parent="."]
+position = Vector2(-18, -2291)
+scale = Vector2(3, 3)
+texture = ExtResource("6_j2nx4")
+
+[node name="Antartida" type="Sprite2D" parent="."]
+position = Vector2(-3758, 423)
+texture = ExtResource("6_ycx66")
+
+[node name="BotonNivel" parent="." instance=ExtResource("6_vy8ea")]
+position = Vector2(-4244, 85)
+scale = Vector2(3, 1.089)
+zone = true
+ZoneINT = 1
+
+[node name="BotonNivel2" parent="." instance=ExtResource("6_vy8ea")]
+position = Vector2(-4197, 139)
+scale = Vector2(3, 1.089)
+Text = "2"
+zone = true
+ZoneINT = 2
+
+[node name="BotonNivel4" parent="." instance=ExtResource("6_vy8ea")]
+position = Vector2(-4203, 102)
+scale = Vector2(3, 1.089)
+Text = "4"
+zone = true
+ZoneINT = 4
+
+[node name="BotonNivel3" parent="." instance=ExtResource("6_vy8ea")]
+position = Vector2(-4006, 304)
+scale = Vector2(3, 1.089)
+Text = "3"
+zone = true
+ZoneINT = 3

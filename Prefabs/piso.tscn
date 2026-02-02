@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwplwjqlgkc48"]
+
+[ext_resource type="Texture2D" uid="uid://x4swm377pips" path="res://Fondos/BackgrounMinigame.svg" id="1_xeyk3"]
+
+[node name="Piso" type="Node2D"]
+position = Vector2(9118, -1425)
+scale = Vector2(4, 4.361)
+
+[node name="BackgrounMinigame_png" type="Sprite2D" parent="."]
+position = Vector2(-323, -14)
+texture = ExtResource("1_xeyk3")
+
+[node name="BackgrounMinigame_png2" type="Sprite2D" parent="."]
+position = Vector2(2131, -15.1342)
+texture = ExtResource("1_xeyk3")

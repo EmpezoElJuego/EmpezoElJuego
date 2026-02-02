@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="502"
+   height="396"
+   viewBox="0 0 502 396"
+   sodipodi:docname="Melocoton Cejas.svg"
+   inkscape:version="1.3.2 (091e20ef0f, 2023-11-25, custom)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.86959849"
+     inkscape:cx="108.67084"
+     inkscape:cy="330.61235"
+     inkscape:window-width="1366"
+     inkscape:window-height="700"
+     inkscape:window-x="0"
+     inkscape:window-y="32"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <path
+       style="fill:#10b500;fill-opacity:1;stroke:#000000;stroke-width:7.67003;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+       d="m 39.838833,236.76524 c 0,0 20.254056,-31.24674 32.559977,-45.57952 8.949092,-10.42306 17.451094,-21.84415 29.82043,-29.1639 11.03718,-6.53144 24.27093,-11.49606 37.61255,-11.98107 10.94442,-0.39786 22.53992,2.32301 31.69121,7.55462 13.65019,7.80352 30.62188,33.26111 30.62188,33.26111 0,0 -39.85988,-5.07353 -59.68939,-3.28296 -12.68517,1.14546 -25.34565,4.13301 -36.87138,8.87754 -24.239579,9.97814 -65.745277,40.31418 -65.745277,40.31418 z"
+       id="path2"
+       sodipodi:nodetypes="csssscssc" />
+    <path
+       style="fill:#10b500;fill-opacity:1;stroke:#000000;stroke-width:7.67003;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+       d="m 349.33503,184.49934 c 0,0 11.60937,-16.19034 20.69604,-20.88765 7.99577,-4.13339 18.11436,-6.53292 27.2779,-5.13551 8.70259,1.32711 16.10003,6.90917 22.44693,12.25081 11.7956,9.92733 27.52213,35.50476 27.52213,35.50476 0,0 -17.12719,-6.9547 -25.74494,-10.32882 -10.54525,-4.1288 -20.42247,-10.16861 -31.76566,-12.1327 -13.22048,-2.28917 -40.4324,0.72911 -40.4324,0.72911 z"
+       id="path3"
+       sodipodi:nodetypes="cssscssc" />
+  </g>
+</svg>

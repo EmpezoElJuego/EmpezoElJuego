@@ -1,0 +1,480 @@
+[gd_scene load_steps=19 format=3 uid="uid://dtqesyw4qkyio"]
+
+[ext_resource type="Texture2D" uid="uid://cugfnhpiyoij4" path="res://Sprites/Pantalla.svg" id="1_iw0o8"]
+[ext_resource type="PackedScene" uid="uid://b6dj5qa6i163p" path="res://Prefabs/boton_de_reiniciar.tscn" id="2_rqaou"]
+[ext_resource type="PackedScene" uid="uid://c8gdwab8nuy5o" path="res://Prefabs/boton_de_ir.tscn" id="3_hxa8d"]
+[ext_resource type="Texture2D" uid="uid://d1v268huypfcf" path="res://Sprites/Mazorca/Mazorca.svg" id="4_erofd"]
+[ext_resource type="Texture2D" uid="uid://bta83qjc0x1x4" path="res://Sprites/Pestañas.svg" id="5_inxgl"]
+[ext_resource type="Texture2D" uid="uid://dpna3o6r107p6" path="res://Sprites/Mazorca/Ojos.svg" id="6_qlgm7"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="7_udtlx"]
+[ext_resource type="Texture2D" uid="uid://hb3fv5cokp84" path="res://Sprites/Mazorca/Boca Abierta.svg" id="8_f73fe"]
+[ext_resource type="Texture2D" uid="uid://d4biqs12p1uqo" path="res://Sprites/Mazorca/Boca1.svg" id="9_4ku82"]
+[ext_resource type="AudioStream" uid="uid://7l6r3n63wg68" path="res://sfx/Musica/Loser.mp3" id="10_6x21p"]
+
+[sub_resource type="Animation" id="Animation_n2fuh"]
+resource_name = "Mazorca"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mazorca:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.566667, 0.866667, 1.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(676, -152), Vector2(676, 368), Vector2(676, 399), Vector2(676, 368)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mazorca:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.566667, 0.866667, 1.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(1, 0.6), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ae0jl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mazorca:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(676, -152)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mazorca:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_80cil"]
+_data = {
+&"Mazorca": SubResource("Animation_n2fuh"),
+&"RESET": SubResource("Animation_ae0jl")
+}
+
+[sub_resource type="Animation" id="Animation_nf7m3"]
+resource_name = "Hit"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygonos/Cuerpo:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0.164706, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygonos/Cuerpo/Cara/Boca Abierta:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Polygonos/Cuerpo/Cara/Boca Cerrada:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Polygonos/Cuerpo/Cara/Ojos Abiertos:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Tronco1/Tronco2/Cabeza1:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.129154, 0.0357594, 0.129154]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Polygonos/Cuerpo/Cara:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-33.0758, -10.3215), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_5jkn4"]
+resource_name = "Indle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Tronco1/Tronco2/Cabeza1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.129154, -0.00872665, 0.129154]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygonos/Cuerpo/Cara:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-44.1011, 10.3215), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Polygonos/Cuerpo/Cara/Boca Abierta:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Polygonos/Cuerpo/Cara/Boca Cerrada:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Polygonos/Cuerpo:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos/Pupila:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-19.1196, -1.16821), Vector2(-42.6426, -38.3165), Vector2(-71.3799, -1.86883), Vector2(-43.5697, 26.1679), Vector2(-19.1196, -1.16821)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos/Pupila2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(92.701, 18.6911), Vector2(59.3286, 45.7936), Vector2(92.701, 18.6911), Vector2(63.0365, -15.8871), Vector2(36.1533, 13.0841)]
+}
+
+[sub_resource type="Animation" id="Animation_yi5lf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos/Pupila:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-19.1196, -1.16821)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos/Pupila2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(92.701, 18.6911)]
+}
+
+[sub_resource type="Animation" id="Animation_tyuio"]
+resource_name = "Shoot"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Polygonos/Cuerpo/Cara/Boca Cerrada:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Polygonos/Cuerpo/Cara/Boca Abierta:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Tronco1/Tronco2/Cabeza1:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.129154, -0.315418, 0.129154]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Polygonos/Cuerpo/Cara:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-113.928, 27.524), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Polygonos/Cuerpo:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Tronco1/Tronco2/Cabeza1:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n1tyx"]
+_data = {
+&"Hit": SubResource("Animation_nf7m3"),
+&"Indle": SubResource("Animation_5jkn4"),
+&"RESET": SubResource("Animation_yi5lf"),
+&"Shoot": SubResource("Animation_tyuio")
+}
+
+[node name="Perdido" type="Control"]
+z_index = 20
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Pantalla" type="Sprite2D" parent="."]
+position = Vector2(676.5, 436.5)
+scale = Vector2(0.734896, 0.843519)
+texture = ExtResource("1_iw0o8")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 316.0
+offset_top = 50.0
+offset_right = 1064.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "Se dieron cuenta que sos un estafador. Y ahora perdiste tu trabajo."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BotonDeReiniciar" parent="." instance=ExtResource("2_rqaou")]
+position = Vector2(538, 529)
+
+[node name="BotonDeIr" parent="." instance=ExtResource("3_hxa8d")]
+position = Vector2(815, 529)
+Text = "Salir"
+NivelApropiado = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_80cil")
+}
+autoplay = "Mazorca"
+
+[node name="Mazorca" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(676, -152)
+
+[node name="Polygonos" type="Node2D" parent="Mazorca"]
+z_index = 1
+
+[node name="Cuerpo" type="Polygon2D" parent="Mazorca/Polygonos"]
+position = Vector2(-52, -104)
+scale = Vector2(0.272102, 0.290655)
+texture = ExtResource("4_erofd")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(91.3043, 50, 158.696, 14.1304, 217.391, 13.0435, 288.043, 28.2609, 321.739, 88.0435, 306.522, 207.609, 294.565, 315.217, 278.261, 408.696, 215.217, 419.565, 228.07, 633.333, 268.421, 677.193, 184.211, 682.456, 154.386, 673.684, 87.7193, 687.719, 49.1228, 663.158, 105.263, 640.351, 133.333, 617.544, 117.544, 536.842, 135.088, 456.14, 115.789, 408.772, 78.9474, 382.456, 56.1404, 322.807, 63.1579, 254.386, 59.6491, 182.456, 73.6842, 110.526)
+uv = PackedVector2Array(88.2439, 71.3829, 178.21, 23.4981, 256.565, 22.0471, 350.884, 42.3619, 395.867, 122.17, 375.552, 281.786, 359.59, 425.439, 337.825, 550.23, 253.663, 564.74, 270.822, 850.113, 324.689, 908.665, 212.271, 915.691, 172.456, 903.981, 83.458, 922.717, 31.933, 889.929, 106.878, 859.482, 144.351, 829.036, 123.273, 721.301, 146.694, 613.567, 136.842, 552.632, 71.7478, 515.201, 41.3012, 435.571, 50.6694, 344.232, 45.9852, 248.207, 64.7216, 152.183)
+bones = ["Tronco1", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0), "Tronco1/Tronco2", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0), "Tronco1/Tronco2/Cabeza1", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1)]
+
+[node name="Cara" type="Node2D" parent="Mazorca/Polygonos/Cuerpo"]
+
+[node name="Ojos Cerrados" type="Node2D" parent="Mazorca/Polygonos/Cuerpo/Cara"]
+
+[node name="Pestaña" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Ojos Cerrados"]
+position = Vector2(153.371, 139.57)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_inxgl")
+
+[node name="Pestaña2" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Ojos Cerrados"]
+position = Vector2(248.924, 139.57)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_inxgl")
+
+[node name="Ojos Abiertos" type="Node2D" parent="Mazorca/Polygonos/Cuerpo/Cara"]
+
+[node name="Ojos" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Ojos Abiertos"]
+position = Vector2(198.455, 137.62)
+scale = Vector2(0.792891, 0.736286)
+texture = ExtResource("6_qlgm7")
+
+[node name="Pupila" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos"]
+modulate = Color(0.996078, 0, 0.0941176, 1)
+position = Vector2(-19.1196, -1.16821)
+scale = Vector2(0.0905283, 0.0851811)
+texture = ExtResource("7_udtlx")
+
+[node name="Pupila2" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Ojos Abiertos/Ojos"]
+modulate = Color(0.996078, 0, 0.0941176, 1)
+position = Vector2(92.701, 18.6911)
+scale = Vector2(0.0905283, 0.0851811)
+texture = ExtResource("7_udtlx")
+
+[node name="Boca Abierta" type="Node2D" parent="Mazorca/Polygonos/Cuerpo/Cara"]
+visible = false
+
+[node name="BocaAbierta" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Boca Abierta"]
+position = Vector2(183.755, 244.276)
+scale = Vector2(0.708221, 0.716772)
+texture = ExtResource("8_f73fe")
+
+[node name="Boca Cerrada" type="Node2D" parent="Mazorca/Polygonos/Cuerpo/Cara"]
+
+[node name="Boca1" type="Sprite2D" parent="Mazorca/Polygonos/Cuerpo/Cara/Boca Cerrada"]
+position = Vector2(191.105, 223.633)
+scale = Vector2(0.819, -0.782071)
+texture = ExtResource("9_4ku82")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Mazorca"]
+
+[node name="Tronco1" type="Bone2D" parent="Mazorca/Skeleton2D"]
+position = Vector2(-3, 94)
+rotation = -1.61094
+scale = Vector2(1, 1)
+rest = Transform2D(-0.0401318, -0.999194, 0.999194, -0.0401318, -3, 94)
+
+[node name="Tronco2" type="Bone2D" parent="Mazorca/Skeleton2D/Tronco1"]
+position = Vector2(24.9397, 2.00249)
+rest = Transform2D(1, 0, 0, 1, 24.9397, 2.00249)
+
+[node name="Cabeza1" type="Bone2D" parent="Mazorca/Skeleton2D/Tronco1/Tronco2"]
+position = Vector2(48.9281, 0.904305)
+rotation = 0.129154
+scale = Vector2(6.885, 6.885)
+rest = Transform2D(6.82766, 0.886758, -0.886758, 6.82766, 48.9281, 0.904305)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Mazorca"]
+libraries = {
+&"": SubResource("AnimationLibrary_n1tyx")
+}
+autoplay = "Indle"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_6x21p")
+autoplay = true

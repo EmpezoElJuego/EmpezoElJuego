@@ -1,0 +1,15 @@
+[remap]
+
+importer="dialogue_manager_compiler_13"
+type="Resource"
+uid="uid://ba4kju6rwxgbs"
+path="res://.godot/imported/Tienda.dialogue-360a2c9e78a7f5f230fdf9c3babbc5a0.tres"
+
+[deps]
+
+source_file="res://Dialogos/Tienda.dialogue"
+dest_files=["res://.godot/imported/Tienda.dialogue-360a2c9e78a7f5f230fdf9c3babbc5a0.tres"]
+
+[params]
+
+defaults=true

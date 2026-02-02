@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bt1fanq41xcaa"]
+
+[ext_resource type="Script" uid="uid://1367tyald7ny" path="res://Scripts/PlantaSeleccion.gd" id="1_j0lih"]
+[ext_resource type="PackedScene" uid="uid://da8q6at4v6u8i" path="res://Prefabs/PlantasBase/planta_base_mazorca.tscn" id="2_suk5v"]
+[ext_resource type="Texture2D" uid="uid://dr7ltn13yqc6a" path="res://Fondos/NormalMap/FondoPastoNormal.png" id="3_emm5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0fv4"]
+size = Vector2(20, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boj54"]
+size = Vector2(63, 34)
+
+[node name="PlantaSeleccion" type="Area2D"]
+script = ExtResource("1_j0lih")
+Planta_instance = ExtResource("2_suk5v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_d0fv4")
+
+[node name="Quitar" type="Area2D" parent="."]
+visible = false
+position = Vector2(-22, 77)
+
+[node name="FondoPastoNormal" type="Sprite2D" parent="Quitar"]
+position = Vector2(21.625, 6.875)
+scale = Vector2(0.0326823, 0.031713)
+texture = ExtResource("3_emm5g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Quitar"]
+position = Vector2(21.5, 7)
+shape = SubResource("RectangleShape2D_boj54")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="input_event" from="Quitar" to="." method="_on_quitar_input_event"]

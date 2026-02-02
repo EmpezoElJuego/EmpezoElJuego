@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://clir37uclffyk"]
+
+[ext_resource type="Script" uid="uid://dahyohghsrmk2" path="res://Scripts/Baldosas.gd" id="1_e378x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n8x1"]
+
+[node name="Baldosas" type="Area2D" groups=["Baldosas"]]
+script = ExtResource("1_e378x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(9, 9)
+shape = SubResource("RectangleShape2D_7n8x1")
+
+[node name="Point" type="Marker2D" parent="."]
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

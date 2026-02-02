@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1ktwvw0ymmd3"]
+
+[ext_resource type="Script" uid="uid://cy4gqihc3nk0g" path="res://Scripts/Carta.gd" id="1_857ip"]
+[ext_resource type="Texture2D" uid="uid://dxm7jokfpofpg" path="res://Sprites/Carta.svg" id="2_7o8h6"]
+[ext_resource type="PackedScene" uid="uid://dlhjiynmgu2h2" path="res://Prefabs/PlantasBase/planta_base_pidu.tscn" id="3_lbe02"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ci2b7"]
+size = Vector2(171.055, 260)
+
+[sub_resource type="Animation" id="Animation_j5uag"]
+resource_name = "Click"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Carta:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srib0"]
+_data = {
+&"Click": SubResource("Animation_j5uag")
+}
+
+[node name="Pidu Carta" type="Area2D"]
+scale = Vector2(1, 0.320001)
+script = ExtResource("1_857ip")
+CodigoDePlanta = "Pidu"
+
+[node name="Carta" type="Sprite2D" parent="."]
+scale = Vector2(0.86, 1.363)
+texture = ExtResource("2_7o8h6")
+
+[node name="PlantaBasePidu" parent="." instance=ExtResource("3_lbe02")]
+position = Vector2(-15, 143.75)
+scale = Vector2(0.05, 0.16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.958754, 1)
+shape = SubResource("RectangleShape2D_ci2b7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_srib0")
+}
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="Node2D"]
+wait_time = 15.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = -12.0
+offset_top = 6.24998
+offset_right = 74.0
+offset_bottom = 214.25
+scale = Vector2(0.28, 0.625004)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 170
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="Node2D/Timer" to="." method="_on_timer_timeout"]

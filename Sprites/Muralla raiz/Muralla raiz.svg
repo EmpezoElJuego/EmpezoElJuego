@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="2in"
+   height="2in"
+   viewBox="0 0 192 192"
+   version="1.1"
+   id="svg5"
+   inkscape:version="1.1.2 (0a00cf5339, 2022-02-04)"
+   sodipodi:docname="Muralla raiz.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview7"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="in"
+     showgrid="false"
+     inkscape:zoom="1.4010417"
+     inkscape:cx="-15.702602"
+     inkscape:cy="48.535316"
+     inkscape:window-width="1366"
+     inkscape:window-height="720"
+     inkscape:window-x="0"
+     inkscape:window-y="20"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs2">
+    <linearGradient
+       inkscape:collect="always"
+       id="linearGradient7226">
+      <stop
+         style="stop-color:#008700;stop-opacity:1;"
+         offset="0"
+         id="stop7222" />
+      <stop
+         style="stop-color:#008700;stop-opacity:0;"
+         offset="1"
+         id="stop7224" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient7226"
+       id="radialGradient7228"
+       cx="98.517292"
+       cy="110.02418"
+       fx="98.517292"
+       fy="110.02418"
+       r="79.470871"
+       gradientTransform="matrix(1,0,0,0.73942538,0,28.669508)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#00c900;stroke:#00f006;stroke-width:1.92;stroke-linecap:round;stroke-linejoin:round;fill-opacity:1;stroke-opacity:1"
+       id="rect846"
+       width="158.94174"
+       height="117.52556"
+       x="19.046421"
+       y="51.261406" />
+    <rect
+       style="fill:url(#radialGradient7228);fill-opacity:1;stroke:none;stroke-width:1.92;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect846-3"
+       width="158.94174"
+       height="117.52556"
+       x="19.046421"
+       y="51.261398" />
+    <ellipse
+       style="fill:#c90000;fill-opacity:1;stroke:#f02800;stroke-width:3.84805;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="path4522"
+       cx="30.410622"
+       cy="72.73233"
+       rx="15.791706"
+       ry="15.68606" />
+    <ellipse
+       style="fill:#c90000;fill-opacity:1;stroke:#f02800;stroke-width:3.84805;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="path4522-3"
+       cx="58.940491"
+       cy="72.81765"
+       rx="15.791706"
+       ry="15.68606" />
+    <ellipse
+       style="fill:#c90000;fill-opacity:1;stroke:#f02800;stroke-width:3.84805;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="path4522-3-5"
+       cx="43.929001"
+       cy="48.400352"
+       rx="15.791706"
+       ry="15.68606" />
+  </g>
+</svg>

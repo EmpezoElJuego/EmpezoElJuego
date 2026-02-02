@@ -1,0 +1,118 @@
+[gd_scene load_steps=11 format=3 uid="uid://c6ti8aynnc1mv"]
+
+[ext_resource type="Script" uid="uid://cy4gqihc3nk0g" path="res://Scripts/Carta.gd" id="1_13ih0"]
+[ext_resource type="Texture2D" uid="uid://dxm7jokfpofpg" path="res://Sprites/Carta.svg" id="2_fe65i"]
+[ext_resource type="Texture2D" uid="uid://ctvjh1sm2e6l7" path="res://Sprites/Pidu/Boca.svg" id="4_oioru"]
+[ext_resource type="Texture2D" uid="uid://bmdraplmb1w31" path="res://Sprites/Electriposte/Electrisidad.svg" id="4_tdw0f"]
+[ext_resource type="Texture2D" uid="uid://bdhfimds0kmwm" path="res://Sprites/Pidu/Ojo.svg" id="5_o6bsm"]
+[ext_resource type="Texture2D" uid="uid://xa8jqvlmo5bw" path="res://Sprites/Electriposte/Electripostecuerpo3.svg" id="5_xkhms"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="6_7eap1"]
+
+[sub_resource type="Animation" id="Animation_j5uag"]
+resource_name = "Click"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Carta:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srib0"]
+_data = {
+&"Click": SubResource("Animation_j5uag")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a0kr"]
+size = Vector2(171.055, 260)
+
+[node name="Electroposte Carta" type="Area2D"]
+scale = Vector2(1, 0.320001)
+script = ExtResource("1_13ih0")
+CodigoDePlanta = "Electroposte"
+
+[node name="Carta" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(2, 6.24998)
+scale = Vector2(0.86, 1.363)
+texture = ExtResource("2_fe65i")
+
+[node name="Boca" type="Sprite2D" parent="."]
+z_index = 10
+position = Vector2(-1, -31.2499)
+rotation = -0.731477
+scale = Vector2(0.124177, 0.137592)
+texture = ExtResource("4_oioru")
+
+[node name="Electrisidad" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(-1, -53.1248)
+scale = Vector2(0.201923, 0.560096)
+texture = ExtResource("4_tdw0f")
+
+[node name="Electripostecuerpo" type="Sprite2D" parent="."]
+z_index = 9
+position = Vector2(3, -6.24998)
+scale = Vector2(0.360577, 0.860576)
+texture = ExtResource("5_xkhms")
+
+[node name="Ojo" type="Sprite2D" parent="Electripostecuerpo"]
+position = Vector2(-61.0133, -54.4692)
+scale = Vector2(0.108333, 0.148656)
+texture = ExtResource("5_o6bsm")
+
+[node name="Ojo2" type="Sprite2D" parent="Electripostecuerpo"]
+position = Vector2(41.6, -54.4692)
+scale = Vector2(0.108333, 0.148656)
+texture = ExtResource("5_o6bsm")
+
+[node name="Pupila" type="Sprite2D" parent="Electripostecuerpo"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-58.24, -54.4692)
+scale = Vector2(0.0325, 0.0442564)
+texture = ExtResource("6_7eap1")
+
+[node name="Pupila2" type="Sprite2D" parent="Electripostecuerpo"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(44.3733, -54.4692)
+scale = Vector2(0.0325, 0.0442564)
+texture = ExtResource("6_7eap1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_srib0")
+}
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="Node2D"]
+wait_time = 25.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Node2D"]
+z_index = 11
+offset_left = -12.0
+offset_top = 6.24998
+offset_right = 74.0
+offset_bottom = 214.25
+scale = Vector2(0.28, 0.625004)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 170
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.958754, 1)
+shape = SubResource("RectangleShape2D_6a0kr")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="timeout" from="Node2D/Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://d26mptbe0boyg"]
+
+[ext_resource type="Texture2D" uid="uid://ckn0j7ldhvdee" path="res://Sprites/Nota.svg" id="1_ajg58"]
+[ext_resource type="AudioStream" uid="uid://b43a6cy7b84lp" path="res://sfx/Musica/Menú de pausa.mp3" id="2_dl1tm"]
+
+[sub_resource type="GDScript" id="GDScript_uplqd"]
+resource_name = "MenuPausa"
+script/source = "extends Control
+@export var Nivel : Node2D
+
+
+func _on_salir_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Escenas/WorldMap.tscn\")
+
+
+func _on_reiniciar_pressed() -> void:
+	get_tree().reload_current_scene()
+
+
+func _on_reanudar_pressed() -> void:
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	Nivel.process_mode = Node.PROCESS_MODE_INHERIT
+"
+
+[node name="MenuPausa" type="Control" unique_id=1875505865 groups=["Pausa"]]
+process_mode = 4
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_uplqd")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=395712376]
+layout_mode = 0
+offset_left = -404.0
+offset_top = -209.0
+offset_right = 1578.0
+offset_bottom = 858.0
+color = Color(0, 0, 0, 0.21960784)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=661683881]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 19.0
+offset_right = 920.0
+offset_bottom = 636.0
+texture = ExtResource("1_ajg58")
+expand_mode = 1
+
+[node name="Salir" type="Button" parent="." unique_id=881949097]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 494.0
+offset_right = 818.0
+offset_bottom = 560.0
+text = "Salir"
+
+[node name="Reiniciar" type="Button" parent="." unique_id=8208872]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 392.0
+offset_right = 819.0
+offset_bottom = 458.0
+text = "Reiniciar"
+
+[node name="Reanudar" type="Button" parent="." unique_id=1504995554]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 299.0
+offset_right = 819.0
+offset_bottom = 365.0
+text = "Reanudar"
+
+[node name="MenúDePausa" type="AudioStreamPlayer" parent="." unique_id=2141675951]
+stream = ExtResource("2_dl1tm")
+autoplay = true
+
+[connection signal="pressed" from="Salir" to="." method="_on_salir_pressed"]
+[connection signal="pressed" from="Reiniciar" to="." method="_on_reiniciar_pressed"]
+[connection signal="pressed" from="Reanudar" to="." method="_on_reanudar_pressed"]

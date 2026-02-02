@@ -1,0 +1,616 @@
+[gd_scene format=3 uid="uid://bj4vm4chgfola"]
+
+[ext_resource type="Texture2D" uid="uid://eo1jx5op7ym1" path="res://Fondos/Background1.png" id="1_i10rq"]
+[ext_resource type="Texture2D" uid="uid://dm4quayynjuu2" path="res://Fondos/PastoDeFondo.svg" id="2_terju"]
+[ext_resource type="Texture2D" uid="uid://dn1oej86aqt5e" path="res://Sprites/Nieve.svg" id="3_acgsp"]
+[ext_resource type="AudioStream" uid="uid://cufhbnt4rhani" path="res://sfx/Musica/Minijuegos.mp3" id="4_svwk8"]
+[ext_resource type="Texture2D" uid="uid://c6q05loq067dn" path="res://Sprites/Boton.png" id="5_4066m"]
+[ext_resource type="Texture2D" uid="uid://iavjr82lm8c8" path="res://Fondos/Arbustos.svg" id="6_pqkmh"]
+[ext_resource type="Texture2D" uid="uid://cpxjkbfigf424" path="res://Sprites/Casa2.svg" id="7_i10rq"]
+[ext_resource type="PackedScene" uid="uid://v1ce7uj36dnd" path="res://Prefabs/Exterminadores/mazorca_de_la_plata.tscn" id="8_njbny"]
+[ext_resource type="Script" uid="uid://b86evymv3g5jw" path="res://Scripts/ping_pong.gd" id="9_3agmx"]
+[ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="10_2w5d6"]
+[ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="11_f78nj"]
+[ext_resource type="PackedScene" uid="uid://cu8ouawq7igih" path="res://Prefabs/proyectil.tscn" id="12_56txb"]
+[ext_resource type="Texture2D" uid="uid://dapi1img5ivhe" path="res://Sprites/Tulva.svg" id="13_t082c"]
+[ext_resource type="Texture2D" uid="uid://b0khmuoh5nyqx" path="res://Sprites/RellenoTulva.svg" id="14_odaf5"]
+[ext_resource type="Script" uid="uid://oa4b6fcbju2r" path="res://Scripts/tulva.gd" id="15_v2kkn"]
+[ext_resource type="Script" uid="uid://cqifwrh67lfmp" path="res://Scripts/Interfaz.gd" id="16_kbqoa"]
+[ext_resource type="PackedScene" uid="uid://dncbhluvhxnjy" path="res://Prefabs/ganado.tscn" id="17_psieq"]
+[ext_resource type="PackedScene" uid="uid://dtqesyw4qkyio" path="res://Escenas/perdido.tscn" id="18_gp6u3"]
+[ext_resource type="Texture2D" uid="uid://ppbo2jm5ogkd" path="res://Sprites/Boton.svg" id="19_5l51a"]
+[ext_resource type="Texture2D" uid="uid://5ctbl5imfefy" path="res://Sprites/Luna.svg" id="20_fiixc"]
+[ext_resource type="Texture2D" uid="uid://c622fxx7rcr46" path="res://Sprites/Win.svg" id="21_f264n"]
+[ext_resource type="Texture2D" uid="uid://8l5au466gasy" path="res://Sprites/Esta frio.svg" id="22_6oqb5"]
+[ext_resource type="Texture2D" uid="uid://cty4g1pfqa514" path="res://Sprites/Esta caluroso.svg" id="23_1hss4"]
+[ext_resource type="Script" uid="uid://pmxy31r2ryyr" path="res://Scripts/Muerte.gd" id="24_li0um"]
+[ext_resource type="PackedScene" uid="uid://bfqq3v7mu8bto" path="res://Prefabs/boton_pausa.tscn" id="24_terju"]
+[ext_resource type="PackedScene" uid="uid://4xvugdhfkh6b" path="res://Prefabs/mutante_Jety_basico.tscn" id="25_u5b3f"]
+[ext_resource type="Texture2D" uid="uid://bsy68o4qwmx45" path="res://Sprites/warning.svg" id="26_hh05c"]
+[ext_resource type="PackedScene" uid="uid://hldk0tntqers" path="res://Prefabs/Exterminadores/Barrilin.tscn" id="27_yuvqs"]
+[ext_resource type="PackedScene" uid="uid://d0dnfc5371ysc" path="res://Prefabs/caja.tscn" id="28_seqju"]
+[ext_resource type="PackedScene" uid="uid://d26mptbe0boyg" path="res://Prefabs/menu_pausa.tscn" id="30_acgsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lx6mi"]
+size = Vector2(4275.76, 92.2927)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4upu"]
+size = Vector2(688, 829.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dr6dt"]
+bg_color = Color(0, 0.635276, 0.957565, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2e8kf"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg3a6"]
+size = Vector2(54, 1114)
+
+[sub_resource type="GDScript" id="GDScript_mlrm5"]
+resource_name = "Cajas"
+script/source = "extends Node2D
+
+@export var ContadorEtapa : Label
+
+
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	print(\"CHILINI\",childcount)
+	
+	if $Etapa1 == null && $Etapa2 != null:
+		$Etapa2.visible = true
+		$Etapa2.process_mode = Node.PROCESS_MODE_INHERIT
+		ContadorEtapa.text = \"2\"
+	if $Etapa2 == null && $Etapa3 != null:
+		$Etapa3.visible = true
+		$Etapa3.process_mode = Node.PROCESS_MODE_INHERIT
+		ContadorEtapa.text = \"3\"
+	if $Etapa3 == null && $Etapa4 != null:
+		$Etapa4.visible = true
+		$Etapa4.process_mode = Node.PROCESS_MODE_INHERIT
+		ContadorEtapa.text = \"4\"
+	if $Etapa4 == null && $Etapa5 != null:
+		$Etapa5.visible = true
+		$Etapa5.process_mode = Node.PROCESS_MODE_INHERIT
+		ContadorEtapa.text = \"5\"
+	if $Etapa5 == null:
+		GameManager.Ganado = true
+"
+
+[sub_resource type="GDScript" id="GDScript_nt2er"]
+resource_name = "Caja"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	if childcount == 0:
+		queue_free()
+"
+
+[sub_resource type="GDScript" id="GDScript_07lqh"]
+resource_name = "Caja"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	if childcount == 0:
+		queue_free()
+"
+
+[sub_resource type="GDScript" id="GDScript_nepoq"]
+resource_name = "Caja"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	if childcount == 0:
+		queue_free()
+"
+
+[sub_resource type="GDScript" id="GDScript_2hyff"]
+resource_name = "Caja"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	if childcount == 0:
+		queue_free()
+"
+
+[sub_resource type="GDScript" id="GDScript_j1njs"]
+resource_name = "Caja"
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	var childnodes1 = self.get_children()
+	var childcount : int = childnodes1.size()
+	if childcount == 0:
+		queue_free()
+"
+
+[node name="Nivel4" type="Node2D" unique_id=1801018488]
+
+[node name="Ni" type="Node2D" parent="." unique_id=1669842720]
+
+[node name="Fondos" type="Node2D" parent="Ni" unique_id=1212846477]
+
+[node name="Background1" type="Sprite2D" parent="Ni/Fondos" unique_id=830387857]
+position = Vector2(876, 543)
+texture = ExtResource("1_i10rq")
+
+[node name="Pasto" type="Sprite2D" parent="Ni/Fondos/Background1" unique_id=1514360601]
+position = Vector2(0, -1)
+texture = ExtResource("2_terju")
+
+[node name="Wordfondo" type="Sprite2D" parent="Ni/Fondos" unique_id=445739515]
+modulate = Color(0.979405, 0.979405, 0.979405, 1)
+z_index = -1
+position = Vector2(728, 532.5)
+scale = Vector2(10.1406, 3.69727)
+texture = ExtResource("3_acgsp")
+
+[node name="Camera2D" type="Camera2D" parent="Ni/Fondos" unique_id=1045056286]
+position = Vector2(603, 318)
+zoom = Vector2(0.4, 0.4)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Ni/Fondos/Camera2D" unique_id=1812481036]
+stream = ExtResource("4_svwk8")
+autoplay = true
+
+[node name="Fondo" type="Sprite2D" parent="Ni/Fondos" unique_id=1611916750]
+modulate = Color(0, 0.580058, 0.966223, 1)
+z_index = -9
+position = Vector2(612, 466)
+scale = Vector2(17.786, 7.816)
+texture = ExtResource("5_4066m")
+
+[node name="Arbusto" type="Sprite2D" parent="Ni/Fondos" unique_id=2063782787]
+modulate = Color(0, 0, 1, 1)
+z_index = 14
+position = Vector2(2629, 335)
+scale = Vector2(5.496, 5.756)
+texture = ExtResource("6_pqkmh")
+
+[node name="Casa" type="Sprite2D" parent="Ni/Fondos" unique_id=401942092]
+position = Vector2(-1176, 469)
+scale = Vector2(2.46484, 1.84961)
+texture = ExtResource("7_i10rq")
+
+[node name="Casillas" type="Node2D" parent="Ni" unique_id=1601581053]
+position = Vector2(883, 543)
+
+[node name="Mazorca de la plata" parent="Ni" unique_id=756820279 instance=ExtResource("8_njbny")]
+position = Vector2(-653, 640)
+scale = Vector2(1.94086, 1.85826)
+
+[node name="Colliders" type="Node2D" parent="Ni" unique_id=558960495]
+
+[node name="1" type="Area2D" parent="Ni/Colliders" unique_id=1546375035 groups=["1"]]
+position = Vector2(-322, 1031)
+script = ExtResource("9_3agmx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/1" unique_id=1064715453]
+position = Vector2(3992.03, -149.1)
+scale = Vector2(3.075, 3.275)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="2" type="Area2D" parent="Ni/Colliders" unique_id=1115122248 groups=["2"]]
+position = Vector2(37, 1151)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/2" unique_id=389013758]
+position = Vector2(991.12, -18)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="4" type="Area2D" parent="Ni/Colliders" unique_id=2109902540 groups=["2"]]
+position = Vector2(37, 792)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/4" unique_id=485231844]
+position = Vector2(991.12, -18)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="3" type="Area2D" parent="Ni/Colliders" unique_id=20852308 groups=["1"]]
+position = Vector2(-17, -20)
+scale = Vector2(1, 0.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Colliders/3" unique_id=630963106]
+position = Vector2(416.5, -18)
+shape = SubResource("RectangleShape2D_lx6mi")
+
+[node name="resortera" type="Node2D" parent="Ni" unique_id=1312321396 node_paths=PackedStringArray("Proyectil")]
+position = Vector2(-404, 262)
+script = ExtResource("10_2w5d6")
+Proyectil = NodePath("Proyectil")
+
+[node name="Resortera2" type="Sprite2D" parent="Ni/resortera" unique_id=1667138314]
+z_index = 1
+position = Vector2(32, 157)
+scale = Vector2(0.656171, 0.73642)
+texture = ExtResource("11_f78nj")
+
+[node name="Proyectil" parent="Ni/resortera" unique_id=67031393 instance=ExtResource("12_56txb")]
+rotation = -0.00089824
+
+[node name="Collision" type="Area2D" parent="Ni/resortera" unique_id=248196213]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/resortera/Collision" unique_id=1282518603]
+position = Vector2(-88, 129.25)
+shape = SubResource("RectangleShape2D_e4upu")
+
+[node name="Point" type="Marker2D" parent="Ni/resortera" unique_id=769868138]
+position = Vector2(-1, -2)
+
+[node name="Tulva" type="TextureProgressBar" parent="Ni/resortera" unique_id=793748645]
+offset_left = -88.0
+offset_top = -299.0
+offset_right = 424.0
+offset_bottom = 213.0
+scale = Vector2(0.382875, 0.398222)
+max_value = 200.0
+value = 200.0
+fill_mode = 3
+texture_under = ExtResource("13_t082c")
+texture_progress = ExtResource("14_odaf5")
+script = ExtResource("15_v2kkn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Ni" unique_id=2040245]
+script = ExtResource("16_kbqoa")
+progresoMAX2 = 60
+nieveint = 50
+NivelBajada = true
+
+[node name="Timer" type="Timer" parent="Ni/CanvasLayer" unique_id=69334005]
+wait_time = 40.0
+one_shot = true
+
+[node name="Ganado" parent="Ni/CanvasLayer" unique_id=1511642045 instance=ExtResource("17_psieq")]
+visible = false
+Level = 5
+
+[node name="Perdido" parent="Ni/CanvasLayer" unique_id=1076608400 instance=ExtResource("18_gp6u3")]
+visible = false
+
+[node name="Control" type="Control" parent="Ni/CanvasLayer" unique_id=573905795]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Slide" type="Sprite2D" parent="Ni/CanvasLayer/Control" unique_id=1501552933]
+position = Vector2(1185.5, 95)
+scale = Vector2(1.36979, 0.708333)
+texture = ExtResource("19_5l51a")
+
+[node name="Etapa" type="Label" parent="Ni/CanvasLayer/Control/Slide" unique_id=1203874578]
+offset_left = -84.3195
+offset_top = -42.353
+offset_right = 38.6805
+offset_bottom = 14.647
+scale = Vector2(0.685242, 1.26293)
+theme_override_font_sizes/font_size = 41
+text = "Etapa:"
+
+[node name="Count" type="Label" parent="Ni/CanvasLayer/Control/Slide/Etapa" unique_id=210551814]
+layout_mode = 0
+offset_left = 123.583
+offset_top = -2.23571
+offset_right = 163.583
+offset_bottom = 60.7643
+theme_override_font_sizes/font_size = 45
+text = "1"
+
+[node name="hasta" type="Label" parent="Ni/CanvasLayer/Control/Slide/Etapa" unique_id=792511784]
+layout_mode = 0
+offset_left = 158.741
+offset_top = -2.23571
+offset_right = 249.741
+offset_bottom = 60.7643
+theme_override_font_sizes/font_size = 45
+text = "de 5"
+
+[node name="Special" type="Label" parent="Ni/CanvasLayer/Control" unique_id=693624007]
+visible = false
+layout_mode = 0
+offset_left = 1089.0
+offset_top = 21.0
+offset_right = 1278.0
+offset_bottom = 158.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 70
+text = "///////"
+
+[node name="TiempoSpecial" type="Label" parent="Ni/CanvasLayer/Control" unique_id=708838309]
+visible = false
+layout_mode = 0
+offset_left = 1167.0
+offset_top = 82.0
+offset_right = 1201.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(1, 0.219608, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CTQ" type="ProgressBar" parent="Ni/CanvasLayer/Control" unique_id=1659060683]
+visible = false
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 143.0
+offset_right = 1558.0
+offset_bottom = 252.0
+rotation = 3.14229
+scale = Vector2(0.60012, 0.360042)
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_styles/background = SubResource("StyleBoxFlat_dr6dt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2e8kf")
+max_value = 125.0
+
+[node name="Luna" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=1576521089]
+position = Vector2(21.6866, 58.3014)
+rotation = 3.14043
+scale = Vector2(0.250601, 0.352606)
+skew = 0.000744104
+texture = ExtResource("20_fiixc")
+
+[node name="Win" type="Sprite2D" parent="Ni/CanvasLayer/Control/CTQ" unique_id=81023960]
+visible = false
+position = Vector2(18.3529, 55.5278)
+rotation = 3.13046
+scale = Vector2(0.262995, 0.544514)
+texture = ExtResource("21_f264n")
+
+[node name="Dia normal" type="Node2D" parent="Ni/CanvasLayer/Control" unique_id=1999010883]
+visible = false
+position = Vector2(80, -60)
+
+[node name="EstaFrio" type="Sprite2D" parent="Ni/CanvasLayer/Control/Dia normal" unique_id=813183797]
+position = Vector2(703, 115)
+scale = Vector2(0.206055, 0.204102)
+texture = ExtResource("22_6oqb5")
+
+[node name="Dia de calor" type="Node2D" parent="Ni/CanvasLayer/Control" unique_id=432206939]
+visible = false
+position = Vector2(80, -60)
+
+[node name="EstaFrio" type="Sprite2D" parent="Ni/CanvasLayer/Control/Dia de calor" unique_id=1567295757]
+position = Vector2(703, 115)
+scale = Vector2(0.206055, 0.204102)
+texture = ExtResource("23_1hss4")
+
+[node name="BotonDePausa" parent="Ni/CanvasLayer/Control" unique_id=1480790444 node_paths=PackedStringArray("PausaMenu", "Nivel") instance=ExtResource("24_terju")]
+z_index = 1
+position = Vector2(1305, 160)
+PausaMenu = NodePath("../../../../CanvasLayer2/MenuPausa")
+Nivel = NodePath("../../..")
+
+[node name="Muerte" type="Area2D" parent="Ni" unique_id=1872232729]
+position = Vector2(-865, 318)
+script = ExtResource("24_li0um")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ni/Muerte" unique_id=89308608]
+position = Vector2(-37, 224)
+shape = SubResource("RectangleShape2D_vg3a6")
+
+[node name="MutanteBasicoYeti" parent="Ni" unique_id=361614850 instance=ExtResource("25_u5b3f")]
+position = Vector2(2023, 1035)
+SPEED = 10.0
+SPEEDmax = 100.0
+
+[node name="Warning" type="Sprite2D" parent="Ni" unique_id=271549458]
+position = Vector2(1013, 881.5)
+scale = Vector2(3.96094, 0.587891)
+texture = ExtResource("26_hh05c")
+
+[node name="Barril" parent="Ni" unique_id=758231063 instance=ExtResource("27_yuvqs")]
+position = Vector2(1888, 976)
+
+[node name="Cajas" type="Node2D" parent="Ni" unique_id=1366795574 node_paths=PackedStringArray("ContadorEtapa")]
+script = SubResource("GDScript_mlrm5")
+ContadorEtapa = NodePath("../CanvasLayer/Control/Slide/Etapa/Count")
+
+[node name="Etapa1" type="Node2D" parent="Ni/Cajas" unique_id=1960711912]
+script = SubResource("GDScript_nt2er")
+
+[node name="Caja" parent="Ni/Cajas/Etapa1" unique_id=583488812 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 88)
+
+[node name="Caja2" parent="Ni/Cajas/Etapa1" unique_id=1110531027 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 277)
+
+[node name="Caja3" parent="Ni/Cajas/Etapa1" unique_id=331358164 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 461)
+
+[node name="Caja4" parent="Ni/Cajas/Etapa1" unique_id=335982071 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 647)
+
+[node name="Caja5" parent="Ni/Cajas/Etapa1" unique_id=757628370 instance=ExtResource("28_seqju")]
+position = Vector2(1512, 461)
+
+[node name="Caja6" parent="Ni/Cajas/Etapa1" unique_id=471113073 instance=ExtResource("28_seqju")]
+position = Vector2(1512, 647)
+
+[node name="Caja7" parent="Ni/Cajas/Etapa1" unique_id=858847324 instance=ExtResource("28_seqju")]
+position = Vector2(1329, 95)
+
+[node name="Caja8" parent="Ni/Cajas/Etapa1" unique_id=1003001333 instance=ExtResource("28_seqju")]
+position = Vector2(1329, 281)
+
+[node name="Etapa2" type="Node2D" parent="Ni/Cajas" unique_id=146020973]
+process_mode = 4
+visible = false
+script = SubResource("GDScript_07lqh")
+
+[node name="Caja" parent="Ni/Cajas/Etapa2" unique_id=1560196549 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 88)
+
+[node name="Caja2" parent="Ni/Cajas/Etapa2" unique_id=111306598 instance=ExtResource("28_seqju")]
+position = Vector2(1163, 277)
+
+[node name="Caja3" parent="Ni/Cajas/Etapa2" unique_id=1174895205 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 461)
+
+[node name="Caja4" parent="Ni/Cajas/Etapa2" unique_id=1350411929 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 647)
+
+[node name="Caja5" parent="Ni/Cajas/Etapa2" unique_id=191531413 instance=ExtResource("28_seqju")]
+position = Vector2(1349, 88)
+
+[node name="Caja6" parent="Ni/Cajas/Etapa2" unique_id=1944705205 instance=ExtResource("28_seqju")]
+position = Vector2(979, 277)
+
+[node name="Caja7" parent="Ni/Cajas/Etapa2" unique_id=1533295397 instance=ExtResource("28_seqju")]
+position = Vector2(1349, 461)
+
+[node name="Caja8" parent="Ni/Cajas/Etapa2" unique_id=295374144 instance=ExtResource("28_seqju")]
+position = Vector2(803, 647)
+
+[node name="Etapa3" type="Node2D" parent="Ni/Cajas" unique_id=1522355194]
+process_mode = 4
+visible = false
+script = SubResource("GDScript_nepoq")
+
+[node name="Caja" parent="Ni/Cajas/Etapa3" unique_id=879911105 instance=ExtResource("28_seqju")]
+position = Vector2(438, 273)
+
+[node name="Caja2" parent="Ni/Cajas/Etapa3" unique_id=603453619 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 277)
+
+[node name="Caja3" parent="Ni/Cajas/Etapa3" unique_id=2088450025 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 461)
+
+[node name="Caja4" parent="Ni/Cajas/Etapa3" unique_id=2130130565 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 647)
+
+[node name="Caja6" parent="Ni/Cajas/Etapa3" unique_id=1029193765 instance=ExtResource("28_seqju")]
+position = Vector2(1522, 86)
+
+[node name="Caja7" parent="Ni/Cajas/Etapa3" unique_id=1764241984 instance=ExtResource("28_seqju")]
+position = Vector2(634, 274)
+
+[node name="Caja8" parent="Ni/Cajas/Etapa3" unique_id=404268977 instance=ExtResource("28_seqju")]
+position = Vector2(1170, 275)
+
+[node name="Caja9" parent="Ni/Cajas/Etapa3" unique_id=1116856406 instance=ExtResource("28_seqju")]
+position = Vector2(978, 88)
+
+[node name="Caja11" parent="Ni/Cajas/Etapa3" unique_id=369000966 instance=ExtResource("28_seqju")]
+position = Vector2(83, 97)
+
+[node name="Caja12" parent="Ni/Cajas/Etapa3" unique_id=1266900288 instance=ExtResource("28_seqju")]
+position = Vector2(978, 647)
+
+[node name="Etapa4" type="Node2D" parent="Ni/Cajas" unique_id=1268839665]
+process_mode = 4
+visible = false
+script = SubResource("GDScript_2hyff")
+
+[node name="Caja" parent="Ni/Cajas/Etapa4" unique_id=259166177 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 88)
+
+[node name="Caja2" parent="Ni/Cajas/Etapa4" unique_id=1302105749 instance=ExtResource("28_seqju")]
+position = Vector2(1703, 277)
+
+[node name="Caja3" parent="Ni/Cajas/Etapa4" unique_id=1687261884 instance=ExtResource("28_seqju")]
+position = Vector2(264, 275)
+
+[node name="Caja5" parent="Ni/Cajas/Etapa4" unique_id=1925378225 instance=ExtResource("28_seqju")]
+position = Vector2(1709, 639)
+
+[node name="Caja7" parent="Ni/Cajas/Etapa4" unique_id=1542348130 instance=ExtResource("28_seqju")]
+position = Vector2(80, 632)
+
+[node name="Caja8" parent="Ni/Cajas/Etapa4" unique_id=1863979540 instance=ExtResource("28_seqju")]
+position = Vector2(1341, 647)
+
+[node name="Caja10" parent="Ni/Cajas/Etapa4" unique_id=1834876266 instance=ExtResource("28_seqju")]
+position = Vector2(986, 277)
+
+[node name="Caja11" parent="Ni/Cajas/Etapa4" unique_id=1747534485 instance=ExtResource("28_seqju")]
+position = Vector2(1343, 96)
+
+[node name="Caja12" parent="Ni/Cajas/Etapa4" unique_id=776014608 instance=ExtResource("28_seqju")]
+position = Vector2(986, 647)
+
+[node name="Caja13" parent="Ni/Cajas/Etapa4" unique_id=413335017 instance=ExtResource("28_seqju")]
+position = Vector2(611, 88)
+
+[node name="Caja14" parent="Ni/Cajas/Etapa4" unique_id=1339568708 instance=ExtResource("28_seqju")]
+position = Vector2(611, 277)
+
+[node name="Caja16" parent="Ni/Cajas/Etapa4" unique_id=1020291477 instance=ExtResource("28_seqju")]
+position = Vector2(611, 647)
+
+[node name="Etapa5" type="Node2D" parent="Ni/Cajas" unique_id=161141117]
+process_mode = 4
+visible = false
+script = SubResource("GDScript_j1njs")
+
+[node name="Caja" parent="Ni/Cajas/Etapa5" unique_id=1043206593 instance=ExtResource("28_seqju")]
+position = Vector2(256, 75)
+
+[node name="Caja2" parent="Ni/Cajas/Etapa5" unique_id=855328851 instance=ExtResource("28_seqju")]
+position = Vector2(1006, 82)
+
+[node name="Caja4" parent="Ni/Cajas/Etapa5" unique_id=383465181 instance=ExtResource("28_seqju")]
+position = Vector2(1176, 277)
+
+[node name="Caja5" parent="Ni/Cajas/Etapa5" unique_id=786383034 instance=ExtResource("28_seqju")]
+position = Vector2(1362, 267)
+
+[node name="Caja7" parent="Ni/Cajas/Etapa5" unique_id=1427001864 instance=ExtResource("28_seqju")]
+position = Vector2(1356, 461)
+
+[node name="Caja8" parent="Ni/Cajas/Etapa5" unique_id=255775295 instance=ExtResource("28_seqju")]
+position = Vector2(1356, 647)
+
+[node name="Caja10" parent="Ni/Cajas/Etapa5" unique_id=2357837 instance=ExtResource("28_seqju")]
+position = Vector2(996, 277)
+
+[node name="Caja11" parent="Ni/Cajas/Etapa5" unique_id=236083213 instance=ExtResource("28_seqju")]
+position = Vector2(996, 461)
+
+[node name="Caja12" parent="Ni/Cajas/Etapa5" unique_id=2074234461 instance=ExtResource("28_seqju")]
+position = Vector2(996, 647)
+
+[node name="Caja13" parent="Ni/Cajas/Etapa5" unique_id=964024813 instance=ExtResource("28_seqju")]
+position = Vector2(640, 458)
+
+[node name="Caja14" parent="Ni/Cajas/Etapa5" unique_id=1886836109 instance=ExtResource("28_seqju")]
+position = Vector2(640, 277)
+
+[node name="Caja16" parent="Ni/Cajas/Etapa5" unique_id=2107089872 instance=ExtResource("28_seqju")]
+position = Vector2(640, 647)
+
+[node name="Caja17" parent="Ni/Cajas/Etapa5" unique_id=676955277 instance=ExtResource("28_seqju")]
+position = Vector2(825, 279)
+
+[node name="Caja19" parent="Ni/Cajas/Etapa5" unique_id=909934754 instance=ExtResource("28_seqju")]
+position = Vector2(254, 461)
+
+[node name="Caja20" parent="Ni/Cajas/Etapa5" unique_id=1874163291 instance=ExtResource("28_seqju")]
+position = Vector2(254, 647)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=2071152726]
+layer = 4
+
+[node name="MenuPausa" parent="CanvasLayer2" unique_id=1875505865 node_paths=PackedStringArray("Nivel") instance=ExtResource("30_acgsp")]
+Nivel = NodePath("../../Ni")
+
+[connection signal="body_entered" from="Ni/Colliders/1" to="Ni/Colliders/1" method="_on_body_entered"]
+[connection signal="mouse_entered" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_entered"]
+[connection signal="mouse_exited" from="Ni/resortera/Collision" to="Ni/resortera" method="_on_collision_mouse_exited"]
+[connection signal="timeout" from="Ni/CanvasLayer/Timer" to="Ni/CanvasLayer" method="_on_timer_timeout"]
+[connection signal="area_entered" from="Ni/Muerte" to="Ni/Muerte" method="_on_area_entered"]

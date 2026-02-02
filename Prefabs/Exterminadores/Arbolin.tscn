@@ -1,0 +1,180 @@
+[gd_scene load_steps=10 format=3 uid="uid://c1fi1le0cfyh8"]
+
+[ext_resource type="Script" uid="uid://c6hb40d382u1a" path="res://Scripts/arbolin.gd" id="1_6kfud"]
+[ext_resource type="Texture2D" uid="uid://81hfxkyowauq" path="res://Sprites/Arbol.svg" id="2_6aptf"]
+[ext_resource type="Texture2D" uid="uid://be0njtld0juru" path="res://Sprites/Mutante/PowerUps/Electrino/Ojo.svg" id="3_cpi4k"]
+[ext_resource type="Texture2D" uid="uid://df6brehko0x77" path="res://Sprites/Pupila.svg" id="4_lrgn8"]
+
+[sub_resource type="Animation" id="Animation_n25gd"]
+resource_name = "Desintegracion"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Base:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(0.1, 0.1)]
+}
+
+[sub_resource type="Animation" id="Animation_hto8c"]
+resource_name = "Quieto"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Base/Polygon2D/Skeleton2D/Tronco1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [-1.5624, -1.69504, -1.5624, -1.47489, -1.5624]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Base/Polygon2D/Cara:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.525197, 0.0, 0.437551, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fabbx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Base/Polygon2D/Skeleton2D/Tronco1:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.5624]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Base/Polygon2D/Cara:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Base:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.5, 1.5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_chyok"]
+_data = {
+&"Desintegracion": SubResource("Animation_n25gd"),
+&"Quieto": SubResource("Animation_hto8c"),
+&"RESET": SubResource("Animation_fabbx")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hm5g"]
+size = Vector2(149, 166)
+
+[node name="Arbolin" type="CharacterBody2D" groups=["Arbolin", "Entidad"]]
+script = ExtResource("1_6kfud")
+
+[node name="Base" type="Node2D" parent="."]
+scale = Vector2(1.5, 1.5)
+
+[node name="Polygon2D" type="Polygon2D" parent="Base"]
+position = Vector2(-30, -53)
+scale = Vector2(0.0965502, 0.103056)
+texture = ExtResource("2_6aptf")
+skeleton = NodePath("Skeleton2D")
+polygon = PackedVector2Array(234.8, 1095.62, 232.734, 1015.04, 234.8, 905.528, 238.933, 746.428, 243.065, 583.195, 230.668, 552.202, 65.3688, 593.527, 28.1765, 579.063, 73.6337, 517.076, 28.1765, 440.625, 108.76, 376.572, 110.826, 289.79, 166.614, 211.273, 137.687, 145.153, 255.463, 56.3049, 364.973, -7.74844, 455.888, 66.6361, 538.537, 138.954, 532.338, 205.074, 588.127, 279.459, 571.597, 372.439, 592.259, 471.619, 569.531, 560.467, 414.563, 529.473, 429.026, 740.229, 431.093, 864.204, 429.026, 1033.64, 433.159, 1118.35)
+uv = PackedVector2Array(234.8, 1095.62, 232.734, 1015.04, 234.8, 905.528, 238.933, 746.428, 243.065, 583.195, 230.668, 552.202, 65.3688, 593.527, 28.1765, 579.063, 73.6337, 517.076, 28.1765, 440.625, 108.76, 376.572, 110.826, 289.79, 166.614, 211.273, 137.687, 145.153, 255.463, 56.3049, 364.973, -7.74844, 455.888, 66.6361, 538.537, 138.954, 532.338, 205.074, 588.127, 279.459, 571.597, 372.439, 592.259, 471.619, 569.531, 560.467, 414.563, 529.473, 429.026, 740.229, 431.093, 864.204, 429.026, 1033.64, 433.159, 1118.35)
+bones = ["Tronco1", PackedFloat32Array(1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1), "Tronco1/Tronco2", PackedFloat32Array(0, 0, 0.5, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1, 0, 0), "Tronco1/Tronco2/Cabeza1", PackedFloat32Array(0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)]
+
+[node name="Cara" type="Node2D" parent="Base/Polygon2D"]
+position = Vector2(331.434, 300.807)
+
+[node name="OjosMelocotones" type="Sprite2D" parent="Base/Polygon2D/Cara"]
+position = Vector2(-20.7146, -9.70358)
+scale = Vector2(1.02283, 1.07957)
+texture = ExtResource("3_cpi4k")
+
+[node name="OjosMelocotones2" type="Sprite2D" parent="Base/Polygon2D/Cara"]
+position = Vector2(145.002, -9.15527e-05)
+scale = Vector2(1.02283, 1.07957)
+texture = ExtResource("3_cpi4k")
+
+[node name="Pupila" type="Sprite2D" parent="Base/Polygon2D/Cara"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-51.7865, -9.15527e-05)
+scale = Vector2(0.296694, 0.277964)
+texture = ExtResource("4_lrgn8")
+
+[node name="Pupila2" type="Sprite2D" parent="Base/Polygon2D/Cara"]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(113.93, 9.70334)
+scale = Vector2(0.296694, 0.277964)
+texture = ExtResource("4_lrgn8")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Base/Polygon2D"]
+visible = false
+position = Vector2(324.529, 546.628)
+scale = Vector2(1, 4.88138)
+
+[node name="Tronco1" type="Bone2D" parent="Base/Polygon2D/Skeleton2D"]
+position = Vector2(-3, 94)
+rotation = -1.5624
+rest = Transform2D(-0.0401318, -0.999194, 0.999194, -0.0401318, -3, 94)
+
+[node name="Tronco2" type="Bone2D" parent="Base/Polygon2D/Skeleton2D/Tronco1"]
+position = Vector2(24.9397, 2.00249)
+rotation = -0.043613
+rest = Transform2D(1, 0, 0, 1, 24.9397, 2.00249)
+
+[node name="Cabeza1" type="Bone2D" parent="Base/Polygon2D/Skeleton2D/Tronco1/Tronco2"]
+position = Vector2(48.9281, 0.904305)
+rotation = 0.12915401
+scale = Vector2(6.885, 6.885)
+rest = Transform2D(6.82766, 0.886758, -0.886758, 6.82766, 48.9281, 0.904305)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_chyok")
+}
+autoplay = "Quieto"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(5.5, 8)
+shape = SubResource("RectangleShape2D_7hm5g")
+
+[node name="Area2D" type="Area2D" parent="." groups=["Arbolin"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(5.5, 8)
+shape = SubResource("RectangleShape2D_7hm5g")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
