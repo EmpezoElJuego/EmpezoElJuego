@@ -11,11 +11,14 @@
 [ext_resource type="PackedScene" uid="uid://clir37uclffyk" path="res://Prefabs/Baldosas.tscn" id="9_ncn6i"]
 [ext_resource type="Script" uid="uid://cycu46uliia14" path="res://Scripts/Instanciador.gd" id="10_nkix3"]
 [ext_resource type="PackedScene" uid="uid://0vb2q2vfr7pi" path="res://Prefabs/mutante_genz.tscn" id="11_4w7ea"]
-[ext_resource type="PackedScene" uid="uid://ckk1j3al3om5j" path="res://Prefabs/mutante_chiped-play.tscn" id="11_s15e4"]
+[ext_resource type="PackedScene" uid="uid://n6ko3mwpyxxy" path="res://Prefabs/mutante_basico.tscn" id="11_nsovd"]
 [ext_resource type="PackedScene" uid="uid://o8orvfom1i65" path="res://Prefabs/mutante_protestador.tscn" id="12_oy75a"]
+[ext_resource type="PackedScene" uid="uid://cuvpjvhpigp0q" path="res://Prefabs/mutante_basico_fuerte.tscn" id="13_3ivf2"]
 [ext_resource type="PackedScene" uid="uid://4wkscxmakub6" path="res://Prefabs/mutante_espía.tscn" id="13_7654c"]
 [ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="14_b8aft"]
 [ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="15_3uxpu"]
+[ext_resource type="PackedScene" uid="uid://blkwmh6tdt8il" path="res://Prefabs/mutante_dimal.tscn" id="15_ncn6i"]
+[ext_resource type="PackedScene" uid="uid://lo7ngbi5omhs" path="res://Prefabs/mutante_dimal_fuerte.tscn" id="16_nkix3"]
 [ext_resource type="PackedScene" uid="uid://cu8ouawq7igih" path="res://Prefabs/proyectil.tscn" id="16_otai4"]
 [ext_resource type="Texture2D" uid="uid://dapi1img5ivhe" path="res://Sprites/Tulva.svg" id="17_c076i"]
 [ext_resource type="Texture2D" uid="uid://b0khmuoh5nyqx" path="res://Sprites/RellenoTulva.svg" id="18_b0vkr"]
@@ -390,8 +393,10 @@ scale = Vector2(1.007, 1)
 
 [node name="Instanciador" type="Node2D" parent="Ni" unique_id=1787627585 node_paths=PackedStringArray("timerlevel")]
 script = ExtResource("10_nkix3")
-mutant = [ExtResource("11_s15e4"), ExtResource("11_s15e4"), ExtResource("12_oy75a"), ExtResource("11_4w7ea")]
+mutant = [ExtResource("11_nsovd"), ExtResource("11_nsovd"), ExtResource("11_nsovd"), ExtResource("11_nsovd"), ExtResource("11_4w7ea"), ExtResource("13_3ivf2"), ExtResource("13_3ivf2"), ExtResource("11_nsovd"), ExtResource("11_4w7ea"), ExtResource("12_oy75a"), ExtResource("12_oy75a"), ExtResource("13_3ivf2"), ExtResource("12_oy75a"), ExtResource("12_oy75a"), ExtResource("15_ncn6i"), ExtResource("16_nkix3")]
 timerlevel = NodePath("../Fondos")
+oleada_final = 4
+MarcadorDeTiempo = 30
 
 [node name="a1" type="Marker2D" parent="Ni/Instanciador" unique_id=1938265448]
 position = Vector2(2078, 82)

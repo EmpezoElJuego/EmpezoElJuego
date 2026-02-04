@@ -7,7 +7,7 @@ var i : int
 @export var timerlevel : Node2D
 
 var oleada : int = 1
-@export var oleada_final : int
+@export var oleada_final : int = 1
 var TiempoEntreTiempo : int = 100
 @export var MarcadorDeTiempo : int = 10
 var TiempoDeOleada : int

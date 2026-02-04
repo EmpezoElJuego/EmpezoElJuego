@@ -391,8 +391,10 @@ scale = Vector2(1.007, 1)
 
 [node name="Instanciador" type="Node2D" parent="Ni" unique_id=1259512770 node_paths=PackedStringArray("timerlevel")]
 script = ExtResource("10_kdue7")
-mutant = [ExtResource("11_mlmfe"), ExtResource("12_ddsac"), ExtResource("11_mlmfe"), ExtResource("12_ddsac")]
+mutant = [ExtResource("12_ddsac"), ExtResource("12_ddsac"), ExtResource("12_ddsac"), ExtResource("12_ddsac"), ExtResource("12_ddsac"), ExtResource("11_mlmfe"), ExtResource("12_ddsac"), ExtResource("11_mlmfe")]
 timerlevel = NodePath("../Fondos")
+oleada_final = 2
+MarcadorDeTiempo = 50
 
 [node name="a1" type="Marker2D" parent="Ni/Instanciador" unique_id=2063004506]
 position = Vector2(2078, 82)

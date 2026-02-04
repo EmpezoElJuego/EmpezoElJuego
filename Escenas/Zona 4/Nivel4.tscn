@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://clir37uclffyk" path="res://Prefabs/Baldosas.tscn" id="9_tlib1"]
 [ext_resource type="Script" uid="uid://cycu46uliia14" path="res://Scripts/Instanciador.gd" id="10_2klkn"]
 [ext_resource type="PackedScene" uid="uid://o8orvfom1i65" path="res://Prefabs/mutante_protestador.tscn" id="10_106mb"]
+[ext_resource type="PackedScene" uid="uid://n6ko3mwpyxxy" path="res://Prefabs/mutante_basico.tscn" id="11_rh7xl"]
 [ext_resource type="PackedScene" uid="uid://0vb2q2vfr7pi" path="res://Prefabs/mutante_genz.tscn" id="11_tteea"]
 [ext_resource type="Script" uid="uid://dob1aob8q1djd" path="res://Scripts/resortera.gd" id="13_hudqe"]
 [ext_resource type="Texture2D" uid="uid://cqvtkb3p0bo5o" path="res://Sprites/Resortera.svg" id="14_a2jrf"]
@@ -388,8 +389,10 @@ scale = Vector2(1.007, 1)
 
 [node name="Instanciador" type="Node2D" parent="Ni" unique_id=1794260440 node_paths=PackedStringArray("timerlevel")]
 script = ExtResource("10_2klkn")
-mutant = [ExtResource("11_tteea"), ExtResource("10_106mb"), ExtResource("10_106mb"), ExtResource("11_tteea")]
+mutant = [ExtResource("11_rh7xl"), ExtResource("11_rh7xl"), ExtResource("11_rh7xl"), ExtResource("11_rh7xl"), ExtResource("11_tteea"), ExtResource("11_rh7xl"), ExtResource("11_rh7xl"), ExtResource("11_rh7xl"), ExtResource("11_tteea"), ExtResource("10_106mb"), ExtResource("10_106mb"), ExtResource("11_rh7xl"), ExtResource("10_106mb"), ExtResource("10_106mb"), ExtResource("10_106mb"), ExtResource("10_106mb")]
 timerlevel = NodePath("../Fondos")
+oleada_final = 4
+MarcadorDeTiempo = 30
 
 [node name="a1" type="Marker2D" parent="Ni/Instanciador" unique_id=712626864]
 position = Vector2(2078, 82)
